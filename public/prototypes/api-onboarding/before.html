@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox and Production Access Request - Partner Developer Platform - Internal Wiki</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#333;background:#fff}
+a{color:#0645ad}
+a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus{outline:2px solid #0645ad;outline-offset:1px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:4px 8px;z-index:10}
+.skip:focus{left:4px;top:4px}
+#header{background:#3b73af;color:#fff;height:40px;padding:0 12px;display:flex;align-items:center;justify-content:space-between}
+#header a{color:#fff}
+#header nav a{margin-left:14px}
+#layout{display:flex;min-height:calc(100vh - 40px)}
+#sidebar{width:250px;flex-shrink:0;background:#f0f0f0;border-right:1px solid #ccc;padding:8px 8px 8px 10px}
+#sidebar ul{list-style:none;margin:0;padding:0 0 0 12px}
+#sidebar > ul{padding:0}
+#sidebar li{margin:3px 0}
+#sidebar summary{cursor:pointer;list-style:none}
+#sidebar summary::-webkit-details-marker{display:none}
+#sidebar summary::before{content:"\25B8  ";color:#666}
+#sidebar details[open] > summary::before{content:"\25BE  "}
+#sidebar .sub{font-size:13px}
+#sidebar .current{font-weight:bold;color:#333}
+.sidebar-title{font-weight:bold;margin:0 0 6px 0}
+#main{flex:1;min-width:0;padding:12px 18px 24px 18px}
+.crumbs{color:#666;margin:0 0 8px 0}
+.crumbs a{color:#0645ad}
+.actions{margin:0 0 10px 0;color:#666}
+.actions a{margin-right:10px}
+.box{border:1px solid #c9b458;background:#fff8dc;padding:8px 10px;margin:0 0 12px 0}
+.box p{margin:0}
+.body p{margin:0 0 8px 0}
+.body{text-align:left}
+.field{white-space:normal}
+.field input[type=text],.field select,.field textarea{font:13px Arial,Helvetica,sans-serif;border:1px solid #888;padding:3px 4px;min-height:24px;vertical-align:middle;background:#fff;color:#333}
+.field input[type=checkbox],.field input[type=radio]{vertical-align:middle;width:16px;height:16px;margin:0 3px 0 0}
+.field .opt{white-space:nowrap}
+.btns{margin:12px 0 0 0}
+.btns button{font:13px Arial,Helvetica,sans-serif;min-height:28px;min-width:90px;padding:2px 10px;border:1px solid #888;background:#f5f5f5;color:#333;cursor:pointer;margin-right:6px}
+#status{margin:10px 0 0 0;min-height:1.5em;color:#333}
+.meta{color:#666;margin:14px 0 0 0;border-top:1px solid #ddd;padding-top:8px}
+.meta a{margin-right:8px}
+#comments{border-top:1px solid #ddd;margin-top:14px;padding-top:8px}
+.skip-note{color:#666}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<div id="header">
+  <div><a href="#">Internal Wiki</a> &nbsp;|&nbsp; <a href="#">Spaces</a> &nbsp;|&nbsp; <a href="#">People</a> &nbsp;|&nbsp; <a href="#">Create</a></div>
+  <nav aria-label="Account">
+    <a href="#">Log in as darmcca</a>
+    <a href="#">Help</a>
+  </nav>
+</div>
+
+<div id="layout">
+<aside id="sidebar" aria-label="Space navigation">
+  <p class="sidebar-title">Partner Developer Platform</p>
+  <ul>
+    <li><details open><summary>Getting Started</summary>
+      <ul>
+        <li><a href="#">Overview (archived draft v0.3)</a></li>
+        <li><details><summary>Accounts and Organisations</summary>
+          <ul>
+            <li><a href="#">Creating a partner organisation record</a></li>
+            <li><a href="#">Linking a legal entity to a partner ID</a></li>
+            <li><details><summary>Legacy entity migration</summary>
+              <ul>
+                <li><a href="#">Migration FAQ (2019)</a></li>
+                <li><a href="#">Migration FAQ (2020 revision)</a></li>
+                <li><a href="#">Exceptions register</a></li>
+              </ul></details></li>
+          </ul></details></li>
+        <li><details><summary>Credentials</summary>
+          <ul>
+            <li><a href="#">Client identifiers and naming rules</a></li>
+            <li><a href="#">Secret rotation procedure</a></li>
+            <li><a href="#">Certificate pinning guidance</a></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li><details open><summary>Access and Onboarding</summary>
+      <ul>
+        <li><a href="#" aria-current="page" class="current">Sandbox and Production Access Request</a></li>
+        <li><a href="#">Access request FAQ</a></li>
+        <li><a href="#">Approval matrix (v2, superseded)</a></li>
+        <li><a href="#">Approval matrix (v3, pending review)</a></li>
+        <li><details><summary>Environment Details</summary>
+          <ul>
+            <li><a href="#">Sandbox endpoints and base URLs</a></li>
+            <li><a href="#">Production endpoints and base URLs</a></li>
+            <li><a href="#">Regional gateway topology</a></li>
+            <li><a href="#">Known sandbox limitations</a></li>
+            <li><details><summary>Historic environments</summary>
+              <ul>
+                <li><a href="#">UAT-2 (decommissioned)</a></li>
+                <li><a href="#">UAT-3 (decommissioned)</a></li>
+                <li><a href="#">Perf-lab (retired)</a></li>
+              </ul></details></li>
+          </ul></details></li>
+      </ul></details></li>
+    <li><details><summary>Authentication and Security</summary>
+      <ul>
+        <li><details><summary>OAuth 2.0</summary>
+          <ul>
+            <li><a href="#">Grant types supported</a></li>
+            <li><a href="#">PKCE requirements</a></li>
+            <li><a href="#">Token lifetimes and refresh policy</a></li>
+            <li><a href="#">Scope catalogue (draft)</a></li>
+          </ul></details></li>
+        <li><details><summary>Mutual TLS</summary>
+          <ul>
+            <li><a href="#">Client certificate profile</a></li>
+            <li><a href="#">Intermediate CA chain</a></li>
+            <li><a href="#">Revocation checking (CRL vs OCSP)</a></li>
+          </ul></details></li>
+        <li><details><summary>Message Signing</summary>
+          <ul>
+            <li><a href="#">JWS algorithm allow-list</a></li>
+            <li><a href="#">Detached payload handling</a></li>
+            <li><a href="#">Key rotation schedule</a></li>
+          </ul></details></li>
+        <li><a href="#">Threat model (ref. TM-0412)</a></li>
+      </ul></details></li>
+    <li><details><summary>API Reference</summary>
+      <ul>
+        <li><details><summary>Account Services v1</summary>
+          <ul><li><a href="#">Endpoints</a></li><li><a href="#">Error codes</a></li><li><a href="#">Pagination (cursor vs offset)</a></li></ul></details></li>
+        <li><details><summary>Payment Initiation v2</summary>
+          <ul><li><a href="#">Endpoints</a></li><li><a href="#">Idempotency keys</a></li><li><a href="#">Status callbacks</a></li></ul></details></li>
+        <li><details><summary>Consent Management v1</summary>
+          <ul><li><a href="#">Endpoints</a></li><li><a href="#">Consent expiry handling</a></li></ul></details></li>
+        <li><details><summary>Webhooks</summary>
+          <ul><li><a href="#">Retry policy</a></li><li><a href="#">Signature verification</a></li><li><a href="#">Dead letter queue</a></li></ul></details></li>
+      </ul></details></li>
+    <li><details><summary>Operations</summary>
+      <ul>
+        <li><a href="#">Rate limits and quotas</a></li>
+        <li><a href="#">Incident runbook (partner-facing)</a></li>
+        <li><a href="#">Status page subscription</a></li>
+        <li><details><summary>Change Advisory</summary>
+          <ul><li><a href="#">Change calendar</a></li><li><a href="#">Freeze windows</a></li><li><a href="#">CAB minutes archive</a></li></ul></details></li>
+      </ul></details></li>
+    <li><details><summary>Compliance and Governance</summary>
+      <ul>
+        <li><a href="#">Data residency statement</a></li>
+        <li><a href="#">Retention schedule</a></li>
+        <li><a href="#">DPA template references</a></li>
+        <li><a href="#">Audit evidence index</a></li>
+      </ul></details></li>
+    <li><details><summary>Archive</summary>
+      <ul>
+        <li><a href="#">Old partner onboarding (2014)</a></li>
+        <li><a href="#">Old partner onboarding (2016)</a></li>
+        <li><a href="#">Do not use - see v3 approval matrix</a></li>
+      </ul></details></li>
+  </ul>
+</aside>
+
+<main id="main" class="body">
+  <div id="main-content" tabindex="-1"></div>
+  <p class="crumbs"><a href="#">Internal Wiki</a> &raquo; <a href="#">Spaces</a> &raquo; <a href="#">Partner Developer Platform</a> &raquo; <a href="#">Access and Onboarding</a> &raquo; Sandbox and Production Access Request</p>
+
+  <p class="actions"><a href="#">Edit</a> <a href="#">Watch</a> <a href="#">Share</a> <a href="#">Restrictions</a> <a href="#">Page history</a> <a href="#">Info</a> <a href="#">Export to PDF</a> <a href="#">Export to Word</a> <a href="#">Printable version</a></p>
+
+  <div class="box" role="note" aria-label="Important notice">
+    <p><strong>IMPORTANT NOTICE:</strong> This page is documentation only. This page cannot be saved as a form. This page cannot be submitted. Any values entered into the fields below are not stored, transmitted or processed by the partner developer platform. Requests for sandbox or production access must be sent by email to the generic address listed in the Contact paragraph at the end of this page. Do not attempt to submit this page through the browser, and do not use the Save, Submit or Preview controls to request access; they are retained for legacy reasons only.</p>
+  </div>
+
+  <div class="body">
+  <p>Use this page to request access to the sandbox and production environments of the partner developer platform, which is the platform through which external and internal API product partners connect their APIs to the company's downstream systems. Requests are reviewed against the approval matrix (v3, pending review) and the threat model (ref. TM-0412) and may be routed to the Change Advisory process if the requested environment is production. Please read the Access request FAQ before completing this page, and note that the fields below are presented for reference so that partners understand the information that will ultimately be required during the formal onboarding conversation with the Platform Team. Each numbered item below corresponds to a question asked in the formal onboarding conversation, and partners should prepare answers in advance. Where a question is marked as applicable to production only, sandbox requests may leave that item blank. Items marked with an asterisk are mandatory for production requests and optional for sandbox requests, except where the Approval matrix indicates otherwise.</p>
+
+  <form id="accessForm" onsubmit="return false;" novalidate>
+  <p class="field">
+  1. Legal name of the partner organisation exactly as registered with the relevant company registry* <input type="text" id="q1" name="q1" size="30" autocomplete="off">
+  2. Registration number and jurisdiction of incorporation* <input type="text" id="q2" name="q2" size="24">
+  3. Partner ID previously issued by the partner onboarding team, if any <input type="text" id="q3" name="q3" size="16">
+  4. Legal entity type <select id="q4" name="q4"><option>Select an option</option><option>Private limited company</option><option>Public limited company</option><option>Limited liability partnership</option><option>Sole trader</option><option>Other (see FAQ)</option></select>
+  5. Name of the accountable business owner (must be a named individual, not a distribution list)* <input type="text" id="q5" name="q5" size="24">
+  6. Email address of the technical contact who will hold credentials for the sandbox environment* <input type="text" id="q6" name="q6" size="24">
+  7. Email address of the security contact who will receive vulnerability notifications* <input type="text" id="q7" name="q7" size="24">
+  8. Time zone of the technical contact for incident escalation <select id="q8" name="q8"><option>Select an option</option><option>UTC</option><option>UTC+01:00 (CET)</option><option>UTC+05:30 (IST)</option><option>UTC-05:00 (EST)</option><option>UTC-08:00 (PST)</option><option>Other</option></select>
+  9. Intended environment* <input type="radio" id="q9a" name="q9" value="sandbox"> <label for="q9a">Sandbox only</label> <input type="radio" id="q9b" name="q9" value="production"> <label for="q9b">Production (requires CAB reference)</label> <input type="radio" id="q9c" name="q9" value="both"> <label for="q9c">Both</label>
+  10. Change Advisory reference number, if production access is requested <input type="text" id="q10" name="q10" size="16">
+  11. OAuth 2.0 client type <select id="q11" name="q11"><option>Select an option</option><option>Confidential</option><option>Public (native application)</option><option>Public (single page application)</option></select>
+  12. Grant types required (tick all that apply) <input type="checkbox" id="q12a" name="q12" value="authorization_code"> <label for="q12a">authorization_code</label> <input type="checkbox" id="q12b" name="q12" value="client_credentials"> <label for="q12b">client_credentials</label> <input type="checkbox" id="q12c" name="q12" value="refresh_token"> <label for="q12c">refresh_token</label> <input type="checkbox" id="q12d" name="q12" value="device_code"> <label for="q12d">device_code</label>
+  13. Will PKCE (S256) be used for every authorization code exchange? <input type="radio" id="q13a" name="q13" value="yes"> <label for="q13a">Yes</label> <input type="radio" id="q13b" name="q13" value="no"> <label for="q13b">No (explain in the free-text section)</label>
+  14. Redirect URIs for the sandbox environment, one per line, must be HTTPS and must not contain wildcards <textarea id="q14" name="q14" rows="2" cols="40"></textarea>
+  15. Redirect URIs for the production environment, one per line, must be HTTPS and must not contain wildcards <textarea id="q15" name="q15" rows="2" cols="40"></textarea>
+  16. Requested OAuth scopes, space delimited, using the names in the Scope catalogue (draft) <input type="text" id="q16" name="q16" size="40">
+  17. Requested access token lifetime in seconds, between 300 and 3600 <input type="text" id="q17" name="q17" size="8">
+  18. Refresh token rotation policy <select id="q18" name="q18"><option>Select an option</option><option>Rotate on every use</option><option>Rotate on a fixed schedule</option><option>No rotation (not recommended)</option></select>
+  19. Mutual TLS client certificate subject distinguished name (CN and O fields only) <input type="text" id="q19" name="q19" size="36">
+  20. SHA-256 fingerprint of the client certificate public key, colon delimited, 32 octets <input type="text" id="q20" name="q20" size="50">
+  21. Certificate issuing CA, as listed in the Intermediate CA chain <input type="text" id="q21" name="q21" size="24">
+  22. Revocation checking method supported by the partner client <select id="q22" name="q22"><option>Select an option</option><option>OCSP stapling</option><option>OCSP (online)</option><option>CRL (scheduled download)</option><option>None (requires exception)</option></select>
+  23. JWS signing algorithm to be used for signed request objects <select id="q23" name="q23"><option>Select an option</option><option>PS256</option><option>ES256</option><option>EdDSA</option><option>RS256 (deprecated, exception required)</option></select>
+  24. Is the payload detached from the JWS compact serialisation? <input type="radio" id="q24a" name="q24" value="yes"> <label for="q24a">Yes</label> <input type="radio" id="q24b" name="q24" value="no"> <label for="q24b">No</label>
+  25. Signing key rotation interval in days, minimum 90 <input type="text" id="q25" name="q25" size="6">
+  26. Source IP ranges to be placed on the production allow-list, in CIDR notation, comma separated* <input type="text" id="q26" name="q26" size="40">
+  27. Whether the partner gateway performs TLS termination before the request reaches the partner system <input type="radio" id="q27a" name="q27" value="yes"> <label for="q27a">Yes</label> <input type="radio" id="q27b" name="q27" value="no"> <label for="q27b">No</label>
+  28. Minimum TLS version supported by the partner client <select id="q28" name="q28"><option>Select an option</option><option>TLS 1.2</option><option>TLS 1.3</option></select>
+  29. Permitted cipher suites, referenced against the approved cipher list in the Security section <input type="text" id="q29" name="q29" size="40">
+  30. Expected steady-state requests per second in the production environment* <input type="text" id="q30" name="q30" size="8">
+  31. Expected peak burst requests per second, and the duration of the burst in seconds <input type="text" id="q31" name="q31" size="8"> <input type="text" id="q31b" name="q31b" size="8">
+  32. Requested rate limit tier (see Rate limits and quotas) <select id="q32" name="q32"><option>Select an option</option><option>Tier 1 (sandbox default)</option><option>Tier 2</option><option>Tier 3</option><option>Tier 4 (CAB approval required)</option><option>Bespoke (see FAQ)</option></select>
+  33. Which API families will be consumed, selected from the reference section above (Account Services v1, Payment Initiation v2, Consent Management v1, Webhooks) <input type="text" id="q33" name="q33" size="40">
+  34. Idempotency key header format used on state-changing requests <select id="q34" name="q34"><option>Select an option</option><option>UUID v4</option><option>UUID v7</option><option>Opaque string up to 64 characters</option></select>
+  35. Will the partner consume status callbacks, webhooks, or both? <input type="radio" id="q35a" name="q35" value="callbacks"> <label for="q35a">Status callbacks</label> <input type="radio" id="q35b" name="q35" value="webhooks"> <label for="q35b">Webhooks</label> <input type="radio" id="q35c" name="q35" value="both"> <label for="q35c">Both</label>
+  36. Public HTTPS endpoint for webhook delivery, which must present a valid certificate chain and must not redirect <input type="text" id="q36" name="q36" size="40">
+  37. Data residency region of the partner system that will receive payment or account data <select id="q37" name="q37"><option>Select an option</option><option>EU (Frankfurt)</option><option>EU (Dublin)</option><option>UK (London)</option><option>US (Virginia)</option><option>Other (see FAQ)</option></select>
+  38. Will cardholder data, or data within the PCI DSS scope, be transmitted to or from the partner system? <input type="radio" id="q38a" name="q38" value="yes"> <label for="q38a">Yes (SAQ D or equivalent required)</label> <input type="radio" id="q38b" name="q38" value="no"> <label for="q38b">No</label>
+  39. Date of most recent independent security assessment or penetration test, and the reference to the findings register <input type="text" id="q39" name="q39" size="24"> <input type="text" id="q39b" name="q39b" size="16">
+  40. Attestation reference (SOC 2 Type II period end date, ISO 27001 certificate number, or equivalent) <input type="text" id="q40" name="q40" size="30">
+  41. Data retention period in days for request and response payloads held by the partner system, minimum 0 maximum 2555 <input type="text" id="q41" name="q41" size="8">
+  42. Reference to the executed Data Processing Agreement, template version 4 or later <input type="text" id="q42" name="q42" size="24">
+  43. Does the partner system log full request bodies, including headers, to a third-party log aggregation service? <input type="radio" id="q43a" name="q43" value="yes"> <label for="q43a">Yes (name the vendor in free text)</label> <input type="radio" id="q43b" name="q43" value="no"> <label for="q43b">No</label>
+  44. Name of the partner software development kit or library in use, with version, if applicable <input type="text" id="q44" name="q44" size="30">
+  45. Any additional technical constraints, dependencies, or exceptions requested, in free text. Please reference the relevant section of the FAQ for each exception. <textarea id="q45" name="q45" rows="4" cols="60"></textarea>
+  46. Confirmation that the partner has read the Access request FAQ, the threat model reference, and the Approval matrix (v3, pending review) <input type="checkbox" id="q46" name="q46" value="yes"> <label for="q46">I confirm I have read these documents, understand that they may change, and accept that this page is not a valid submission channel</label>
+  </p>
+
+  <p class="btns">
+    <button type="button" id="btnSave">Save</button>
+    <button type="button" id="btnPreview">Preview</button>
+    <button type="button" id="btnSubmit">Submit request</button>
+    <button type="button" id="btnCancel">Cancel</button>
+  </p>
+  <p id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <p>Contact: For questions about this page, sandbox access, or production access, please email the generic partner developer platform mailbox at <a href="mailto:partnerdevplatform-access@company-mail.example">partnerdevplatform-access@company-mail.example</a>. Requests sent to individual members of the Platform Team will be forwarded to the generic mailbox and may be delayed. Please do not include credentials, private keys, client secrets, or personal data in any email. Requests without a Partner ID, a registration number, and a named accountable business owner will not be triaged. Responses are typically issued within ten working days, subject to the Approval matrix (v3, pending review), and the Platform Team reserves the right to request additional information via the same mailbox at any point in the process. For urgent production incidents, refer to the Incident runbook (partner-facing) rather than this mailbox.</p>
+  </div>
+
+  <p class="meta">Created by Platform Team (Partner Developer Platform), last modified by Platform Team on the first working day of the quarter. Labels: access, onboarding, sandbox, production, oauth, mtls, legacy, review-pending. No attachments.</p>
+
+  <div id="comments">
+    <p><strong>Comments (3)</strong></p>
+    <p>Partner Team: The mandatory asterisks do not match the Approval matrix. Please reconcile before the next review cycle.</p>
+    <p>Security Team: Item 43 needs a link to the approved logging vendor list. Also see TM-0412 section 4.2 for the revocation requirement.</p>
+    <p>Platform Team: Noted. Form is documentation only and cannot be saved as a form. Please use the generic mailbox for requests. Will update the approval matrix link when v3 is signed off.</p>
+  </div>
+</main>
+</div>
+
+<script>
+(function () {
+  var msg = "This page cannot be saved as a form and cannot be submitted. Please send your request by email to partnerdevplatform-access@company-mail.example.";
+  var status = document.getElementById("status");
+  function show(text) { status.textContent = text; }
+  document.getElementById("btnSave").addEventListener("click", function () { show("Save is not available. " + msg); });
+  document.getElementById("btnPreview").addEventListener("click", function () { show("Preview is not available. " + msg); });
+  document.getElementById("btnSubmit").addEventListener("click", function () { show("Submit is not available. " + msg); });
+  document.getElementById("btnCancel").addEventListener("click", function () {
+    document.getElementById("accessForm").reset();
+    show("Form values cleared. Nothing was saved or submitted.");
+  });
+  var links = document.querySelectorAll('#sidebar a, .actions a, #header a, .crumbs a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function (e) {
+      if (this.getAttribute("href") === "#") { e.preventDefault(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

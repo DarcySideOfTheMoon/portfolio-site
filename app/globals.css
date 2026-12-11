@@ -464,6 +464,40 @@ body {
   margin-bottom: 0;
 }
 
+.case-study__prose strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.case-study__prose a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: #c8c8c8;
+  text-underline-offset: 3px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.case-study__prose a:hover {
+  text-decoration-color: var(--color-text);
+}
+
+.case-study__subheading {
+  margin: 2rem 0 0.85rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--color-text);
+  text-transform: none;
+}
+
+/* first-of-type: ignores leading whitespace text nodes that break :first-child */
+.case-study__prose > .case-study__subheading:first-of-type {
+  margin-top: 0;
+}
+
 .case-study--wide {
   max-width: 900px;
 }

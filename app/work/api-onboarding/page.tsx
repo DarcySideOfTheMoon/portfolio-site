@@ -8,10 +8,9 @@ export const metadata: Metadata = {
     "Replaced a long partner API intake with a saved, staged workflow so Product Managers and engineers could reach integration readiness faster.",
 };
 
-/** Replace these when the video and remaining prototypes are ready. */
-const VIDEO_URL = "#";
-const BEFORE_URL = "#";
-const AFTER_URL = "/prototypes/api-onboarding/after";
+/** Standalone prototypes served as static files from public/, opened in a new tab. */
+const BEFORE_URL = "/prototypes/api-onboarding/before.html";
+const AFTER_URL = "/prototypes/api-onboarding/after.html";
 
 export default function ApiOnboardingPage() {
   return (
@@ -26,21 +25,19 @@ export default function ApiOnboardingPage() {
         </p>
       }
     >
-      <CaseStudySection heading="Watch and try it">
+      <CaseStudySection heading="Try the prototypes">
         <ul>
           <li>
-            <a href={VIDEO_URL}>Watch the video walkthrough</a>: captions and a
-            full transcript included
-          </li>
-          <li>
-            <a href={BEFORE_URL}>Try the before prototype</a>: the legacy intake,
-            recreated
+            <a href={BEFORE_URL} target="_blank" rel="noopener noreferrer">
+              Explore the Before Experience
+            </a>
+            : the legacy wiki intake form
           </li>
           <li>
             <a href={AFTER_URL} target="_blank" rel="noopener noreferrer">
-              Try the after prototype
+              Explore the After Experience
             </a>
-            : the progressive onboarding flow, with sample data
+            : the staged, saved onboarding workflow, with sample data
           </li>
         </ul>
       </CaseStudySection>

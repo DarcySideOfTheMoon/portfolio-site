@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Partner Onboarding</title>
+<style>
+/* API Partner Onboarding - after prototype styles */
+:root {
+  --primary: #1a73e8;
+  --primary-dark: #174ea6;
+  --primary-soft: #e8f0fe;
+  --text: #202124;
+  --muted: #5f6368;
+  --bg: #f1f3f4;
+  --card: #ffffff;
+  --border: #dadce0;
+  --input-border: #80868b;
+  --error: #c5221f;
+  --error-soft: #fce8e6;
+  --success: #137333;
+  --success-soft: #e6f4ea;
+  --shadow: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+  --shadow-lg: 0 4px 12px rgba(60,64,67,.25);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Google Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -80px; background: #fff; padding: 8px 12px; z-index: 100; border-radius: 4px; box-shadow: var(--shadow-lg); }
+.skip:focus { top: 8px; }
+
+/* Header */
+.app-header {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-size: 20px; color: var(--text); font-weight: 500; }
+.brand-mark {
+  width: 32px; height: 32px; border-radius: 8px; background: var(--primary);
+  color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px;
+}
+.header-meta { font-size: 14px; color: var(--muted); }
+.header-meta strong { color: var(--text); font-weight: 500; }
+
+/* Sectioned progress bar */
+.progress-wrap { background: var(--card); padding: 16px 24px 12px; border-bottom: 1px solid var(--border); }
+.progress-label { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 8px; flex-wrap: wrap; gap: 4px; }
+.progress-label strong { color: var(--text); font-weight: 500; }
+.progress-segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.segment { height: 8px; border-radius: 4px; background: #e8eaed; overflow: hidden; }
+.segment-fill { height: 100%; width: 0; background: var(--primary); border-radius: 4px; transition: width .35s ease; }
+.segment.is-done .segment-fill { background: var(--success); }
+.segment-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.segment-names span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Prototype controls for managers */
+.proto { background: #fff8e1; border-bottom: 1px solid #f9d56e; padding: 8px 24px; font-size: 14px; }
+.proto summary { cursor: pointer; font-weight: 500; color: #7a5b00; }
+.proto-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.proto-grid label { color: var(--text); }
+.proto-grid select { padding: 6px; font-size: 14px; border: 1px solid var(--input-border); border-radius: 4px; }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; padding: 24px; max-width: 1280px; margin: 0 auto; }
+.stepper { position: sticky; top: 140px; align-self: start; }
+.stepper h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; font-weight: 500; }
+.stepper ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.step-btn {
+  width: 100%; text-align: left; display: grid; grid-template-columns: 36px 1fr; gap: 8px;
+  padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  cursor: pointer; font: inherit; color: var(--text);
+}
+.step-btn:hover { border-color: var(--input-border); }
+.step-btn[aria-current="step"] { border: 2px solid var(--primary); background: var(--primary-soft); padding: 11px; }
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 500; background: #e8eaed; color: var(--muted);
+}
+.step-name { font-weight: 500; display: block; }
+.step-state { font-size: 13px; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; }
+.state-inprogress .step-num { background: var(--primary); color: #fff; }
+.state-inprogress .step-state { color: var(--primary-dark); }
+.state-notopened .step-state { color: var(--muted); }
+.state-completed .step-num { background: var(--success); color: #fff; }
+.state-completed .step-state { color: var(--success); }
+
+/* Cards and forms */
+.card { background: var(--card); border-radius: 12px; box-shadow: var(--shadow); padding: 28px; }
+.page-head h1 { font-size: 28px; font-weight: 400; margin: 0 0 8px; }
+.page-head p { margin: 0; color: var(--muted); }
+.form-section { margin-top: 24px; padding-top: 8px; border-top: 1px solid var(--border); }
+.form-section:first-of-type { border-top: 0; margin-top: 16px; }
+.form-section h2 { font-size: 20px; font-weight: 500; margin: 12px 0 4px; }
+.form-section > p.section-intro { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+.sub-tag { display: inline-block; font-size: 12px; font-weight: 500; color: var(--primary-dark); background: var(--primary-soft); padding: 2px 10px; border-radius: 12px; margin-bottom: 4px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset[disabled] { opacity: .55; }
+.grid-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.field { display: flex; flex-direction: column; min-width: 0; }
+.field.span-2 { grid-column: 1 / -1; }
+.label-row { display: flex; align-items: center; gap: 8px; }
+.field label { font-size: 14px; font-weight: 500; color: var(--text); }
+.req { color: var(--error); margin-left: 2px; }
+.help-btn {
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--input-border);
+  background: #fff; color: var(--primary-dark); font: 500 13px/1 inherit; cursor: pointer; padding: 0;
+  display: inline-grid; place-items: center; flex: 0 0 auto;
+}
+.help-btn[aria-expanded="true"] { background: var(--primary-soft); border-color: var(--primary); }
+.tip {
+  margin: 8px 0 4px; padding: 12px 14px; background: #fff; border: 1px solid var(--border);
+  border-left: 4px solid var(--primary); border-radius: 8px; box-shadow: var(--shadow-lg);
+  font-size: 14px; color: var(--text); position: relative;
+}
+.tip[hidden] { display: none; }
+.tip p { margin: 0 0 6px; }
+.tip p:last-child { margin-bottom: 0; }
+.tip .ex-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.tip code { display: inline-block; background: #f1f3f4; padding: 2px 6px; border-radius: 4px; font-family: "Roboto Mono", Consolas, monospace; font-size: 13px; }
+.field input, .field select, .field textarea {
+  margin-top: 6px; width: 100%; font: inherit; font-size: 16px; color: var(--text);
+  padding: 12px 14px; border: 1px solid var(--input-border); border-radius: 4px; background: #fff; min-height: 48px;
+}
+.field textarea { min-height: 96px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #6b6f74; opacity: 1; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--primary); outline-offset: -1px; border-color: var(--primary); }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border: 2px solid var(--error); }
+.hint { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.err { margin: 6px 0 0; font-size: 13px; color: var(--error); font-weight: 500; min-height: 0; }
+.err:empty { display: none; }
+
+/* Error summary */
+.error-summary { border: 1px solid var(--error); background: var(--error-soft); border-radius: 8px; padding: 16px 20px; margin: 0 0 20px; }
+.error-summary h2 { font-size: 16px; color: var(--error); margin: 0 0 8px; font-weight: 500; }
+.error-summary ul { margin: 0; padding-left: 20px; }
+.error-summary a { color: var(--error); font-weight: 500; }
+.error-summary[hidden] { display: none; }
+
+/* Notices */
+.notice { border-radius: 8px; padding: 12px 16px; font-size: 14px; margin: 0 0 16px; }
+.notice-info { background: var(--primary-soft); color: var(--text); }
+.notice-success { background: var(--success-soft); color: var(--success); }
+.notice-warn { background: #fef7e0; color: #7a4f00; }
+.notice[hidden] { display: none; }
+.link-box { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.link-box code { word-break: break-all; font-size: 13px; background: #fff; padding: 6px 8px; border-radius: 4px; border: 1px solid var(--border); flex: 1 1 260px; }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+.actions-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn {
+  font: inherit; font-size: 15px; font-weight: 500; padding: 10px 22px; border-radius: 20px;
+  border: 1px solid var(--input-border); background: #fff; color: var(--primary-dark); cursor: pointer; min-height: 40px;
+}
+.btn:hover { background: var(--primary-soft); }
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: var(--shadow); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-text { border-color: transparent; background: transparent; }
+.btn-danger { color: var(--error); }
+.btn-small { font-size: 14px; padding: 6px 14px; min-height: 34px; }
+
+/* Side checklist */
+.with-side { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.checklist h3 { font-size: 16px; font-weight: 500; margin: 0 0 6px; }
+.checklist p.lead { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+.checklist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checklist li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14px; }
+.checklist-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+.checklist-tools .btn { font-size: 14px; padding: 6px 14px; min-height: 36px; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.check-status { font-size: 13px; color: var(--success); min-height: 1.5em; margin: 0 0 12px; }
+.check-status:empty { min-height: 0; margin: 0 0 4px; }
+.check-mark { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; border: 1px solid var(--input-border); background: #fff; }
+.check-mark.is-ready { background: var(--success); border-color: var(--success); color: #fff; }
+.check-group { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 6px; }
+.check-meta { font-size: 13px; color: var(--muted); }
+
+/* Account and return panels */
+.panel { background: var(--bg); border-radius: 8px; padding: 16px; margin-top: 16px; }
+.panel h3 { font-size: 16px; font-weight: 500; margin: 0 0 6px; }
+.panel p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.inline-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+.inline-form .field input { margin-top: 4px; min-height: 44px; }
+.inline-form .btn { min-height: 44px; }
+
+.app-footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .with-side { grid-template-columns: 1fr; }
+  .checklist { order: -1; }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+  .stepper { position: static; }
+  .stepper ol { grid-template-columns: repeat(2, 1fr); }
+  .inline-form { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .app-header { padding: 12px 16px; }
+  .progress-wrap { padding: 12px 16px; }
+  .card { padding: 20px 16px; }
+  .grid-fields { grid-template-columns: 1fr; }
+  .stepper ol { grid-template-columns: 1fr; }
+  .segment-names { font-size: 11px; }
+  .actions { flex-direction: column-reverse; align-items: stretch; }
+  .actions-group { justify-content: stretch; }
+  .actions-group .btn { flex: 1 1 auto; }
+  .page-head h1 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main-content">Skip to form</a>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">A</span>
+    <span>API Partner Onboarding</span>
+  </div>
+  <div class="header-meta" id="header-meta" aria-live="polite">Not signed in</div>
+</header>
+
+<div class="progress-wrap" aria-label="Form progress">
+  <div id="progress"></div>
+</div>
+
+<details class="proto">
+  <summary>Prototype controls for reviewers (demo only)</summary>
+  <div class="proto-grid">
+    <label for="proto-role">View as</label>
+    <select id="proto-role">
+      <option value="business">Business user</option>
+      <option value="technical">Technical lead (magic link)</option>
+    </select>
+    <label for="proto-step">Jump to step</label>
+    <select id="proto-step"></select>
+    <button type="button" class="btn btn-small" id="proto-fill">Fill every step with example answers</button>
+    <button type="button" class="btn btn-small btn-danger" id="proto-reset">Reset demo</button>
+  </div>
+  <p style="margin:10px 0 0;color:#5f6368">Answers persist in this browser only. Clicking Save stores them. Typing without saving is lost on reload.</p>
+</details>
+
+<div class="layout">
+  <aside class="stepper" id="stepper" aria-label="Form steps"></aside>
+  <main id="main-content" tabindex="-1" style="min-width:0;outline:none"></main>
+</div>
+
+<footer class="app-footer">API Partner Onboarding prototype. Not connected to live systems.</footer>
+
+<script>
+/* API Partner Onboarding - content model (fields, examples, tooltip copy) */
+window.ONBOARDING_CONTENT = {
+  steps: [
+    {
+      id: 'signup',
+      number: 1,
+      title: 'Sign up',
+      owner: 'business',
+      intro: 'Enter your name, work email, and business team to create your account. Then describe the API you need. You can save and come back at any time.',
+      groups: [
+        {
+          id: 'getstarted',
+          title: 'Get started',
+          intro: 'Just these three details are needed to create your account.',
+          signupGroup: true,
+          fields: [
+            { id: 'name', label: 'Employee name', type: 'text', required: true,
+              placeholder: 'e.g. Maya Chen',
+              hint: 'Your full name as it appears in the employee directory.',
+              help: { summary: 'Your full name as it appears in the HR directory. Reviewers use it to match this request to your employee record.', example: 'Maya Chen' } },
+            { id: 'email', label: 'Contact email', type: 'email', required: true, check: 'email',
+              placeholder: 'e.g. maya.chen@example.com',
+              hint: 'Used for account updates and sign-in links.',
+              help: { summary: 'Your work email. Account updates and sign-in links are sent here. Use a shared inbox only if your team monitors it.', example: 'maya.chen@example.com' } },
+            { id: 'team', label: 'Business team', type: 'text', required: true,
+              placeholder: 'e.g. Payments Operations',
+              hint: 'Use the exact name from the team directory.',
+              help: { summary: 'The business team that owns this integration. Your sign-in uses this name with your email, so use the exact directory name.', example: 'Payments Operations' } }
+          ]
+        },
+        {
+          id: 'project',
+          title: 'Project details',
+          intro: 'Unlocks after you sign up. Your technical lead completes the steps that follow.',
+          fields: [
+            { id: 'role', label: 'Your role', type: 'text', required: true,
+              placeholder: 'e.g. Product Manager',
+              hint: 'Your job title.',
+              help: { summary: 'Your job title. Used to route approvals to the right reviewer.', example: 'Senior Product Manager' } },
+            { id: 'location', label: 'Location', type: 'text', required: true,
+              placeholder: 'e.g. Austin, TX',
+              hint: 'City and state, or city and country.',
+              help: { summary: 'Where the business team is based. Used to set data residency defaults.', example: 'Austin, TX' } },
+            { id: 'apiName', label: 'API name', type: 'text', required: true,
+              placeholder: 'e.g. Payments Initiation API',
+              hint: 'The name as listed in the API catalog.',
+              help: { summary: 'The exact name of the banking API you need, as it appears in the API catalog.', example: 'Payments Initiation API' } },
+            { id: 'techLeadName', label: 'Technical lead name', type: 'text', required: true,
+              placeholder: 'e.g. Dev Okafor',
+              hint: 'The engineer who builds and runs the integration.',
+              help: { summary: 'The engineer accountable for building and operating the integration. They complete steps 2 to 4.', example: 'Dev Okafor' } },
+            { id: 'techLeadEmail', label: 'Technical lead email', type: 'email', required: true, check: 'email',
+              placeholder: 'e.g. dev.okafor@example.com',
+              hint: 'We send the technical lead a sign-in link here.',
+              help: { summary: 'Where the magic sign-in link is sent. Must be a work email address.', example: 'dev.okafor@example.com' } },
+            { id: 'vendorId', label: 'Vendor ID', type: 'text', required: true, check: 'vendor',
+              placeholder: 'e.g. VND-004821',
+              hint: 'Format VND-000000. From procurement.',
+              help: { summary: 'The vendor identifier issued by procurement. Required for the contract check before any sandbox access is granted.', example: 'VND-004821' } },
+            { id: 'goalDate', label: 'Goal date for completion', type: 'date', required: true, check: 'future',
+              hint: 'The date you need production access. Most onboarding takes 6 to 10 weeks.',
+              help: { summary: 'The date you need production access. Dates are planning targets, not commitments.', example: 'Any date at least 6 weeks away' } }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'sandbox',
+      number: 2,
+      title: 'API sandbox info',
+      owner: 'technical',
+      intro: 'Your technical lead enters the details of the sandbox environment. Sandbox access is used to test your integration before production.',
+      groups: [
+        {
+          id: 'sandboxInfo',
+          title: 'Sandbox connection',
+          intro: 'These values come from the sandbox registration email.',
+          fields: [
+            { id: 'sbxBaseUrl', label: 'Sandbox base URL', type: 'text', required: true, check: 'https',
+              placeholder: 'e.g. https://sandbox.api.example-bank.com/v2',
+              hint: 'Starts with https:// and includes the API version.',
+              help: { summary: 'The root address for every sandbox request. Include the protocol and API version. Do not add a trailing slash.', example: 'https://sandbox.api.example-bank.com/v2' } },
+            { id: 'sbxClientId', label: 'Sandbox client ID', type: 'text', required: true,
+              placeholder: 'e.g. cli_sbx_7f3a91c2',
+              hint: 'Public identifier. Never enter the client secret here.',
+              help: { summary: 'The public identifier issued when your sandbox client was registered. It is safe to store in configuration. The client secret is never entered in this form.', example: 'cli_sbx_7f3a91c2' } },
+            { id: 'redirectUri', label: 'Redirect URI', type: 'text', required: true, check: 'https',
+              placeholder: 'e.g. https://partner.example.com/oauth/callback',
+              hint: 'Must match a registered value exactly.',
+              help: { summary: 'The address the bank sends users back to after consent. It must match a registered value exactly, including path and trailing slash.', example: 'https://partner.example.com/oauth/callback' } },
+            { id: 'authFlow', label: 'Authentication method', type: 'select', required: true,
+              options: ['Client credentials', 'Authorization code with PKCE', 'Mutual TLS with client credentials'],
+              hint: 'Choose the flow your integration uses.',
+              help: { summary: 'Server-to-server services usually use client credentials. Customer-facing apps use authorization code with PKCE. Mutual TLS adds certificate authentication on top.', example: 'Mutual TLS with client credentials' } },
+            { id: 'testAccounts', label: 'Test account numbers', type: 'textarea', required: true,
+              placeholder: 'e.g. Checking 0001-0042, Savings 0001-0043',
+              hint: 'One per line. Use accounts with known balances.',
+              help: { summary: 'Sandbox accounts with known balances, one per line. The bank uses them to reproduce your test cases.', example: 'Checking 0001-0042 (balance $2,450.00)' } }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'apidetails',
+      number: 3,
+      title: 'API details',
+      owner: 'technical',
+      intro: 'Describe the scopes, webhooks, and limits you need for production. Reviewers use this section to size the quota and approve data access.',
+      groups: [
+        {
+          id: 'apiInfo',
+          title: 'Scopes, events, and limits',
+          intro: 'Request only what your integration needs. Scopes you do not use may be removed at review.',
+          fields: [
+            { id: 'scopes', label: 'Requested scopes', type: 'text', required: true,
+              placeholder: 'e.g. accounts.read transactions.read payments.write',
+              hint: 'Space-separated list.',
+              help: { summary: 'Space-separated OAuth scopes. Request the minimum set your integration uses.', example: 'accounts.read transactions.read payments.write' } },
+            { id: 'webhookUrl', label: 'Webhook endpoint URL', type: 'text', required: true, check: 'https',
+              placeholder: 'e.g. https://hooks.partner.example.com/bank/events',
+              hint: 'HTTPS only. Must answer within 5 seconds.',
+              help: { summary: 'The HTTPS endpoint the bank posts events to. It must return a 2xx response within 5 seconds, or the event is retried.', example: 'https://hooks.partner.example.com/bank/events' } },
+            { id: 'secretLocation', label: 'Where the webhook signing secret is stored', type: 'text', required: true,
+              placeholder: 'e.g. AWS Secrets Manager: prod/bank-webhook',
+              hint: 'Name the vault and path. Never the secret itself.',
+              help: { summary: 'Name the vault and path where the signing secret lives. Do not paste the secret into this form.', example: 'AWS Secrets Manager: prod/bank-webhook' } },
+            { id: 'rpm', label: 'Expected requests per minute', type: 'number', required: true, check: 'int',
+              placeholder: 'e.g. 600',
+              hint: 'Peak sustained rate across all endpoints.',
+              help: { summary: 'Your peak sustained request rate across all endpoints. Used to set the production quota.', example: '600' } },
+            { id: 'residency', label: 'Data residency', type: 'select', required: true,
+              options: ['United States', 'European Union', 'Canada', 'Other'],
+              hint: 'Must match your contract.',
+              help: { summary: 'The region where account data is stored and processed. It must match the terms in your contract.', example: 'United States' } },
+            { id: 'certExpiry', label: 'Client certificate expiry date', type: 'date', required: true, check: 'future',
+              hint: 'Renew at least 30 days before this date.',
+              help: { summary: 'The expiry date of your mutual TLS client certificate. Renew it at least 30 days early to avoid an outage.', example: 'A date at least 30 days from today' } }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'contact',
+      number: 4,
+      title: 'Technical point of contact',
+      owner: 'technical',
+      intro: 'Who the bank should reach during an incident, and how to reach them. Last step before review.',
+      groups: [
+        {
+          id: 'poc',
+          title: 'Contact and escalation',
+          intro: 'Incident contacts are checked against the on-call directory.',
+          fields: [
+            { id: 'pocPhone', label: 'Phone number', type: 'text', required: true, check: 'phone',
+              placeholder: 'e.g. +1 (512) 555-0147',
+              hint: 'Include the country code.',
+              help: { summary: 'A direct line for the technical lead, with country code. Used only for severity 1 incidents.', example: '+1 (512) 555-0147' } },
+            { id: 'pocTimezone', label: 'Time zone', type: 'text', required: true,
+              placeholder: 'e.g. America/Chicago',
+              hint: 'IANA time zone name.',
+              help: { summary: 'The IANA time zone name for the team. Used to schedule maintenance windows.', example: 'America/Chicago' } },
+            { id: 'oncall', label: 'On-call rotation', type: 'text', required: true,
+              placeholder: 'e.g. payments-platform-oncall',
+              hint: 'The pager or rotation that answers nights and weekends.',
+              help: { summary: 'The pager or rotation that answers at night and on weekends.', example: 'payments-platform-oncall' } },
+            { id: 'incidentEmail', label: 'Incident email', type: 'email', required: true, check: 'email',
+              placeholder: 'e.g. payments-oncall@partner.example.com',
+              hint: 'A monitored distribution list, not a personal inbox.',
+              help: { summary: 'A monitored distribution list for incident notices. Personal inboxes are not accepted.', example: 'payments-oncall@partner.example.com' } },
+            { id: 'escalation', label: 'Escalation contact', type: 'text', required: true,
+              placeholder: 'e.g. Jordan Reyes, Director of Engineering',
+              hint: 'Approves changes if the technical lead is unavailable.',
+              help: { summary: 'The person who approves changes and takes escalations when the technical lead is unavailable.', example: 'Jordan Reyes, Director of Engineering' } }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+</script>
+<script>
+/* API Partner Onboarding - state, storage, validation, progress */
+(function () {
+  var C = window.ONBOARDING_CONTENT;
+  var STORE_KEY = 'apionboarding:prototype:v1';
+
+  var emptyStore = { accounts: {}, tokens: {} };
+
+  function loadStore() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(emptyStore));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(emptyStore));
+    }
+  }
+
+  function persistStore() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state.store)); } catch (e) { /* storage unavailable */ }
+  }
+
+  var state = {
+    store: loadStore(),
+    accountKey: null,      // which saved account is open
+    role: 'business',      // 'business' or 'technical'
+    step: 'signup',        // current step id
+    working: {},           // unsaved answers for the open account
+    saved: {},             // last saved answers (for Cancel)
+    visited: {},           // step ids the user has opened
+    partBOpen: false,      // project details unlocked
+    errors: [],            // latest error list [{id, message}]
+    notice: null           // {type, html}
+  };
+
+  function allFields() {
+    var out = [];
+    C.steps.forEach(function (s) {
+      s.groups.forEach(function (g) {
+        g.fields.forEach(function (f) { out.push({ step: s, group: g, field: f }); });
+      });
+    });
+    return out;
+  }
+
+  function fieldById(id) {
+    var found = null;
+    allFields().forEach(function (x) { if (x.field.id === id) { found = x; } });
+    return found;
+  }
+
+  function stepById(id) {
+    for (var i = 0; i < C.steps.length; i++) { if (C.steps[i].id === id) { return C.steps[i]; } }
+    return null;
+  }
+
+  function stepFields(stepId) {
+    var s = stepById(stepId);
+    var out = [];
+    s.groups.forEach(function (g) { g.fields.forEach(function (f) { out.push({ group: g, field: f }); }); });
+    return out;
+  }
+
+  function isEmpty(v) { return v === undefined || v === null || String(v).trim() === ''; }
+
+  function validateValue(field, raw) {
+    var v = isEmpty(raw) ? '' : String(raw).trim();
+    if (field.required && v === '') { return field.label + ' is required.'; }
+    if (v === '') { return ''; }
+    switch (field.check) {
+      case 'email':
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { return 'Enter an email address in the format name@example.com.'; }
+        break;
+      case 'https':
+        if (!/^https:\/\/[^\s]+$/i.test(v)) { return 'Enter a secure address that starts with https://.'; }
+        break;
+      case 'vendor':
+        if (!/^VND-\d{6}$/.test(v)) { return 'Use the vendor format VND-000000, for example VND-004821.'; }
+        break;
+      case 'int':
+        if (!/^\d+$/.test(v) || parseInt(v, 10) <= 0) { return 'Enter a whole number greater than zero.'; }
+        break;
+      case 'phone':
+        if (!/^\+?[\d\s()\-]{7,}$/.test(v)) { return 'Enter a phone number with country code, for example +1 (512) 555-0147.'; }
+        break;
+      case 'future':
+        var d = new Date(v + 'T00:00:00');
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        if (isNaN(d.getTime())) { return 'Choose a valid date.'; }
+        if (d < today) { return 'Choose a date in the future.'; }
+        break;
+    }
+    return '';
+  }
+
+  // Validate every field in a step. Returns error list.
+  function validateStep(stepId, answers) {
+    var errs = [];
+    stepFields(stepId).forEach(function (x) {
+      var msg = validateValue(x.field, answers[x.field.id]);
+      if (msg) { errs.push({ id: x.field.id, message: msg }); }
+    });
+    return errs;
+  }
+
+  // Share of required fields that hold a valid value for a step.
+  function stepRatio(stepId, answers) {
+    var fields = stepFields(stepId).filter(function (x) { return x.field.required; });
+    if (!fields.length) { return 1; }
+    var ok = 0;
+    fields.forEach(function (x) {
+      if (validateValue(x.field, answers[x.field.id]) === '' && !isEmpty(answers[x.field.id])) { ok++; }
+    });
+    return ok / fields.length;
+  }
+
+  function stepComplete(stepId, answers) { return stepRatio(stepId, answers) === 1; }
+
+  // Three display states: completed, in progress, not yet opened.
+  function stepState(stepId) {
+    var answers = state.accountKey ? (state.saved || {}) : {};
+    if (state.accountKey && stepComplete(stepId, state.saved)) { return 'completed'; }
+    if (state.accountKey && (state.visited[stepId] || stepId === state.step)) { return 'inprogress'; }
+    if (stepId === 'signup' && state.accountKey) { return 'inprogress'; }
+    return 'notopened';
+  }
+
+  function stateLabel(s) {
+    if (s === 'completed') { return 'Completed'; }
+    if (s === 'inprogress') { return 'In progress'; }
+    return 'Not yet opened';
+  }
+
+  function overallPercent() {
+    var total = 0;
+    C.steps.forEach(function (s) { total += stepRatio(s.id, state.working); });
+    return Math.round((total / C.steps.length) * 100);
+  }
+
+  function slug(s) { return String(s).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
+
+  function accountKeyFor(team, email) {
+    return slug(team) + '|' + String(email).trim().toLowerCase();
+  }
+
+  function randomToken() {
+    var chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    var out = '';
+    for (var i = 0; i < 24; i++) { out += chars.charAt(Math.floor(Math.random() * chars.length)); }
+    return out;
+  }
+
+  function issueToken(accountKey, role) {
+    var token = randomToken();
+    state.store.tokens[token] = { key: accountKey, role: role, issued: new Date().toISOString() };
+    persistStore();
+    return token;
+  }
+
+  function openAccount(accountKey, role) {
+    var acct = state.store.accounts[accountKey];
+    if (!acct) { return false; }
+    state.accountKey = accountKey;
+    state.role = role || 'business';
+    state.saved = JSON.parse(JSON.stringify(acct.answers || {}));
+    state.working = JSON.parse(JSON.stringify(acct.answers || {}));
+    state.visited = JSON.parse(JSON.stringify(acct.visited || {}));
+    state.partBOpen = true;
+    state.step = state.role === 'technical' ? 'sandbox' : 'signup';
+    state.visited[state.step] = true;
+    state.errors = [];
+    return true;
+  }
+
+  function saveAccount(extraNotice) {
+    if (!state.accountKey) { return; }
+    var acct = state.store.accounts[state.accountKey];
+    acct.answers = JSON.parse(JSON.stringify(state.working));
+    acct.visited = JSON.parse(JSON.stringify(state.visited));
+    acct.lastSaved = new Date().toISOString();
+    state.saved = JSON.parse(JSON.stringify(state.working));
+    persistStore();
+  }
+
+  window.OnboardingCore = {
+    C: C,
+    state: state,
+    allFields: allFields,
+    fieldById: fieldById,
+    stepById: stepById,
+    stepFields: stepFields,
+    validateValue: validateValue,
+    validateStep: validateStep,
+    stepRatio: stepRatio,
+    stepComplete: stepComplete,
+    stepState: stepState,
+    stateLabel: stateLabel,
+    overallPercent: overallPercent,
+    accountKeyFor: accountKeyFor,
+    issueToken: issueToken,
+    openAccount: openAccount,
+    saveAccount: saveAccount,
+    persistStore: persistStore,
+    isEmpty: isEmpty
+  };
+})();
+
+</script>
+<script>
+/* API Partner Onboarding - rendering */
+(function () {
+  var O = window.OnboardingCore;
+  var S = O.state;
+  var C = O.C;
+
+  function esc(s) {
+    return String(s === undefined || s === null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function errFor(id) {
+    for (var i = 0; i < S.errors.length; i++) { if (S.errors[i].id === id) { return S.errors[i].message; } }
+    return '';
+  }
+
+  function val(id) {
+    var v = S.working[id];
+    return v === undefined || v === null ? '' : String(v);
+  }
+
+  function fieldHTML(f, opts) {
+    opts = opts || {};
+    var id = 'f-' + f.id;
+    var msg = errFor(f.id);
+    var dis = opts.disabled ? ' disabled' : '';
+    var invalid = msg ? ' aria-invalid="true"' : ' aria-invalid="false"';
+    var describedBy = 'hint-' + f.id + (msg ? ' err-' + f.id : '');
+    var help = f.help
+      ? '<button type="button" class="help-btn" aria-expanded="false" aria-controls="tip-' + f.id +
+        '" data-help="' + f.id + '" aria-label="More about ' + esc(f.label) + '">?</button>'
+      : '';
+    var tip = f.help
+      ? '<div class="tip" id="tip-' + f.id + '" hidden><p>' + esc(f.help.summary) + '</p>' +
+        '<p><span class="ex-label">Example</span><br><code>' + esc(f.help.example) + '</code></p></div>'
+      : '';
+    var input = '';
+    var common = ' id="' + id + '" name="' + f.id + '" data-field="' + f.id + '"' + invalid +
+      ' aria-describedby="' + describedBy + '"' + (f.required ? ' required' : '') + dis;
+    if (f.type === 'select') {
+      var opts2 = '<option value="">Choose one</option>';
+      f.options.forEach(function (o) {
+        opts2 += '<option value="' + esc(o) + '"' + (val(f.id) === o ? ' selected' : '') + '>' + esc(o) + '</option>';
+      });
+      input = '<select' + common + '>' + opts2 + '</select>';
+    } else if (f.type === 'textarea') {
+      input = '<textarea rows="3"' + common + ' placeholder="' + esc(f.placeholder) + '">' + esc(val(f.id)) + '</textarea>';
+    } else {
+      var t = f.type === 'number' ? 'number' : f.type;
+      var extra = f.type === 'number' ? ' min="1" inputmode="numeric"' : '';
+      input = '<input type="' + t + '"' + common + extra + ' value="' + esc(val(f.id)) + '" placeholder="' + esc(f.placeholder || '') + '">';
+    }
+    var span = f.type === 'textarea' ? ' span-2' : '';
+    return '<div class="field' + span + '">' +
+      '<div class="label-row"><label for="f-' + f.id + '">' + esc(f.label) +
+      (f.required ? '<span class="req" aria-hidden="true"> *</span><span class="sr-only"> (required)</span>' : '') +
+      '</label>' + help + '</div>' + tip + input +
+      '<p class="hint" id="hint-' + f.id + '">' + esc(f.hint || '') + '</p>' +
+      '<p class="err" id="err-' + f.id + '">' + (msg ? esc(msg) : '') + '</p></div>';
+  }
+
+  function groupFieldsHTML(g, opts) {
+    return '<div class="grid-fields">' + g.fields.map(function (f) { return fieldHTML(f, opts); }).join('') + '</div>';
+  }
+
+  function noticeHTML() {
+    if (!S.notice) { return ''; }
+    var cls = S.notice.type === 'success' ? 'notice-success' : (S.notice.type === 'warn' ? 'notice-warn' : 'notice-info');
+    return '<div class="notice ' + cls + '" role="status">' + S.notice.html + '</div>';
+  }
+
+  function errorSummaryHTML() {
+    if (!S.errors.length) { return ''; }
+    var n = S.errors.length;
+    var items = S.errors.map(function (e) {
+      return '<li><a href="#f-' + esc(e.id) + '" data-focus="' + esc(e.id) + '">' + esc(e.message) + '</a></li>';
+    }).join('');
+    return '<section class="error-summary" id="error-summary" tabindex="-1" aria-labelledby="err-title">' +
+      '<h2 id="err-title">There ' + (n === 1 ? 'is 1 problem' : 'are ' + n + ' problems') + ' with this form</h2>' +
+      '<ul>' + items + '</ul></section>';
+  }
+
+  // Stepper (left side)
+  function stepperHTML() {
+    var icons = { completed: '✓', inprogress: '●', notopened: '○' };
+    var items = C.steps.map(function (s) {
+      var st = O.stepState(s.id);
+      var current = s.id === S.step;
+      return '<li><button type="button" class="step-btn state-' + st + '" data-step="' + s.id + '"' +
+        (current ? ' aria-current="step"' : '') + '>' +
+        '<span class="step-num" aria-hidden="true">' + (st === 'completed' ? icons.completed : s.number) + '</span>' +
+        '<span><span class="step-name">' + esc(s.title) + '</span>' +
+        '<span class="step-state"><span aria-hidden="true">' + icons[st] + '</span> ' + O.stateLabel(st) +
+        (current ? ' (current)' : '') + '</span></span></button></li>';
+    }).join('');
+    return '<h2 id="steps-title">Steps</h2><ol aria-labelledby="steps-title">' + items + '</ol>';
+  }
+
+  // Sectioned progress bar (top)
+  function progressHTML() {
+    var current = C.steps.filter(function (s) { return s.id === S.step; })[0];
+    var idx = C.steps.indexOf(current) + 1;
+    var segs = C.steps.map(function (s) {
+      var r = O.stepRatio(s.id, S.working);
+      var done = O.stepComplete(s.id, S.working) ? ' is-done' : '';
+      return '<div class="segment' + done + '"><div class="segment-fill" style="width:' + Math.round(r * 100) +
+        '%"></div></div>';
+    }).join('');
+    var names = C.steps.map(function (s) { return '<span>' + s.number + '. ' + esc(s.title) + '</span>'; }).join('');
+    return '<div class="progress-label"><span>Step ' + idx + ' of ' + C.steps.length + ': <strong>' +
+      esc(current.title) + '</strong></span><span><strong>' + O.overallPercent() + '%</strong> complete</span></div>' +
+      '<div class="progress-segments" role="img" aria-label="Overall progress: ' + O.overallPercent() +
+      ' percent. ' + C.steps.map(function (s) { return s.title + ' ' + Math.round(O.stepRatio(s.id, S.working) * 100) + ' percent'; }).join(', ') +
+      '">' + segs + '</div><div class="segment-names" aria-hidden="true">' + names + '</div>';
+  }
+
+  // Plain-text version of the checklist, used by Download, Copy, and Email.
+  // It lists what is needed and whether each item is ready. Entered answers are not included.
+  function checklistText() {
+    var total = 0, ready = 0, body = [];
+    C.steps.filter(function (s) { return s.owner === 'technical'; }).forEach(function (s) {
+      body.push(s.number + '. ' + s.title);
+      s.groups.forEach(function (g) {
+        g.fields.forEach(function (f) {
+          total++;
+          var ok = O.validateValue(f, S.working[f.id]) === '' && !O.isEmpty(S.working[f.id]);
+          if (ok) { ready++; }
+          body.push('  [' + (ok ? 'Ready' : 'Needed') + '] ' + f.label + (f.hint ? ' (' + f.hint + ')' : ''));
+        });
+      });
+      body.push('');
+    });
+    var head = [
+      'API Partner Onboarding: technical checklist',
+      'Prepared ' + new Date().toLocaleDateString(),
+      'Status: ' + ready + ' of ' + total + ' items ready.',
+      'This list shows what is needed. It does not include any answers entered in the form.',
+      ''
+    ];
+    return head.concat(body).join('\r\n');
+  }
+
+  function checklistToolsHTML() {
+    var to = S.working.techLeadEmail || '';
+    var href = 'mailto:' + encodeURIComponent(to) +
+      '?subject=' + encodeURIComponent('API partner onboarding: technical checklist') +
+      '&body=' + encodeURIComponent(checklistText());
+    return '<div class="checklist-tools" role="group" aria-label="Share this checklist">' +
+      '<button type="button" class="btn btn-small" id="btn-cl-download">Download<span class="sr-only"> checklist as a text file</span></button>' +
+      '<button type="button" class="btn btn-small" id="btn-cl-copy">Copy<span class="sr-only"> checklist to clipboard</span></button>' +
+      '<a class="btn btn-small" id="btn-cl-email" href="' + esc(href) + '">Email<span class="sr-only"> checklist (opens your email app)</span></a>' +
+      '</div>' +
+      '<p class="check-status" id="checklist-status" role="status"></p>';
+  }
+
+  // Checklist of technical information (side card on sign-up page)
+  function checklistHTML() {
+    var groups = C.steps.filter(function (s) { return s.owner === 'technical'; });
+    var total = 0, ready = 0;
+    var body = groups.map(function (s) {
+      var rows = s.groups.map(function (g) {
+        return g.fields.map(function (f) {
+          total++;
+          var ok = O.validateValue(f, S.working[f.id]) === '' && !O.isEmpty(S.working[f.id]);
+          if (ok) { ready++; }
+          return '<li><span class="check-mark' + (ok ? ' is-ready' : '') + '" aria-hidden="true">' + (ok ? '✓' : '') + '</span>' +
+            '<span>' + esc(f.label) + '<br><span class="check-meta">' + (ok ? 'Ready' : 'Needed') + '</span>' +
+            '<span class="sr-only"> (' + (ok ? 'ready' : 'needed') + ')</span></span></li>';
+        }).join('');
+      }).join('');
+      return '<div class="check-group">' + esc(s.number + '. ' + s.title) + '</div><ul>' + rows + '</ul>';
+    }).join('');
+    return '<h3 id="chk-title">Technical checklist</h3>' +
+      '<p class="lead">Give this to your technical lead. They will need these ' + total + ' items. ' +
+      '<strong>' + ready + ' of ' + total + ' ready.</strong></p>' + checklistToolsHTML() + body;
+  }
+
+  function signupHTML() {
+    var acct = S.accountKey;
+    var partAFields = C.steps[0].groups[0].fields;
+    var partBFields = C.steps[0].groups[1].fields;
+    var partBDisabled = !acct;
+    var techDisabled = S.role === 'technical';
+    var partAHTML = '<section class="form-section" aria-labelledby="h-getstarted">' +
+      '<span class="sub-tag">Step 1 · Part A</span>' +
+      '<h2 id="h-getstarted">Get started</h2>' +
+      '<p class="section-intro">Name, email, and business team are all you need to create your account.</p>' +
+      groupFieldsHTML({ fields: partAFields }, { disabled: !!acct }) +
+      (acct ? '<p class="notice notice-success" role="note">Account created for <strong>' + esc(S.working.team) + '</strong>. Your details are saved.</p>' : '') +
+      (acct ? '' : '<div class="actions-group" style="margin-top:16px"><button type="button" class="btn btn-primary" id="btn-signup-a">Sign up</button></div>') +
+      '</section>';
+    var partBHTML = '<section class="form-section" aria-labelledby="h-project">' +
+      '<span class="sub-tag">Step 1 · Part B</span>' +
+      '<h2 id="h-project">Project details</h2>' +
+      '<p class="section-intro">' + (partBDisabled ? 'Unlocks after you sign up.' : (techDisabled ? 'Read only for the technical lead.' : 'Tell us about the API you need. Your technical lead completes the steps that follow.')) + '</p>' +
+      '<fieldset' + (partBDisabled || techDisabled ? ' disabled' : '') + '>' +
+      groupFieldsHTML({ fields: partBFields }, {}) + '</fieldset></section>';
+    var mainCard = '<div class="card"><div class="page-head"><h1>Sign up</h1>' +
+      '<p>' + esc(C.steps[0].intro) + '</p></div>' + noticeHTML() + '<div id="summary-slot">' + errorSummaryHTML() + '</div>' +
+      partAHTML + partBHTML +
+      '<div class="actions"><p class="check-meta" style="margin:0">Need to stop? Save and come back with your team and email.</p>' +
+      '<div class="actions-group"><button type="button" class="btn btn-text" id="btn-cancel">Cancel</button>' +
+      '<button type="button" class="btn" id="btn-save">Save and continue later</button>' +
+      '<button type="button" class="btn btn-primary" id="btn-signup-full">Sign up</button></div></div></div>';
+    var side = '<aside class="card checklist" aria-labelledby="chk-title" id="checklist-slot">' + checklistHTML() + '</aside>' +
+      returnPanelHTML() + invitePanelHTML();
+    return '<div class="with-side">' + mainCard + '<div style="display:grid;gap:16px">' + side + '</div></div>';
+  }
+
+  function returnPanelHTML() {
+    return '<section class="card" aria-labelledby="h-return">' +
+      '<h3 id="h-return" style="font-size:16px;font-weight:500;margin:0 0 6px">Returning?</h3>' +
+      '<p class="check-meta" style="margin:0 0 12px">Enter the business team and email you signed up with. We will create a sign-in link.</p>' +
+      '<div class="field"><label for="return-team">Business team</label><input id="return-team" type="text" autocomplete="organization" placeholder="e.g. Payments Operations" value="' + esc(S.returnTeam || '') + '"></div>' +
+      '<div class="field" style="margin-top:12px"><label for="return-email">Contact email</label><input id="return-email" type="email" autocomplete="email" placeholder="e.g. maya.chen@example.com" value="' + esc(S.returnEmail || '') + '"></div>' +
+      '<div class="actions-group" style="margin-top:12px"><button type="button" class="btn btn-small" id="btn-get-link">Get a sign-in link</button></div>' +
+      '</section>';
+  }
+
+  function invitePanelHTML() {
+    if (!S.accountKey || S.role === 'technical') { return ''; }
+    return '<section class="card" aria-labelledby="h-invite">' +
+      '<h3 id="h-invite" style="font-size:16px;font-weight:500;margin:0 0 6px">Invite your technical lead</h3>' +
+      '<p class="check-meta" style="margin:0 0 12px">We send <strong>' + esc(S.working.techLeadName || 'the technical lead') +
+      '</strong> a magic link to finish steps 2 to 4.</p>' +
+      '<div class="actions-group"><button type="button" class="btn btn-small" id="btn-invite">Send magic link</button></div>' +
+      '</section>';
+  }
+
+  function stepPageHTML(step) {
+    var disabled = S.role === 'business' && false;
+    var groups = step.groups.map(function (g) {
+      return '<section class="form-section" aria-labelledby="h-' + g.id + '">' +
+        '<span class="sub-tag">' + (step.owner === 'technical' ? 'Technical' : 'Business') + ' · ' + esc(g.title) + '</span>' +
+        '<h2 id="h-' + g.id + '">' + esc(g.title) + '</h2>' +
+        '<p class="section-intro">' + esc(g.intro || '') + '</p>' +
+        groupFieldsHTML(g, { disabled: disabled }) + '</section>';
+    }).join('');
+    var last = step.id === C.steps[C.steps.length - 1].id;
+    var idx = C.steps.indexOf(step);
+    var back = idx > 0 ? '<button type="button" class="btn btn-text" id="btn-back" data-step="' + C.steps[idx - 1].id + '">Back</button>' : '';
+    return '<div class="card"><div class="page-head"><h1>' + esc(step.title) + '</h1><p>' + esc(step.intro) + '</p></div>' +
+      noticeHTML() + '<div id="summary-slot">' + errorSummaryHTML() + '</div>' + groups +
+      '<div class="actions">' + '<div class="actions-group">' + back + '</div>' +
+      '<div class="actions-group"><button type="button" class="btn btn-text" id="btn-cancel">Cancel</button>' +
+      '<button type="button" class="btn" id="btn-save">Save and continue later</button>' +
+      '<button type="button" class="btn btn-primary" id="btn-continue" data-last="' + (last ? '1' : '0') + '">' +
+      (last ? 'Submit for review' : 'Continue') + '</button></div></div></div>';
+  }
+
+  function submittedHTML() {
+    return '<div class="card"><div class="page-head"><h1>Submitted for review</h1>' +
+      '<p>All four steps are complete. The API Enablement team will contact your technical lead within 3 business days.</p></div>' +
+      '<div class="notice notice-success" role="status">Reference <strong>' + esc(S.submitRef || 'REQ-000000') +
+      '</strong>. Keep this for your records.</div>' +
+      '<div class="actions"><div class="actions-group"></div><div class="actions-group">' +
+      '<button type="button" class="btn btn-primary" data-step="signup" id="btn-restart">Back to the start</button></div></div></div>';
+  }
+
+  function headerMeta() {
+    if (!S.accountKey) { return 'Not signed in'; }
+    var a = S.store.accounts[S.accountKey];
+    var who = S.role === 'technical'
+      ? 'Technical lead (magic link)'
+      : esc(a.profile.name || 'Business user');
+    return '<strong>' + who + '</strong> &middot; ' + esc(a.profile.team || '');
+  }
+
+  function renderStepper() {
+    var el = document.getElementById('stepper');
+    if (el) { el.innerHTML = stepperHTML(); }
+  }
+
+  function renderProgress() {
+    var el = document.getElementById('progress');
+    if (el) { el.innerHTML = progressHTML(); }
+    var h = document.getElementById('header-meta');
+    if (h) { h.innerHTML = headerMeta(); }
+  }
+
+  function renderChecklist() {
+    var el = document.getElementById('checklist-slot');
+    if (el) { el.innerHTML = checklistHTML(); }
+  }
+
+  function renderMain() {
+    var el = document.getElementById('main-content');
+    if (!el) { return; }
+    if (S.submitted) { el.innerHTML = submittedHTML(); return; }
+    if (S.step === 'signup') { el.innerHTML = signupHTML(); return; }
+    el.innerHTML = stepPageHTML(O.stepById(S.step));
+  }
+
+  function renderAll() {
+    renderStepper();
+    renderProgress();
+    renderMain();
+    renderPrototypeSelects();
+  }
+
+  function renderPrototypeSelects() {
+    var sel = document.getElementById('proto-step');
+    if (sel) {
+      sel.innerHTML = C.steps.map(function (s) {
+        return '<option value="' + s.id + '"' + (s.id === S.step ? ' selected' : '') + '>' + s.number + '. ' + esc(s.title) + '</option>';
+      }).join('');
+    }
+    var role = document.getElementById('proto-role');
+    if (role) { role.value = S.role; }
+  }
+
+  // Lightweight refresh while typing: keep focus in the field
+  function renderLive() {
+    renderProgress();
+    renderStepper();
+    renderChecklist();
+  }
+
+  function showErrorSummary() {
+    var sum = document.getElementById('error-summary');
+    if (sum) { sum.focus(); }
+  }
+
+  window.OnboardingRender = {
+    renderAll: renderAll,
+    renderLive: renderLive,
+    renderMain: renderMain,
+    renderStepper: renderStepper,
+    renderProgress: renderProgress,
+    showErrorSummary: showErrorSummary,
+    errorSummaryHTML: errorSummaryHTML,
+    checklistText: checklistText,
+    esc: esc
+  };
+})();
+
+</script>
+<script>
+/* API Partner Onboarding - interactions, validation, sign-in and magic links */
+(function () {
+  var O = window.OnboardingCore;
+  var R = window.OnboardingRender;
+  var S = O.state;
+  var C = O.C;
+  var SIGNUP_IDS = ['name', 'email', 'team'];
+  var DATE_EXAMPLES = { goalDate: '2027-02-15', certExpiry: '2027-06-30' };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
+  function timeNow() { return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim()); }
+
+  function setNotice(type, html) { S.notice = html ? { type: type, html: html } : null; }
+
+  function rerender(focusNotice) {
+    R.renderAll();
+    if (focusNotice) {
+      var n = document.querySelector('#main-content .notice');
+      if (n) { n.setAttribute('tabindex', '-1'); n.focus(); }
+    }
+  }
+
+  function moveFocusToMain() {
+    var m = document.getElementById('main-content');
+    if (m) { m.focus(); }
+    window.scrollTo(0, 0);
+  }
+
+  function linkHTML(lead, token, kind, openLabel) {
+    var url = window.location.href.split('#')[0] + '#' + kind + '=' + token;
+    return '<strong>' + R.esc(lead) + '</strong> This demo link expires in 15 minutes.' +
+      '<div class="link-box"><code>' + R.esc(url) + '</code>' +
+      '<button type="button" class="btn btn-small btn-primary" id="btn-open-link" data-token="' + token + '">' +
+      R.esc(openLabel) + '</button></div>';
+  }
+
+  function showErrors(errs) {
+    S.errors = errs;
+    setNotice(null);
+    R.renderMain();
+    R.showErrorSummary();
+  }
+
+  // Creates the account from Part A (name, email, team). Returns a result object.
+  function createAccount() {
+    var errs = O.validateStep('signup', S.working).filter(function (e) { return SIGNUP_IDS.indexOf(e.id) > -1; });
+    if (errs.length) { return { ok: false, errs: errs }; }
+    var key = O.accountKeyFor(S.working.team, S.working.email);
+    if (S.store.accounts[key]) { return { ok: false, exists: true }; }
+    S.store.accounts[key] = {
+      profile: { name: S.working.name, email: S.working.email, team: S.working.team },
+      answers: clone(S.working),
+      visited: {},
+      created: new Date().toISOString()
+    };
+    O.openAccount(key, 'business');
+    O.saveAccount();
+    return { ok: true };
+  }
+
+  function signUp(full) {
+    if (!S.accountKey) {
+      var r = createAccount();
+      if (!r.ok) {
+        if (r.exists) {
+          S.errors = [];
+          setNotice('warn', 'An account already exists for this business team and email. Use "Get a sign-in link" in the Returning panel to continue.');
+          rerender(true);
+          return;
+        }
+        showErrors(r.errs);
+        return;
+      }
+      if (!full) {
+        S.errors = [];
+        setNotice('success', 'Account created for ' + S.working.team + '. Complete project details below, or save and continue later.');
+        rerender(true);
+        return;
+      }
+    }
+    var errs = O.validateStep('signup', S.working);
+    if (errs.length) { showErrors(errs); return; }
+    S.errors = [];
+    S.visited.signup = true;
+    O.saveAccount();
+    setNotice('success', 'Sign up complete. Next, send a magic link to your technical lead so they can finish steps 2 to 4.');
+    rerender(true);
+  }
+
+  function saveDraft() {
+    if (!S.accountKey) {
+      setNotice('warn', 'Sign up first so we have somewhere to save your answers. Nothing has been saved yet.');
+      rerender(true);
+      return;
+    }
+    O.saveAccount();
+    S.errors = [];
+    setNotice('success', 'Saved at ' + timeNow() + '. To come back later, enter your business team and email in the Returning panel.');
+    rerender(true);
+  }
+
+  function cancelEdits() {
+    if (!window.confirm('Discard changes made since your last save?')) { return; }
+    S.working = S.accountKey ? clone(S.saved) : {};
+    S.errors = [];
+    setNotice('info', 'Changes discarded. Your last saved answers are shown.');
+    rerender(true);
+  }
+
+  function navigateTo(id) {
+    if (id !== 'signup' && !S.accountKey) {
+      setNotice('warn', 'Sign up first. Steps 2 to 4 open after your account is created.');
+      rerender(true);
+      return;
+    }
+    S.step = id;
+    S.visited[id] = true;
+    S.errors = [];
+    setNotice(null);
+    rerender(false);
+    moveFocusToMain();
+  }
+
+  function continueStep() {
+    var step = O.stepById(S.step);
+    if (step.id === 'signup') { signUp(true); return; }
+    var errs = O.validateStep(step.id, S.working);
+    if (errs.length) { showErrors(errs); return; }
+    S.errors = [];
+    O.saveAccount();
+    var idx = C.steps.indexOf(step);
+    setNotice(null);
+    if (idx === C.steps.length - 1) {
+      S.submitted = true;
+      S.submitRef = 'REQ-' + (100000 + Math.floor(Math.random() * 899999));
+      R.renderAll();
+      moveFocusToMain();
+      return;
+    }
+    var next = C.steps[idx + 1];
+    S.visited[next.id] = true;
+    S.step = next.id;
+    R.renderAll();
+    moveFocusToMain();
+  }
+
+  function returnLink() {
+    var team = (document.getElementById('return-team') || {}).value || '';
+    var email = (document.getElementById('return-email') || {}).value || '';
+    S.returnTeam = team;
+    S.returnEmail = email;
+    if (!team.trim()) { setNotice('warn', 'Enter the business team you signed up with.'); rerender(true); return; }
+    if (!isEmail(email)) { setNotice('warn', 'Enter the work email you signed up with, in the format name@example.com.'); rerender(true); return; }
+    var key = O.accountKeyFor(team, email);
+    if (!S.store.accounts[key]) {
+      setNotice('warn', 'No saved application matches that business team and email. Check the spelling, or sign up above.');
+      rerender(true);
+      return;
+    }
+    var token = O.issueToken(key, 'business');
+    setNotice('info', linkHTML('Your sign-in link is ready.', token, 'signin', 'Open sign-in link'));
+    rerender(true);
+  }
+
+  function inviteTech() {
+    if (!S.accountKey) {
+      setNotice('warn', 'Sign up first, then send a magic link to your technical lead.');
+      rerender(true);
+      return;
+    }
+    var token = O.issueToken(S.accountKey, 'technical');
+    var who = S.working.techLeadEmail || 'the technical lead';
+    setNotice('info', linkHTML('Magic link sent to ' + who + '. For this demo, open it below to see the technical lead view.', token, 'magic', 'Open as technical lead'));
+    rerender(true);
+  }
+
+  function openToken(token) {
+    var t = S.store.tokens[token];
+    if (!t || !O.openAccount(t.key, t.role)) {
+      setNotice('warn', 'This link is no longer valid. Request a new one.');
+      rerender(true);
+      return;
+    }
+    S.errors = [];
+    S.submitted = false;
+    setNotice('success', t.role === 'technical'
+      ? 'Signed in as the technical lead. Steps 2 to 4 are open. Step 1 is read only for you.'
+      : 'Signed in. Your saved answers are loaded.');
+    rerender(true);
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  // Inline validation helpers
+  function fieldOrder(id) {
+    var all = O.allFields();
+    for (var i = 0; i < all.length; i++) { if (all[i].field.id === id) { return i; } }
+    return 999;
+  }
+
+  function setFieldDOM(id, msg) {
+    var el = document.getElementById('f-' + id);
+    var errEl = document.getElementById('err-' + id);
+    if (el) { el.setAttribute('aria-invalid', msg ? 'true' : 'false'); }
+    if (errEl) { errEl.textContent = msg || ''; }
+  }
+
+  function refreshSummary() {
+    var slot = document.getElementById('summary-slot');
+    if (slot) { slot.innerHTML = R.errorSummaryHTML(); }
+  }
+
+  function validateInline(id) {
+    var f = O.fieldById(id).field;
+    var msg = O.validateValue(f, S.working[id]);
+    S.errors = S.errors.filter(function (e) { return e.id !== id; });
+    if (msg) { S.errors.push({ id: id, message: msg }); }
+    S.errors.sort(function (a, b) { return fieldOrder(a.id) - fieldOrder(b.id); });
+    setFieldDOM(id, msg);
+    refreshSummary();
+  }
+
+  function hasError(id) {
+    return S.errors.some(function (e) { return e.id === id; });
+  }
+
+  function exampleValue(f) {
+    if (DATE_EXAMPLES[f.id]) { return DATE_EXAMPLES[f.id]; }
+    if (f.id === 'rpm') { return '600'; }
+    if (f.type === 'select') {
+      return f.help && f.options.indexOf(f.help.example) > -1 ? f.help.example : f.options[0];
+    }
+    if (f.help && f.help.example && !/^(Any|A date)/.test(f.help.example)) { return f.help.example; }
+    return (f.placeholder || '').replace(/^e\.g\. /, '');
+  }
+
+  function protoFill() {
+    var demoKey = O.accountKeyFor('Payments Operations', 'maya.chen@example.com');
+    if (!S.accountKey) {
+      if (S.store.accounts[demoKey]) {
+        O.openAccount(demoKey, 'business');
+      } else {
+        S.working = { name: 'Maya Chen', email: 'maya.chen@example.com', team: 'Payments Operations' };
+        createAccount();
+      }
+    }
+    C.steps.forEach(function (step) {
+      step.groups.forEach(function (g) {
+        g.fields.forEach(function (f) { S.working[f.id] = exampleValue(f); });
+      });
+      S.visited[step.id] = true;
+    });
+    S.errors = [];
+    O.saveAccount();
+    setNotice('success', 'Example answers filled in for every step. Click through the steps, or switch to the technical lead view above.');
+    rerender(false);
+  }
+
+  function protoReset() {
+    if (!window.confirm('Reset the prototype? This clears every saved demo account and sign-in link.')) { return; }
+    S.store = { accounts: {}, tokens: {} };
+    O.persistStore();
+    S.accountKey = null;
+    S.role = 'business';
+    S.step = 'signup';
+    S.working = {};
+    S.saved = {};
+    S.visited = {};
+    S.errors = [];
+    S.notice = null;
+    S.submitted = false;
+    S.returnTeam = '';
+    S.returnEmail = '';
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    rerender(false);
+  }
+
+  function setChecklistStatus(msg) {
+    var el = document.getElementById('checklist-status');
+    if (el) { el.textContent = msg; }
+  }
+
+  function downloadChecklist() {
+    try {
+      var blob = new Blob([window.OnboardingRender.checklistText()], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'api-onboarding-technical-checklist.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      setChecklistStatus('Checklist downloaded as a text file.');
+    } catch (err) {
+      setChecklistStatus('Download is not available in this browser. Use Copy instead.');
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function copyChecklist() {
+    var text = window.OnboardingRender.checklistText();
+    var report = function (ok) {
+      setChecklistStatus(ok
+        ? 'Checklist copied. Paste it into an email, doc, or chat.'
+        : 'Copy is not available in this browser. Use Download instead.');
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { report(true); }, function () { report(fallbackCopy(text)); });
+    } else {
+      report(fallbackCopy(text));
+    }
+  }
+
+  function toggleTip(btn) {
+    var tip = document.getElementById(btn.getAttribute('aria-controls'));
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    if (tip) { tip.hidden = open; }
+  }
+
+  function closeAllTips() {
+    var open = document.querySelectorAll('.help-btn[aria-expanded="true"]');
+    Array.prototype.forEach.call(open, function (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      var tip = document.getElementById(btn.getAttribute('aria-controls'));
+      if (tip) { tip.hidden = true; }
+    });
+    return open.length;
+  }
+
+  // Event wiring
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('button, a') : null;
+    if (!t) { return; }
+    if (t.tagName === 'A' && t.hasAttribute('data-focus')) {
+      e.preventDefault();
+      var el = document.getElementById('f-' + t.getAttribute('data-focus'));
+      if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); }
+      return;
+    }
+    if (t.classList.contains('help-btn')) { toggleTip(t); return; }
+    if (t.classList.contains('step-btn')) { navigateTo(t.getAttribute('data-step')); return; }
+    switch (t.id) {
+      case 'btn-signup-a': signUp(false); break;
+      case 'btn-signup-full': signUp(true); break;
+      case 'btn-save': saveDraft(); break;
+      case 'btn-cancel': cancelEdits(); break;
+      case 'btn-continue': continueStep(); break;
+      case 'btn-back': navigateTo(t.getAttribute('data-step')); break;
+      case 'btn-get-link': returnLink(); break;
+      case 'btn-invite': inviteTech(); break;
+      case 'btn-open-link': openToken(t.getAttribute('data-token')); break;
+      case 'btn-restart': S.submitted = false; navigateTo('signup'); break;
+      case 'proto-fill': protoFill(); break;
+      case 'proto-reset': protoReset(); break;
+      case 'btn-cl-download': downloadChecklist(); break;
+      case 'btn-cl-copy': copyChecklist(); break;
+    }
+  });
+
+  function onInput(e) {
+    var t = e.target;
+    if (t.id === 'return-team') { S.returnTeam = t.value; return; }
+    if (t.id === 'return-email') { S.returnEmail = t.value; return; }
+    if (!t.hasAttribute || !t.hasAttribute('data-field')) { return; }
+    var id = t.getAttribute('data-field');
+    S.working[id] = t.value;
+    if (hasError(id)) { validateInline(id); }
+    R.renderLive();
+  }
+
+  document.addEventListener('input', onInput);
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'proto-step') { navigateTo(e.target.value); return; }
+    if (e.target.id === 'proto-role') {
+      S.role = e.target.value;
+      if (S.accountKey) { O.openAccount(S.accountKey, S.role); }
+      rerender(false);
+      return;
+    }
+    onInput(e);
+  });
+
+  // Validate a field when the user leaves it, so errors show in place
+  document.addEventListener('focusout', function (e) {
+    var t = e.target;
+    if (t.hasAttribute && t.hasAttribute('data-field')) { validateInline(t.getAttribute('data-field')); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var openBtn = document.querySelector('.help-btn[aria-expanded="true"]');
+      if (closeAllTips() && openBtn) { openBtn.focus(); }
+    }
+  });
+
+  window.addEventListener('beforeunload', function (e) {
+    if (S.accountKey && Object.keys(S.working).length && JSON.stringify(S.working) !== JSON.stringify(S.saved)) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  function init() {
+    R.renderAll();
+    var m = window.location.hash.match(/^#(signin|magic)=([a-z0-9]+)$/);
+    if (m) { openToken(m[2]); }
+  }
+
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+
+</script>
+</body>
+</html>
