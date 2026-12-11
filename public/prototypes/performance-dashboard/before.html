@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Performance Log – Partner Developer Platform</title>
+<style>
+  body {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #000000;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+  }
+  #wrap {
+    width: 960px;
+    margin: 0 auto;
+    padding: 8px;
+    border: 1px solid #999999;
+  }
+  #banner {
+    background-color: #003366;
+    color: #ffffff;
+    padding: 8px 10px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  #subbanner {
+    background-color: #dde3ea;
+    border-bottom: 1px solid #999999;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  #env {
+    margin: 10px 0;
+    padding: 6px 10px;
+    border: 1px solid #999999;
+    background-color: #f4f4f4;
+  }
+  #env strong {
+    font-weight: bold;
+  }
+  .filters {
+    margin: 8px 0;
+    padding: 6px 10px;
+    border: 1px solid #cccccc;
+    background-color: #f9f9f9;
+  }
+  .filters label {
+    margin-right: 6px;
+  }
+  .filters select, .filters input {
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 11px;
+    margin-right: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+  }
+  caption {
+    text-align: left;
+    font-weight: bold;
+    padding: 4px 0;
+    font-size: 12px;
+  }
+  th {
+    background-color: #d4d0c8;
+    border: 1px solid #808080;
+    padding: 4px 6px;
+    text-align: left;
+    font-weight: bold;
+  }
+  td {
+    border: 1px solid #c0c0c0;
+    padding: 3px 6px;
+    background-color: #ffffff;
+  }
+  tr.alt td {
+    background-color: #f2f2f2;
+  }
+  td.num {
+    text-align: right;
+    font-family: "Courier New", Courier, monospace;
+  }
+  td.mono {
+    font-family: "Courier New", Courier, monospace;
+  }
+  #pager {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+  #pager a {
+    color: #0000ee;
+    text-decoration: underline;
+    margin-right: 6px;
+  }
+  #footer {
+    margin-top: 16px;
+    border-top: 1px solid #999999;
+    padding-top: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  #footer a {
+    color: #0000ee;
+  }
+  .ok { color: #006600; font-weight: bold; }
+  .warn { color: #804000; font-weight: bold; }
+  .err { color: #990000; font-weight: bold; }
+  :focus {
+    outline: 2px solid #000000;
+    outline-offset: 1px;
+  }
+  a:focus, select:focus, input:focus {
+    outline: 2px solid #000000;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip:focus {
+    position: static;
+    display: inline-block;
+    background: #ffffff;
+    padding: 2px 4px;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#logtable">Skip to performance log</a>
+<div id="wrap">
+
+  <div id="banner">API Performance Log</div>
+  <div id="subbanner">Partner Developer Platform &nbsp;|&nbsp; Internal Operations Reporting &nbsp;|&nbsp; Build 4.2.117</div>
+
+  <div id="env">
+    <strong>Environment:</strong> PRODUCTION &nbsp;&nbsp;|&nbsp;&nbsp;
+    <strong>Gateway:</strong> gw-prod-03.internal &nbsp;&nbsp;|&nbsp;&nbsp;
+    <strong>Reporting window:</strong> 2026-10-28 00:00 to 2026-11-04 12:00 PT &nbsp;&nbsp;|&nbsp;&nbsp;
+    <strong>Records:</strong> <span id="recordCount">240</span>
+  </div>
+
+  <div class="filters" role="search">
+    <label for="fApi">API:</label>
+    <select id="fApi">
+      <option>All APIs</option>
+      <option>accounts-v2</option>
+      <option>payments-initiation</option>
+      <option>transactions-v1</option>
+      <option>consent-mgmt</option>
+      <option>balances-v3</option>
+    </select>
+    <label for="fStatus">Status:</label>
+    <select id="fStatus">
+      <option>All</option>
+      <option>OK</option>
+      <option>WARN</option>
+      <option>ERR</option>
+    </select>
+    <label for="fDate">Date:</label>
+    <input type="date" id="fDate" value="2026-11-04">
+    <button type="button">Apply</button>
+  </div>
+
+  <table id="logtable">
+    <caption>Request log (most recent first)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Timestamp (PT)</th>
+        <th scope="col">API / Endpoint</th>
+        <th scope="col">Partner ID</th>
+        <th scope="col">Avg Latency (ms)</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody id="logbody"></tbody>
+  </table>
+
+  <div id="pager">
+    Page 1 of 5 &nbsp;
+    <a href="#logtable">Prev</a>
+    <a href="#logtable">1</a>
+    <a href="#logtable">2</a>
+    <a href="#logtable">3</a>
+    <a href="#logtable">4</a>
+    <a href="#logtable">5</a>
+    <a href="#logtable">Next</a>
+  </div>
+
+  <div id="footer">
+    <p>
+      <strong>Requesting analytics logs:</strong> Partner teams that need analytics logs for their APIs should email
+      <a href="mailto:platform-analytics@example.com">platform-analytics@example.com</a>
+      and specify whether they need the <strong>production</strong> or <strong>sandbox</strong> environment.
+    </p>
+    <p>
+      Turnaround is 5 to 10 business days for one API environment. Requests for both production and sandbox
+      take 10 to 15 business days. Please plan accordingly.
+    </p>
+    <p>Partner developer platform operations &nbsp;|&nbsp; Internal use only</p>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var apis = ["accounts-v2", "payments-initiation", "transactions-v1", "consent-mgmt", "balances-v3"];
+    var endpoints = ["/accounts", "/accounts/{id}/balances", "/transactions", "/consents", "/payments", "/consents/{id}", "/balances"];
+    var statuses = ["OK", "OK", "OK", "OK", "OK", "OK", "WARN", "OK", "ERR"];
+    var rows = [];
+    var seed = 1184;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+
+    for (var i = 0; i < 240; i++) {
+      var mins = i * 3 + Math.floor(rnd() * 3);
+      var d = new Date(2026, 10, 4, 12, 0, 0);
+      d.setMinutes(d.getMinutes() - mins);
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      var ts = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+               pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+      var api = apis[Math.floor(rnd() * apis.length)];
+      var ep = endpoints[Math.floor(rnd() * endpoints.length)];
+      var pid = "PTR-" + (10000 + Math.floor(rnd() * 89999));
+      var lat = Math.floor(40 + rnd() * 380);
+      var st = statuses[Math.floor(rnd() * statuses.length)];
+      rows.push({ ts: ts, api: api + " " + ep, pid: pid, lat: lat, st: st });
+    }
+
+    var body = document.getElementById("logbody");
+    var html = "";
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      var cls = r % 2 ? ' class="alt"' : "";
+      var stCls = row.st === "OK" ? "ok" : (row.st === "WARN" ? "warn" : "err");
+      html += "<tr" + cls + ">" +
+        '<td class="mono">' + row.ts + "</td>" +
+        '<td class="mono">' + row.api + "</td>" +
+        '<td class="mono">' + row.pid + "</td>" +
+        '<td class="num">' + row.lat + "</td>" +
+        '<td><span class="' + stCls + '">' + row.st + "</span></td>" +
+        "</tr>";
+    }
+    body.innerHTML = html;
+  })();
+</script>
+</body>
+</html>

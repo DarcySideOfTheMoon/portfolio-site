@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     "Self-service dashboards that connected API telemetry to how product owners actually make decisions.",
 };
 
+/** Standalone prototypes served as static files from public/, opened in a new tab. */
+const BEFORE_URL = "/prototypes/performance-dashboard/before.html";
+const AFTER_URL = "/prototypes/performance-dashboard/after.html";
+
 export default function PerformanceDashboardPage() {
   return (
     <CaseStudy
@@ -29,6 +33,24 @@ export default function PerformanceDashboardPage() {
         />
       }
     >
+      <CaseStudySection heading="Try the prototypes">
+        <ul>
+          <li>
+            <a href={BEFORE_URL} target="_blank" rel="noopener noreferrer">
+              Explore the Before Experience
+            </a>
+            : the paginated API performance log, with analytics requested by
+            email
+          </li>
+          <li>
+            <a href={AFTER_URL} target="_blank" rel="noopener noreferrer">
+              Explore the After Experience
+            </a>
+            : the self-service performance dashboard, with sample data
+          </li>
+        </ul>
+      </CaseStudySection>
+
       <CaseStudySection heading="Situation">
         <p>
           API Product Managers were responsible for monitoring the health,
