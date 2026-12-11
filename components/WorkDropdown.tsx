@@ -2,7 +2,13 @@ import { NavDropdown } from "@/components/NavDropdown";
 
 type Item = { readonly href: string; readonly label: string };
 
-export function WorkDropdown({ items }: { items: readonly Item[] }) {
+export function WorkDropdown({
+  items,
+  active,
+}: {
+  items: readonly Item[];
+  active?: boolean;
+}) {
   return (
     <NavDropdown
       baseHref="/work"
@@ -12,6 +18,7 @@ export function WorkDropdown({ items }: { items: readonly Item[] }) {
       triggerId="nav-work-submenu-trigger"
       triggerAriaLabel="Open project links menu"
       items={items}
+      active={active}
     />
   );
 }

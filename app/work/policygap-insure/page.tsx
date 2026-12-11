@@ -11,8 +11,7 @@ export const metadata: Metadata = {
 export default function PolicyGapInsurePage() {
   return (
     <CaseStudy
-      className="case-study--wide"
-      sectionsClassName="case-study__sections--artifacts"
+      slug="policygap-insure"
       title="PolicyGap — Plain-Language Insurance Coverage Clarity"
       summary="Designed and built an AI-assisted tool that reads an insurance policy and explains it in plain language: what it covers, what it doesn't, the deductible, how to file a claim, and whether coverage is adequate, without ever recommending a product, agent, or upsell."
       subtitle={

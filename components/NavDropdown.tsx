@@ -35,6 +35,8 @@ type NavDropdownProps = {
   triggerId: string;
   triggerAriaLabel: string;
   items: readonly Item[];
+  /** True when the current page is within this section. */
+  active?: boolean;
 };
 
 export function NavDropdown({
@@ -45,6 +47,7 @@ export function NavDropdown({
   triggerId,
   triggerAriaLabel,
   items,
+  active = false,
 }: NavDropdownProps) {
   const fineHover = useFineHover();
   const [open, setOpen] = useState(false);
@@ -96,12 +99,17 @@ export function NavDropdown({
   return (
     <div
       ref={rootRef}
-      className={`work-dropdown${open ? " work-dropdown--open" : ""}`}
+      className={`work-dropdown${open ? " work-dropdown--open" : ""}${active ? " work-dropdown--active" : ""}`}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
       <div className="work-dropdown__row">
-        <Link href={baseHref} id={baseLinkId} className="work-dropdown__work-link">
+        <Link
+          href={baseHref}
+          id={baseLinkId}
+          className="work-dropdown__work-link"
+          aria-current={active ? "page" : undefined}
+        >
           {baseLabel}
         </Link>
         {!fineHover ? (

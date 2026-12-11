@@ -10,8 +10,16 @@ export function HeaderNav() {
 
   return (
     <nav className="site-nav" aria-label="Primary">
-      <WorkDropdown key={`work-${pathname}`} items={workNavItems} />
-      <AboutDropdown key={`about-${pathname}`} items={aboutNavItems} />
+      <WorkDropdown
+        key={`work-${pathname}`}
+        items={workNavItems}
+        active={pathname === "/work" || pathname.startsWith("/work/")}
+      />
+      <AboutDropdown
+        key={`about-${pathname}`}
+        items={aboutNavItems}
+        active={pathname === "/about"}
+      />
     </nav>
   );
 }
