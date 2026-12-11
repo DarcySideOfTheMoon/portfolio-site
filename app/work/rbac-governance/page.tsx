@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     "A tiered permissions model with built-in safeguards for an Open Banking developer platform.",
 };
 
+/** Standalone prototypes served as static files from public/, opened in a new tab. */
+const BEFORE_URL = "/prototypes/rbac-governance/before.html";
+const AFTER_URL = "/prototypes/rbac-governance/after.html";
+
 export default function RbacGovernancePage() {
   return (
     <CaseStudy
@@ -29,6 +33,23 @@ export default function RbacGovernancePage() {
         />
       }
     >
+      <CaseStudySection heading="Try the prototypes">
+        <ul>
+          <li>
+            <a href={BEFORE_URL} target="_blank" rel="noopener noreferrer">
+              Explore the Before Experience
+            </a>
+            : the legacy access management console
+          </li>
+          <li>
+            <a href={AFTER_URL} target="_blank" rel="noopener noreferrer">
+              Explore the After Experience
+            </a>
+            : the redesigned Access & Roles console, with an access matrix and role previews
+          </li>
+        </ul>
+      </CaseStudySection>
+
       <CaseStudySection heading="Situation">
         <p>
           As the Open Banking platform expanded, access management workflows had

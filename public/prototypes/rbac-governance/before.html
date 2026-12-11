@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Access Management</title>
+<style>
+  /* WCAG 2.2 AA: body text 4.5:1 minimum against every background it sits on.
+     Darkest background is #b8b5ac (window title bar); text there is #1a1a1a (~8.5:1). */
+  body { margin: 0; padding: 8px; background: #d4d0c8; font-family: Verdana, Tahoma, Arial, sans-serif; font-size: 12px; color: #1a1a1a; }
+  .top { background: #e8e6e0; border: 1px solid #8f8c84; padding: 8px 10px; margin-bottom: 8px; }
+  h1 { font-size: 18px; font-weight: bold; color: #1a1a1a; margin: 0 0 6px 0; font-family: Georgia, "Times New Roman", serif; }
+  .jargon { font-size: 11px; line-height: 1.45; color: #2b2b2b; margin: 0 0 6px 0; }
+  .contact { font-size: 11px; color: #1a1a1a; margin: 0; }
+  .contact a { color: #1d3f73; text-decoration: underline; }
+  .window { background: #e4e2dc; border: 1px solid #7d7a72; margin-bottom: 10px; }
+  .wtitle { background: linear-gradient(#c9c6bd, #b8b5ac); padding: 3px 6px; font-size: 12px; font-weight: bold; color: #1a1a1a; border-bottom: 1px solid #8f8c84; }
+  .tabs { background: #dcd9d1; padding: 2px 4px 0 4px; border-bottom: 1px solid #8f8c84; }
+  .tabs button { font-family: Verdana, Tahoma, sans-serif; font-size: 11px; color: #1a1a1a; background: #d2cfc6; border: 1px solid #8f8c84; border-bottom: none; padding: 2px 8px; margin-right: 2px; cursor: pointer; }
+  .tabs button.on { background: #ebe9e3; font-weight: bold; }
+  .tabs button:focus-visible, .trash:focus-visible, a:focus-visible, input[type=checkbox]:focus-visible { outline: 2px solid #1d3f73; outline-offset: 1px; }
+  .panel { display: none; padding: 6px; background: #ebe9e3; }
+  .panel.on { display: block; }
+  .desc { font-size: 11px; color: #2b2b2b; margin: 0 0 6px 0; line-height: 1.4; }
+  table { border-collapse: collapse; width: 100%; background: #efede8; }
+  th { background: #d6d3ca; font-size: 11px; color: #1a1a1a; text-align: left; padding: 2px 4px; border: 1px solid #8f8c84; font-weight: bold; }
+  td { font-size: 11px; color: #1a1a1a; padding: 2px 4px; border: 1px solid #a8a59c; vertical-align: top; }
+  tr:nth-child(even) td { background: #e7e5de; }
+  .c { text-align: center; }
+  input[type=checkbox] { width: 9px; height: 9px; margin: 0; }
+  .trash { font-family: Verdana, sans-serif; font-size: 10px; color: #1a1a1a; background: #d8d5cc; border: 1px solid #7d7a72; padding: 1px 4px; cursor: pointer; }
+  .foot { font-size: 10px; color: #2b2b2b; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>Access Management</h1>
+  <p class="jargon">Role-scoped entitlements for the partner developer platform are resolved through static principal-to-scope bindings. Environment-partitioned RBAC policy objects are evaluated against tenant-scoped identity claims at token issuance, with OAuth2 client credential grants mapped to coarse-grained permission sets (read, write, submit, approve, rotate, log-view, admin-config). Inherited roles propagate through the organizational hierarchy unless explicitly denied by a sandbox-local override. Membership changes are applied to the underlying directory on a deferred sync cycle and may not reflect in active sessions until the next credential refresh.</p>
+  <p class="contact">To request changes to add someone to your team, email <a href="mailto:platform-access-requests@internal.example.com">platform-access-requests@internal.example.com</a></p>
+</div>
+
+<div class="window" id="win-sandbox"></div>
+<div class="window" id="win-production"></div>
+
+<script>
+const ACCESS_COLS = ["Read", "Write", "Submit", "Approve", "Rotate Keys", "View Logs", "Admin Config"];
+
+const DATA = {
+  sandbox: {
+    label: "Sandbox Environment",
+    roles: [
+      ["Owner", "Full control of environment, membership and credentials", "Environment-wide"],
+      ["Admin", "Manages configuration, keys and team membership", "Environment-wide"],
+      ["Developer", "Creates test integrations and submits sandbox requests", "Per-product"],
+      ["Auditor", "Read-only access to logs and configuration history", "Environment-wide"],
+      ["Vendor Integrator", "External partner connection and test traffic only", "Per-product (scoped)"],
+      ["Read-Only Vendor", "Documentation and sample payload retrieval", "Per-product (scoped)"]
+    ],
+    matrix: {
+      "Account Aggregation API":   ["Yes","Yes","Yes","No","Yes","Yes","No"],
+      "Payments Initiation API":   ["Yes","Yes","Yes","No","Yes","Yes","No"],
+      "Balance Inquiry API":       ["Yes","No","Yes","No","No","Yes","No"],
+      "Transaction History API":   ["Yes","No","No","No","No","Yes","No"],
+      "Consent Management Service":["Yes","Yes","Yes","Yes","No","Yes","Yes"],
+      "Identity Verification Gateway":["Yes","No","Yes","No","Yes","Yes","No"],
+      "Statements Export Service": ["Yes","No","No","No","No","No","No"],
+      "Webhook Relay":             ["Yes","Yes","Yes","No","Yes","Yes","Yes"]
+    },
+    members: [
+      { name: "R. Okafor", email: "r.okafor@vendor-alpha.example.com", owner: true, admin: false, developer: false },
+      { name: "L. Brandt", email: "l.brandt@internal.example.com", owner: false, admin: true, developer: false },
+      { name: "S. Imai", email: "s.imai@vendor-beta.example.com", owner: false, admin: false, developer: true },
+      { name: "T. Nguyen", email: "t.nguyen@internal.example.com", owner: false, admin: false, developer: true },
+      { name: "M. Castellano", email: "m.castellano@vendor-gamma.example.com", owner: false, admin: false, developer: true },
+      { name: "D. Feld", email: "d.feld@internal.example.com", owner: false, admin: true, developer: false }
+    ]
+  },
+  production: {
+    label: "Production Environment",
+    roles: [
+      ["Owner", "Full control of environment, membership and credentials", "Environment-wide"],
+      ["Admin", "Manages configuration, keys and team membership", "Environment-wide"],
+      ["Developer", "Read access and limited change requests only", "Per-product"],
+      ["Auditor", "Read-only access to logs and configuration history", "Environment-wide"],
+      ["Vendor Integrator", "Live traffic for approved external connections", "Per-product (scoped)"],
+      ["Read-Only Vendor", "Status and documentation retrieval", "Per-product (scoped)"]
+    ],
+    matrix: {
+      "Account Aggregation API":   ["Yes","No","Yes","No","No","Yes","No"],
+      "Payments Initiation API":   ["Yes","No","Yes","Yes","No","Yes","No"],
+      "Balance Inquiry API":       ["Yes","No","No","No","No","Yes","No"],
+      "Transaction History API":   ["Yes","No","No","No","No","Yes","No"],
+      "Consent Management Service":["Yes","Yes","No","Yes","No","Yes","Yes"],
+      "Identity Verification Gateway":["Yes","No","No","No","No","Yes","No"],
+      "Statements Export Service": ["Yes","No","No","No","No","No","No"],
+      "Webhook Relay":             ["Yes","No","No","No","No","Yes","No"]
+    },
+    members: [
+      { name: "R. Okafor", email: "r.okafor@vendor-alpha.example.com", owner: true, admin: false, developer: false },
+      { name: "L. Brandt", email: "l.brandt@internal.example.com", owner: false, admin: true, developer: false },
+      { name: "K. Halvorsen", email: "k.halvorsen@internal.example.com", owner: false, admin: false, developer: true },
+      { name: "P. Adeyemi", email: "p.adeyemi@vendor-delta.example.com", owner: false, admin: false, developer: true }
+    ]
+  }
+};
+
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function renderWindow(key) {
+  const d = DATA[key];
+  const el = document.getElementById("win-" + key);
+  el.innerHTML = `
+    <div class="wtitle">${d.label} :: partner developer platform</div>
+    <div class="tabs">
+      <button class="on" data-tab="roles">Roles</button>
+      <button data-tab="matrix">Access Matrix</button>
+      <button data-tab="members">Permissions</button>
+    </div>
+    <div class="panel on" data-panel="roles">
+      <p class="desc">Roles are assigned per environment. Scope indicates whether a role applies to all products or only to products explicitly bound to the principal.</p>
+      <table>
+        <tr><th>Role</th><th>Description</th><th>Scope</th></tr>
+        ${d.roles.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}
+      </table>
+    </div>
+    <div class="panel" data-panel="matrix">
+      <p class="desc">Access is granted by product (row) and permission set (column). Values reflect the effective grant for the Developer role in this environment.</p>
+      <table>
+        <tr><th>Product</th>${ACCESS_COLS.map(c => `<th class="c">${c}</th>`).join("")}</tr>
+        ${Object.entries(d.matrix).map(([p, vals]) =>
+          `<tr><td>${esc(p)}</td>${vals.map(v => `<td class="c">${v}</td>`).join("")}</tr>`).join("")}
+      </table>
+    </div>
+    <div class="panel" data-panel="members">
+      <p class="desc">Membership and role bindings for this environment. Changes made here are applied on the next directory sync.</p>
+      <table data-members="${key}">
+        <tr><th class="c">Owner</th><th class="c">Admin</th><th class="c">Developer</th><th>Name</th><th>Email Address</th><th class="c">Delete</th></tr>
+        ${d.members.map((m, i) => `
+          <tr>
+            <td class="c"><input type="checkbox" aria-label="Owner for ${esc(m.name)}" data-key="${key}" data-i="${i}" data-f="owner" ${m.owner ? "checked" : ""}></td>
+            <td class="c"><input type="checkbox" aria-label="Admin for ${esc(m.name)}" data-key="${key}" data-i="${i}" data-f="admin" ${m.admin ? "checked" : ""}></td>
+            <td class="c"><input type="checkbox" aria-label="Developer for ${esc(m.name)}" data-key="${key}" data-i="${i}" data-f="developer" ${m.developer ? "checked" : ""}></td>
+            <td>${esc(m.name)}</td>
+            <td>${esc(m.email)}</td>
+            <td class="c"><button class="trash" aria-label="Remove access for ${esc(m.name)}" data-key="${key}" data-i="${i}">Trash</button></td>
+          </tr>`).join("")}
+      </table>
+      <p class="foot">Access is removed for the individual on the next sync cycle.</p>
+    </div>
+  `;
+
+  el.querySelectorAll(".tabs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      el.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
+      el.querySelectorAll(".panel").forEach(p => p.classList.remove("on"));
+      btn.classList.add("on");
+      el.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add("on");
+    });
+  });
+
+  el.querySelectorAll("input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      DATA[key].members[cb.dataset.i][cb.dataset.f] = cb.checked;
+    });
+  });
+
+  el.querySelectorAll(".trash").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const i = Number(btn.dataset.i);
+      const name = DATA[key].members[i].name;
+      if (confirm("Remove access for " + name + "?")) {
+        DATA[key].members.splice(i, 1);
+        renderWindow(key);
+        el.querySelector('[data-panel="members"]').classList.add("on");
+        el.querySelector('[data-tab="members"]').classList.add("on");
+        el.querySelector('[data-tab="roles"]').classList.remove("on");
+        el.querySelector('[data-panel="roles"]').classList.remove("on");
+      }
+    });
+  });
+}
+
+renderWindow("sandbox");
+renderWindow("production");
+</script>
+</body>
+</html>

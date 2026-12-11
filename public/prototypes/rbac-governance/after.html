@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access &amp; Roles – Partner Developer Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ----------------------------------------------------------------
+     TOKENS (shared palette with the API Performance Dashboard)
+     Text pairs meet 4.5:1; control borders and focus rings 3:1.
+     ---------------------------------------------------------------- */
+  :root {
+    color-scheme: light;
+    --bg: #f1f3f4;
+    --surface: #ffffff;
+    --surface-alt: #f8f9fa;
+    --text: #202124;
+    --text-muted: #5f6368;
+    --border: #dadce0;
+    --border-ctl: #80868b;
+    --primary: #1a73e8;
+    --primary-hover: #1765cc;
+    --on-primary: #ffffff;
+    --primary-soft: #e8f0fe;
+    --primary-soft-text: #174ea6;
+    --success: #137333;  --success-soft: #e6f4ea;
+    --warn: #b06000;     --warn-soft: #fef7e0;
+    --error: #c5221f;    --error-soft: #fce8e6;
+    --focus-ring: #1a73e8;
+    --radius: 8px;
+    --shadow: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+    --shadow-lg: 0 4px 12px rgba(60,64,67,.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #202124; --surface: #292a2d; --surface-alt: #303134;
+      --text: #e8eaed; --text-muted: #9aa0a6; --border: #3c4043; --border-ctl: #7f858a;
+      --primary: #8ab4f8; --primary-hover: #aecbfa; --on-primary: #202124;
+      --primary-soft: #1e3a5f; --primary-soft-text: #d2e3fc;
+      --success: #81c995; --success-soft: #1e3d2a;
+      --warn: #fdd663; --warn-soft: #3c3520;
+      --error: #f28b82; --error-soft: #4a2321;
+      --focus-ring: #8ab4f8;
+      --shadow: 0 1px 2px rgba(0,0,0,.5), 0 1px 3px 1px rgba(0,0,0,.3);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #202124; --surface: #292a2d; --surface-alt: #303134;
+    --text: #e8eaed; --text-muted: #9aa0a6; --border: #3c4043; --border-ctl: #7f858a;
+    --primary: #8ab4f8; --primary-hover: #aecbfa; --on-primary: #202124;
+    --primary-soft: #1e3a5f; --primary-soft-text: #d2e3fc;
+    --success: #81c995; --success-soft: #1e3d2a;
+    --warn: #fdd663; --warn-soft: #3c3520;
+    --error: #f28b82; --error-soft: #4a2321;
+    --focus-ring: #8ab4f8;
+    --shadow: 0 1px 2px rgba(0,0,0,.5), 0 1px 3px 1px rgba(0,0,0,.3);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,.5);
+  }
+
+  /* Level tokens, mapped to the shared palette */
+  :root {
+    --lv-full-bg: var(--success-soft);  --lv-full-tx: var(--success);
+    --lv-limited-bg: var(--warn-soft);  --lv-limited-tx: var(--warn);
+    --lv-read-bg: var(--primary-soft);  --lv-read-tx: var(--primary-soft-text);
+    --lv-none-bg: var(--surface-alt);   --lv-none-tx: var(--text-muted);
+  }
+
+  /* ----------------------------------------------------------------
+     BASE
+     ---------------------------------------------------------------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Google Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; line-height: 1.5; color: var(--text); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--primary); text-underline-offset: 3px; }
+  a:hover { color: var(--primary-hover); }
+  :focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus-ring); border-radius: 4px; }
+  .sr-only, .sr {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 8px; top: -60px; z-index: 100;
+    background: var(--surface); color: var(--primary); padding: 8px 14px;
+    border-radius: var(--radius); box-shadow: var(--shadow-lg); text-decoration: none;
+  }
+  .skip-link:focus { top: 8px; }
+  .muted { color: var(--text-muted); margin: 0; }
+  .c { text-align: center; }
+
+  /* ----------------------------------------------------------------
+     MOTION: staggered disclosure
+     ---------------------------------------------------------------- */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .rise {
+    animation: rise .55s cubic-bezier(.2,.7,.2,1) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ----------------------------------------------------------------
+     HEADER (matches the API Performance Dashboard)
+     ---------------------------------------------------------------- */
+  header.app-header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 10px 24px; box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark { width: 36px; height: 36px; flex-shrink: 0; }
+  .brand-mark svg { width: 100%; height: 100%; display: block; }
+  .brand h1 { font-size: 18px; font-weight: 500; margin: 0; white-space: nowrap; }
+  .brand p { margin: 0; font-size: 12px; color: var(--text-muted); }
+  .header-spacer { flex: 1; }
+  .env-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 16px;
+    background: var(--success-soft); color: var(--success); font-size: 12px; font-weight: 500;
+  }
+  .env-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .env-pill.sandbox { background: var(--warn-soft); color: var(--warn); }
+  .icon-btn {
+    background: transparent; border: 1px solid transparent; color: var(--text-muted);
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-btn:hover { background: var(--surface-alt); color: var(--text); }
+  .icon-btn[aria-pressed="true"] { color: var(--primary); }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: var(--on-primary);
+    display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 13px;
+  }
+  .seg {
+    display: inline-flex; padding: 3px; gap: 2px;
+    border: 1px solid var(--border-ctl); border-radius: 999px; background: var(--surface-alt);
+  }
+  .seg-opt {
+    position: relative; padding: 6px 14px; border-radius: 999px;
+    font-size: 13px; color: var(--text); cursor: pointer;
+  }
+  .seg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg-opt:has(input:checked) { background: var(--primary); color: var(--on-primary); font-weight: 500; }
+  .seg-opt:focus-within { box-shadow: 0 0 0 3px var(--focus-ring); }
+
+  /* ----------------------------------------------------------------
+     LAYOUT + CARDS
+     ---------------------------------------------------------------- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 24px 48px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; box-shadow: var(--shadow); padding: 28px;
+  }
+  .hero { border-top: 6px solid var(--primary); }
+  .eyebrow {
+    margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--primary-soft-text);
+  }
+  .eyebrow { color: var(--primary); }
+  h1.page-title {
+    margin: 6px 0 12px; font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.15; font-weight: 500; letter-spacing: -.01em;
+  }
+  .lede { margin: 0; max-width: 68ch; font-size: 16px; color: var(--text-muted); }
+  .roles-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 18px; }
+  .role-mini {
+    padding: 14px 16px; border-radius: var(--radius);
+    background: var(--surface-alt); border: 1px solid var(--border);
+  }
+  .role-mini strong { display: block; font-weight: 500; font-size: 15px; }
+  .role-mini span { font-size: 13px; color: var(--text-muted); }
+  .help { margin: 0; font-size: 13px; color: var(--text-muted); }
+  details { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+  summary { cursor: pointer; font-weight: 500; color: var(--primary); border-radius: 4px; }
+  details p { margin: 10px 0 0; font-size: 13px; color: var(--text-muted); max-width: 70ch; }
+
+  .notice {
+    margin: 0 0 16px; padding: 12px 16px; border-radius: var(--radius); font-size: 13px;
+    background: var(--primary-soft); color: var(--primary-soft-text);
+  }
+  .notice.warn { background: var(--warn-soft); color: var(--warn); }
+
+  .tabs {
+    display: flex; gap: 4px; margin: 28px 0 18px;
+    border-bottom: 1px solid var(--border); overflow-x: auto;
+  }
+  [role="tab"] {
+    background: none; border: 0; border-bottom: 3px solid transparent;
+    padding: 12px 14px; font: inherit; font-weight: 500; font-size: 14px;
+    color: var(--text-muted); cursor: pointer; white-space: nowrap;
+  }
+  [role="tab"]:hover { color: var(--text); }
+  [role="tab"][aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); }
+  [role="tab"]:focus-visible { border-radius: 4px 4px 0 0; }
+
+  .panel-head {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 14px;
+  }
+  h2 { margin: 0 0 4px; font-size: 22px; font-weight: 500; }
+  h2:focus { outline: none; }
+  h3 { margin: 0; font-size: 20px; font-weight: 500; }
+  h4 { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  .count { margin: 0; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  .status { min-height: 1.5em; margin: 0 0 10px; font-size: 13px; color: var(--primary); }
+
+  /* ----------------------------------------------------------------
+     TABLES
+     ---------------------------------------------------------------- */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  th, td {
+    padding: 13px 16px; text-align: left; vertical-align: middle;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th {
+    background: var(--surface-alt); color: var(--text-muted);
+    font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  }
+  tbody th[scope="row"] { font-weight: 500; }
+  input[type="checkbox"] { width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: var(--primary); }
+  .trash {
+    display: inline-flex; align-items: center; gap: 6px;
+    font: inherit; font-size: 13px; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--border-ctl); background: transparent; color: var(--text); cursor: pointer;
+  }
+  .trash:hover { background: var(--error-soft); color: var(--error); border-color: var(--error); }
+  .trash svg { flex: none; }
+
+  .level {
+    display: inline-block; min-width: 68px; padding: 3px 10px; border-radius: 16px;
+    font-size: 12px; font-weight: 500; text-align: center; white-space: nowrap;
+  }
+  .level.sm { min-width: 0; padding: 2px 8px; font-size: 11px; }
+  .lv-full    { background: var(--lv-full-bg);    color: var(--lv-full-tx); }
+  .lv-limited { background: var(--lv-limited-bg); color: var(--lv-limited-tx); }
+  .lv-read    { background: var(--lv-read-bg);    color: var(--lv-read-tx); }
+  .lv-none    { background: var(--lv-none-bg);    color: var(--lv-none-tx); }
+
+  .matrix th[scope="row"] { min-width: 240px; }
+  .mod-name { display: block; font-weight: 500; }
+  .mod-desc { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+  .is-view { box-shadow: inset 0 3px 0 var(--primary); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 14px; font-size: 12px; color: var(--text-muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  @media (max-width: 720px) {
+    table.members thead { display: none; }
+    table.members, table.members tbody, table.members tr,
+    table.members th, table.members td { display: block; width: 100%; }
+    table.members tr { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    table.members tbody tr:last-child { border-bottom: 0; }
+    table.members th, table.members td {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 6px 0; border: 0; text-align: right;
+    }
+    table.members td::before, table.members th::before {
+      content: attr(data-label); font-weight: 500; color: var(--text-muted); text-align: left;
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     BUTTONS
+     ---------------------------------------------------------------- */
+  .btn {
+    font: inherit; font-size: 13px; font-weight: 500;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid var(--border-ctl); background: transparent; color: var(--primary); cursor: pointer;
+  }
+  .btn:hover { background: var(--primary-soft); }
+  .btn:disabled { color: var(--text-muted); border: 1px dashed var(--border-ctl); cursor: not-allowed; background: transparent; }
+  .btn-text { border: 0; padding: 8px 10px; }
+  .toast .btn { color: inherit; border-color: currentColor; background: transparent; }
+  .toast .btn:hover { background: transparent; opacity: .85; }
+
+  /* ----------------------------------------------------------------
+     PREVIEW
+     ---------------------------------------------------------------- */
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 10px; padding: 0; letter-spacing: .04em; text-transform: uppercase; }
+  .role-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .role-card {
+    position: relative; display: flex; flex-direction: column; gap: 6px;
+    padding: 16px; border: 1px solid var(--border-ctl); border-radius: var(--radius);
+    background: var(--surface); cursor: pointer;
+  }
+  .role-card:hover { border-color: var(--primary); }
+  .role-card input { position: absolute; opacity: 0; pointer-events: none; }
+  .role-card:focus-within { box-shadow: 0 0 0 3px var(--focus-ring); }
+  .role-card:has(input:checked) { background: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+  .rc-name { font-size: 15px; font-weight: 500; }
+  .rc-desc { font-size: 13px; color: var(--text-muted); }
+  .rc-count { font-size: 12px; font-weight: 500; color: var(--primary); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; margin: 20px 0 0; }
+  .widget-set { margin-top: 16px; }
+  .widget-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .widget-toggle {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+    border: 1px solid var(--border-ctl); border-radius: 999px; font-size: 13px; cursor: pointer;
+  }
+  .widget-toggle:has(input:checked) { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-soft-text); }
+  .widget-toggle:focus-within { box-shadow: 0 0 0 3px var(--focus-ring); }
+
+  .diff {
+    margin: 18px 0; padding: 12px 16px; border-radius: var(--radius);
+    background: var(--surface-alt); border: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  .diff p { margin: 0; color: var(--text); font-size: 13px; }
+
+  .frame {
+    display: grid; grid-template-columns: 240px 1fr;
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    background: var(--surface); min-height: 420px;
+  }
+  .frame-bar {
+    grid-column: 1 / -1; padding: 10px 16px; font-size: 12px; color: var(--text-muted);
+    background: var(--surface-alt); border-bottom: 1px solid var(--border);
+  }
+  .side {
+    display: grid; align-content: start; gap: 4px; padding: 12px;
+    background: var(--surface-alt); border-right: 1px solid var(--border);
+  }
+  .side-title { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin: 4px 6px 8px; }
+  .nav-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 8px; border: 1px solid transparent;
+    background: none; color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  }
+  .nav-item:hover { background: var(--surface); border-color: var(--border); }
+  .nav-item[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-soft-text); border-color: var(--primary); }
+  .nav-locked { display: flex; flex-direction: column; padding: 8px 10px; font-size: 13px; color: var(--text-muted); }
+  .nav-locked small { font-size: 11px; }
+  .main { padding: 24px; min-width: 0; }
+  .page-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .main > .muted { margin-top: 6px; }
+  .actions { list-style: none; margin: 18px 0 0; padding: 0; }
+  .action {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 14px 0; border-top: 1px solid var(--border);
+  }
+  .a-name { font-weight: 500; }
+  .a-hint { display: block; font-size: 12px; color: var(--text-muted); }
+  .pbtn {
+    font: inherit; font-size: 13px; font-weight: 500; min-width: 120px;
+    padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary);
+  }
+  .pbtn:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .pbtn:disabled { background: var(--surface-alt); color: var(--text-muted); border: 1px dashed var(--border-ctl); cursor: not-allowed; }
+
+  /* Dashboard */
+  .dash-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .widgets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .w-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; min-width: 0;
+  }
+  .w-card.wide { grid-column: 1 / -1; }
+  .w-card.locked { border-style: dashed; background: var(--surface-alt); }
+  .w-card.locked h4 { color: var(--text); }
+  .kpi { margin: 0; font-size: 30px; font-weight: 400; letter-spacing: -.01em; }
+  .kpi-sub { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; margin-top: 10px; }
+  .bar { flex: 1; min-width: 0; background: var(--primary); border-radius: 4px 4px 0 0; opacity: .85; }
+  .bar:last-child { opacity: 1; }
+  .bar-labels { display: flex; gap: 6px; font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+  .bar-labels span { flex: 1; text-align: center; }
+  .meter { height: 8px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 12px 0 8px; }
+  .meter span { display: block; height: 100%; background: var(--primary); }
+  .mini-table { width: 100%; font-size: 13px; }
+  .mini-table th, .mini-table td { padding: 8px 4px; border-bottom: 1px solid var(--border); }
+  .mini-table thead th { background: none; padding-top: 0; font-size: 11px; }
+  .mini-table tbody tr:last-child > * { border-bottom: 0; }
+  .list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .list li:last-child { border-bottom: 0; }
+  .w-desc { margin: 0 0 6px; font-size: 12px; color: var(--text-muted); }
+  .w-how { margin-top: 10px; padding-top: 0; border-top: 0; }
+  .w-how summary { font-size: 12px; font-weight: 500; }
+  .w-how p { margin: 6px 0 0; font-size: 12px; color: var(--text-muted); }
+
+  @media (max-width: 760px) {
+    header.app-header { padding: 10px 16px; }
+    .frame { grid-template-columns: 1fr; }
+    .side { border-right: 0; border-bottom: 1px solid var(--border); }
+    .role-cards { grid-template-columns: 1fr; }
+    .roles-strip { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
+    .main { padding: 18px; }
+    .wrap { padding: 20px 16px 40px; }
+    .action { flex-direction: column; align-items: flex-start; }
+    .pbtn { width: 100%; }
+  }
+
+  /* ----------------------------------------------------------------
+     TOAST
+     ---------------------------------------------------------------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;
+    max-width: calc(100% - 32px); padding: 12px 16px; border-radius: 8px;
+    background: var(--text); color: var(--bg); font-size: 13px; box-shadow: var(--shadow-lg);
+  }
+  .toast :focus-visible { box-shadow: 0 0 0 3px var(--bg); }
+  .foot { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; font-size: 12px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" focusable="false">
+        <defs>
+          <radialGradient id="eclipseGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0.8" stop-color="#fbbc04" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="#e8710a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="20" cy="20" r="19.5" fill="url(#eclipseGlow)"/>
+        <circle cx="20" cy="20" r="12.5" fill="#202124"/>
+        <circle cx="20" cy="20" r="12.5" fill="none" stroke="#fdd663" stroke-width="1.2" opacity="0.9"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Access &amp; Roles</h1>
+      <p>Partner developer platform</p>
+    </div>
+  </div>
+  <div class="header-spacer"></div>
+  <div class="seg" role="radiogroup" aria-label="Environment">
+    <label class="seg-opt"><input type="radio" name="env" value="sandbox" checked>Sandbox</label>
+    <label class="seg-opt"><input type="radio" name="env" value="production">Production</label>
+  </div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8A9.05 9.05 0 0 0 12 3z"/></svg>
+  </button>
+  <div class="avatar" role="img" aria-label="Signed in as Product Owner">PO</div>
+</header>
+
+<main class="wrap" id="main">
+
+  <section class="card hero" aria-labelledby="page-title">
+    <p class="eyebrow rise" style="--i:0">Role-based access control</p>
+    <h1 id="page-title" class="page-title rise" style="--i:1">Who can do what, and where</h1>
+    <p class="lede rise" style="--i:2">
+      Role-based access groups permissions into roles, then assigns roles to people. You grant a role
+      rather than a long list of abilities, so a change to the role updates everyone who holds it.
+    </p>
+
+    <div class="roles-strip">
+      <div class="role-mini rise" style="--i:3"><strong>Principal</strong><span>Full control of the environment, its team and its credentials.</span></div>
+      <div class="role-mini rise" style="--i:4"><strong>Steward</strong><span>Runs configuration, keys and membership within granted modules.</span></div>
+      <div class="role-mini rise" style="--i:5"><strong>Observer</strong><span>Read-only. Sees what the team is granted and cannot change it.</span></div>
+    </div>
+
+    <p class="help rise" style="--i:6">
+      Need someone added to your team? Email
+      <a href="mailto:platform-access-requests@internal.example.com">platform-access-requests@internal.example.com</a>.
+      Team changes are made by the platform team.
+    </p>
+
+    <details class="rise" style="--i:7">
+      <summary>How changes take effect</summary>
+      <p>
+        Role decisions are evaluated when a credential is issued. Membership changes sync to the directory
+        on a deferred cycle, so an active session can keep its access until its next credential refresh.
+      </p>
+    </details>
+  </section>
+
+  <nav>
+    <div class="tabs" role="tablist" aria-label="Access views">
+      <button type="button" role="tab" id="tab-members" data-tab="members" aria-controls="panel-members" aria-selected="true" tabindex="0">Members</button>
+      <button type="button" role="tab" id="tab-matrix" data-tab="matrix" aria-controls="panel-matrix" aria-selected="false" tabindex="-1">Access matrix</button>
+      <button type="button" role="tab" id="tab-preview" data-tab="preview" aria-controls="panel-preview" aria-selected="false" tabindex="-1">Preview as role</button>
+    </div>
+  </nav>
+
+  <p class="notice warn" id="env-note" role="note" hidden>
+    Production changes affect live partner traffic. Confirm with the platform team before editing.
+  </p>
+
+  <!-- MEMBERS -->
+  <section class="card" role="tabpanel" id="panel-members" aria-labelledby="tab-members" tabindex="-1">
+    <div class="panel-head">
+      <div>
+        <h2 tabindex="-1">Members</h2>
+        <p class="muted">Each checkbox grants one role. Remove access with the trash control.</p>
+      </div>
+      <p class="count" id="member-count"></p>
+    </div>
+    <p class="status" id="status-members" aria-live="polite"></p>
+    <div id="members-body"></div>
+  </section>
+
+  <!-- MATRIX -->
+  <section class="card" role="tabpanel" id="panel-matrix" aria-labelledby="tab-matrix" tabindex="-1" hidden>
+    <div class="panel-head">
+      <div>
+        <h2 tabindex="-1">Access matrix</h2>
+        <p class="muted">What each role can do, module by module, in the selected environment.</p>
+      </div>
+    </div>
+    <div class="legend" aria-label="Access level key">
+      <span><span class="level sm lv-full">Full</span> Create, change, remove</span>
+      <span><span class="level sm lv-limited">Limited</span> Create test or routine items</span>
+      <span><span class="level sm lv-read">Read</span> View only</span>
+      <span><span class="level sm lv-none">None</span> Not granted</span>
+    </div>
+    <div id="matrix-body"></div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="card" role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" tabindex="-1" hidden>
+    <div class="panel-head">
+      <div>
+        <h2 tabindex="-1">Preview as role</h2>
+        <p class="muted">See the platform the way each person sees it. Step down one role to see what sits underneath.</p>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>View as</legend>
+      <div class="role-cards" id="role-cards"></div>
+    </fieldset>
+
+    <div class="controls">
+      <fieldset>
+        <legend>Preview surface</legend>
+        <div class="seg" role="radiogroup" aria-label="Preview surface">
+          <label class="seg-opt"><input type="radio" name="surface" value="console" checked>Module console</label>
+          <label class="seg-opt"><input type="radio" name="surface" value="dashboard">API dashboard</label>
+          <label class="seg-opt"><input type="radio" name="surface" value="audit">Audit log</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <fieldset class="widget-set" id="widget-set" hidden>
+      <legend>Dashboard widgets</legend>
+      <div class="widget-list" id="widget-list"></div>
+    </fieldset>
+
+    <div class="diff">
+      <p id="diff"></p>
+      <button type="button" class="btn" id="step-down" data-next="">See what sits below</button>
+    </div>
+
+    <p class="status" id="status-preview" aria-live="polite"></p>
+    <div class="frame" id="frame"></div>
+  </section>
+
+</main>
+
+<p class="foot">Prototype. Names, email addresses, roles, modules and metrics are fictional.</p>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+  /* ----------------------------------------------------------------
+     DATA
+     Roles use neutral keys (t1, t2, t3) so labels can be swapped in
+     one place without touching the logic.
+     ---------------------------------------------------------------- */
+  const TIERS = ["t1", "t2", "t3"];
+
+  const LABELS = {
+    t1: { name: "Principal", desc: "Full control of the environment, its membership and credentials." },
+    t2: { name: "Steward",   desc: "Runs configuration, keys and membership within granted modules." },
+    t3: { name: "Observer",  desc: "Read-only. Sees granted modules and cannot change them." }
+  };
+
+  const ENV_LABEL = { sandbox: "Sandbox", production: "Production" };
+  const SURFACE_LABEL = { console: "Module console", dashboard: "API dashboard", audit: "Audit log" };
+  const RANK = { none: 0, read: 1, limited: 2, full: 3 };
+  const LEVEL_WORD = { none: "None", read: "Read", limited: "Limited", full: "Full" };
+
+  const MODULES = [
+    { id: "aggregation", name: "Account Aggregation API", desc: "Linked-account connections and their refresh schedules.",
+      actions: [["View connections", "read"], ["Create connection", "limited"], ["Revoke connection", "full"]] },
+    { id: "payments", name: "Payments Initiation API", desc: "Payment requests started through approved connections.",
+      actions: [["View payments", "read"], ["Send test payment", "limited"], ["Cancel payment", "full"]] },
+    { id: "consent", name: "Consent Management", desc: "Customer consent records and their scope.",
+      actions: [["View consents", "read"], ["Create consent", "limited"], ["Revoke consent", "full"]] },
+    { id: "webhooks", name: "Webhook Relay", desc: "Event delivery endpoints and retry history.",
+      actions: [["View deliveries", "read"], ["Replay event", "limited"], ["Edit endpoint", "full"]] },
+    { id: "credentials", name: "Credentials & Keys", desc: "Client credentials used by partner connections.",
+      actions: [["View key metadata", "read"], ["Create key", "limited"], ["Rotate key", "full"], ["Revoke key", "full"]] },
+    { id: "logs", name: "Usage & Audit Logs", desc: "Request logs and configuration history.",
+      actions: [["View audit log", "read"], ["Export logs", "limited"]] },
+    { id: "team", name: "Team & Access", desc: "Who holds which role in this environment.",
+      actions: [["View members", "read"], ["Remove access", "full"]] },
+    { id: "billing", name: "Billing & Contracts", desc: "Contract terms and invoices.",
+      actions: [["View invoices", "read"], ["Update billing contact", "full"]] }
+  ];
+
+  const LEVELS = {
+    sandbox: {
+      aggregation: { t1: "full", t2: "full",    t3: "read" },
+      payments:    { t1: "full", t2: "full",    t3: "read" },
+      consent:     { t1: "full", t2: "limited", t3: "read" },
+      webhooks:    { t1: "full", t2: "full",    t3: "read" },
+      credentials: { t1: "full", t2: "limited", t3: "none" },
+      logs:        { t1: "full", t2: "read",    t3: "read" },
+      team:        { t1: "full", t2: "limited", t3: "read" },
+      billing:     { t1: "full", t2: "none",    t3: "none" }
+    },
+    production: {
+      aggregation: { t1: "full", t2: "full",    t3: "read" },
+      payments:    { t1: "full", t2: "limited", t3: "none" },
+      consent:     { t1: "full", t2: "limited", t3: "read" },
+      webhooks:    { t1: "full", t2: "limited", t3: "read" },
+      credentials: { t1: "full", t2: "limited", t3: "none" },
+      logs:        { t1: "full", t2: "read",    t3: "read" },
+      team:        { t1: "full", t2: "limited", t3: "read" },
+      billing:     { t1: "full", t2: "none",    t3: "none" }
+    }
+  };
+
+  // Dashboard widgets. Each is shown only when the role meets its minimum level on its module.
+  const WIDGETS = [
+    { id: "requests",    name: "Requests in the last 24 hours", module: "logs",        min: "read" },
+    { id: "errors",      name: "Failed requests",               module: "logs",        min: "read" },
+    { id: "connections", name: "Live connections",              module: "aggregation", min: "read" },
+    { id: "traffic",     name: "Daily request volume",          module: "logs",        min: "read", wide: true },
+    { id: "endpoints",   name: "Most-called endpoints",         module: "payments",    min: "read" },
+    { id: "credentials", name: "Keys nearing expiry",           module: "credentials", min: "limited" },
+    { id: "billing",     name: "Plan consumption",              module: "billing",     min: "read", onlyTiers: ["t1"] }
+  ];
+
+  // Illustrative copy. Collection methods are placeholders for the prototype.
+  const WIDGET_COPY = {
+    requests: {
+      desc: "Total API calls received across all modules in the last 24 hours.",
+      how: "Counted at the gateway before routing, so rejected and failed calls are included. Updated every five minutes."
+    },
+    errors: {
+      desc: "Share of calls that returned a client (4xx) or server (5xx) error.",
+      how: "Calculated hourly as failed calls divided by total calls, then averaged over the last 24 hours."
+    },
+    connections: {
+      desc: "Linked-account connections currently active across all partners.",
+      how: "Taken as a snapshot at each directory sync. A connection counts as live if it has refreshed in the last 24 hours."
+    },
+    traffic: {
+      desc: "Daily request totals for the last 14 days.",
+      how: "One bar per calendar day in UTC, from gateway logs. Bars are scaled to the busiest day in the window, so the tallest bar is full height."
+    },
+    endpoints: {
+      desc: "The four endpoints with the most calls in the last 24 hours.",
+      how: "Ranked by call count from gateway logs. p95 is the response time that 95% of calls finish under."
+    },
+    credentials: {
+      desc: "Client keys ordered by days until they expire.",
+      how: "Read from the credential store at each directory sync. Expiry is the key's issue date plus its policy lifetime."
+    },
+    billing: {
+      desc: "Share of this billing period's request allowance that has been used.",
+      how: "Metered from gateway logs and summed for the current billing period. Figures can lag by up to an hour. The bar stops at 100%."
+    }
+  };
+
+  // Widgets listed in onlyTiers are not rendered at all for other roles (no locked placeholder, no toggle).
+  function widgetHead(w) {
+    const c = WIDGET_COPY[w.id];
+    return `
+      <h4>${esc(w.name)}</h4>
+      <p class="w-desc">${esc(c.desc)}</p>
+      <details class="w-how">
+        <summary>How this is calculated</summary>
+        <p>${esc(c.how)}</p>
+      </details>`;
+  }
+
+  function visibleFor(w) {
+    return !w.onlyTiers || w.onlyTiers.includes(state.view);
+  }
+
+  const METRICS = {
+    sandbox: {
+      requests: "18,420", requestsSub: "Test traffic, last 24 hours",
+      errors: "0.41%", errorsSub: "Target below 1.0%",
+      connections: "12", connectionsSub: "1 pending refresh",
+      traffic: [820, 910, 760, 1020, 1180, 990, 640, 1210, 1305, 1190, 1120, 980, 1410, 1376],
+      used: 34, plan: "Sandbox quota resets Dec 1"
+    },
+    production: {
+      requests: "1.24M", requestsSub: "+4.2% vs yesterday",
+      errors: "0.37%", errorsSub: "Target below 0.5%",
+      connections: "312", connectionsSub: "14 pending refresh",
+      traffic: [820, 910, 760, 1020, 1180, 990, 640, 1210, 1305, 1190, 1120, 980, 1410, 1376].map(x => x * 90),
+      used: 68, plan: "Plan resets Dec 1"
+    }
+  };
+
+  const ENDPOINTS = [
+    ["/payments/initiate", "4,812", "182 ms"],
+    ["/accounts/balances", "3,207", "96 ms"],
+    ["/consents", "1,114", "141 ms"],
+    ["/webhooks/replay", "260", "210 ms"]
+  ];
+
+  const KEYS = [
+    ["kx-204", "Expires in 9 days"],
+    ["kx-311", "Expires in 41 days"],
+    ["kx-118", "Expires in 88 days"]
+  ];
+
+  const EVENTS = [
+    { t: "09:42", actor: "L. Brandt",    mod: "credentials", text: "Rotated key kx-204" },
+    { t: "09:18", actor: "S. Imai",      mod: "webhooks",    text: "Replayed event evt_8831" },
+    { t: "08:55", actor: "R. Okafor",    mod: "team",        text: "Removed access for M. Castellano" },
+    { t: "08:30", actor: "System",       mod: "aggregation", text: "Refreshed 42 connections" },
+    { t: "Yesterday 17:12", actor: "D. Feld",      mod: "billing",     text: "Updated billing contact" },
+    { t: "Yesterday 16:01", actor: "T. Nguyen",    mod: "consent",     text: "Created consent batch CB-19" },
+    { t: "Yesterday 11:44", actor: "K. Halvorsen", mod: "payments",    text: "Sent test payment tp_5520" }
+  ];
+
+  const MEMBERS = {
+    sandbox: [
+      { id: 1, name: "R. Okafor",     email: "r.okafor@vendor-alpha.example.com",     t1: true,  t2: false, t3: false },
+      { id: 2, name: "L. Brandt",     email: "l.brandt@internal.example.com",         t1: false, t2: true,  t3: false },
+      { id: 3, name: "S. Imai",       email: "s.imai@vendor-beta.example.com",        t1: false, t2: false, t3: true },
+      { id: 4, name: "T. Nguyen",     email: "t.nguyen@internal.example.com",         t1: false, t2: false, t3: true },
+      { id: 5, name: "M. Castellano", email: "m.castellano@vendor-gamma.example.com", t1: false, t2: false, t3: true },
+      { id: 6, name: "D. Feld",       email: "d.feld@internal.example.com",           t1: false, t2: true,  t3: false }
+    ],
+    production: [
+      { id: 11, name: "R. Okafor",    email: "r.okafor@vendor-alpha.example.com",  t1: true,  t2: false, t3: false },
+      { id: 12, name: "L. Brandt",    email: "l.brandt@internal.example.com",      t1: false, t2: true,  t3: false },
+      { id: 13, name: "K. Halvorsen", email: "k.halvorsen@internal.example.com",   t1: false, t2: false, t3: true },
+      { id: 14, name: "P. Adeyemi",   email: "p.adeyemi@vendor-delta.example.com", t1: false, t2: false, t3: true }
+    ]
+  };
+
+  const TRASH_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>';
+
+  /* ----------------------------------------------------------------
+     STATE + HELPERS
+     ---------------------------------------------------------------- */
+  const state = {
+    env: "sandbox",
+    tab: "members",
+    view: "t1",
+    module: "credentials",
+    surface: "console",
+    widgets: Object.fromEntries(WIDGETS.map(w => [w.id, true]))
+  };
+  let toastTimer = null;
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function announce(id, msg) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = msg;
+  }
+
+  function moduleName(id) {
+    const m = MODULES.find(x => x.id === id);
+    return m ? m.name : id;
+  }
+
+  function levelFor(modId, tier) {
+    return LEVELS[state.env][modId][tier];
+  }
+
+  function actionCount(env, tier) {
+    let n = 0, total = 0;
+    MODULES.forEach(m => {
+      const lvl = LEVELS[env][m.id][tier];
+      m.actions.forEach(([, min]) => {
+        total++;
+        if (RANK[lvl] >= RANK[min]) n++;
+      });
+    });
+    return { n, total };
+  }
+
+  /* ----------------------------------------------------------------
+     RENDER: MEMBERS
+     ---------------------------------------------------------------- */
+  function renderMembers(animate) {
+    const list = MEMBERS[state.env];
+    $("#member-count").textContent = list.length + (list.length === 1 ? " member" : " members");
+
+    if (!list.length) {
+      $("#members-body").innerHTML = '<p class="muted">No members in this environment.</p>';
+      return;
+    }
+
+    const rows = list.map((m, i) => `
+      <tr class="${animate ? "rise" : ""}" style="--i:${i}">
+        ${TIERS.map(t => `
+          <td class="c" data-label="${LABELS[t].name}">
+            <input type="checkbox" data-id="${m.id}" data-tier="${t}"
+              aria-label="${LABELS[t].name} role for ${esc(m.name)}" ${m[t] ? "checked" : ""}>
+          </td>`).join("")}
+        <th scope="row" data-label="Name">${esc(m.name)}</th>
+        <td data-label="Email">${esc(m.email)}</td>
+        <td class="c" data-label="Remove">
+          <button class="trash" type="button" data-remove="${m.id}" aria-label="Remove access for ${esc(m.name)}">${TRASH_ICON}<span>Trash</span></button>
+        </td>
+      </tr>`).join("");
+
+    $("#members-body").innerHTML = `
+      <div class="table-wrap">
+        <table class="members">
+          <caption class="sr">Members and role assignments in the ${ENV_LABEL[state.env]} environment</caption>
+          <thead>
+            <tr>
+              ${TIERS.map(t => `<th scope="col" class="c">${LABELS[t].name}</th>`).join("")}
+              <th scope="col">Name</th>
+              <th scope="col">Email address</th>
+              <th scope="col" class="c">Remove</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  /* ----------------------------------------------------------------
+     RENDER: MATRIX
+     ---------------------------------------------------------------- */
+  function renderMatrix(animate) {
+    const rows = MODULES.map((m, i) => `
+      <tr class="${animate ? "rise" : ""}" style="--i:${i}">
+        <th scope="row">
+          <span class="mod-name">${esc(m.name)}</span>
+          <span class="mod-desc">${esc(m.desc)}</span>
+        </th>
+        ${TIERS.map(t => {
+          const l = LEVELS[state.env][m.id][t];
+          return `<td class="c ${t === state.view ? "is-view" : ""}"><span class="level lv-${l}">${LEVEL_WORD[l]}</span></td>`;
+        }).join("")}
+      </tr>`).join("");
+
+    $("#matrix-body").innerHTML = `
+      <div class="table-wrap">
+        <table class="matrix">
+          <caption class="sr">Access level by module and role in the ${ENV_LABEL[state.env]} environment</caption>
+          <thead>
+            <tr>
+              <th scope="col">Module</th>
+              ${TIERS.map(t => `<th scope="col" class="c ${t === state.view ? "is-view" : ""}">${LABELS[t].name}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  /* ----------------------------------------------------------------
+     RENDER: PREVIEW
+     ---------------------------------------------------------------- */
+  function renderRoleCards() {
+    $("#role-cards").innerHTML = TIERS.map(t => {
+      const { n, total } = actionCount(state.env, t);
+      return `
+        <label class="role-card">
+          <input type="radio" name="view" value="${t}" ${t === state.view ? "checked" : ""}>
+          <span class="rc-name">${LABELS[t].name}</span>
+          <span class="rc-desc">${LABELS[t].desc}</span>
+          <span class="rc-count">${n} of ${total} actions</span>
+        </label>`;
+    }).join("");
+  }
+
+  function renderWidgetToggles() {
+    $("#widget-list").innerHTML = WIDGETS.filter(visibleFor).map(w => `
+      <label class="widget-toggle">
+        <input type="checkbox" data-widget="${w.id}" ${state.widgets[w.id] ? "checked" : ""}>
+        <span>${esc(w.name)}</span>
+      </label>`).join("");
+  }
+
+  function diffText() {
+    const v = state.view, env = state.env;
+    const below = TIERS[TIERS.indexOf(v) + 1];
+    if (!below) return LABELS[v].name + " is the lowest role. Nothing sits underneath it.";
+    const d = actionCount(env, v).n - actionCount(env, below).n;
+    if (d > 0) return `${LABELS[below].name} can use ${d} fewer ${d === 1 ? "action" : "actions"} than ${LABELS[v].name}.`;
+    return `${LABELS[below].name} has the same actions as ${LABELS[v].name} in this environment.`;
+  }
+
+  function sidebarHtml() {
+    const v = state.view;
+    const items = MODULES.map(m => {
+      const l = LEVELS[state.env][m.id][v];
+      if (l === "none") return `<span class="nav-locked">${esc(m.name)}<small>Not in role</small></span>`;
+      const pressed = state.surface === "console" && state.module === m.id;
+      return `
+        <button type="button" class="nav-item" data-mod="${m.id}" aria-pressed="${pressed}">
+          <span>${esc(m.name)}</span>
+          <span class="level sm lv-${l}">${LEVEL_WORD[l]}</span>
+        </button>`;
+    }).join("");
+    return `<p class="side-title">Modules</p>${items}`;
+  }
+
+  /* Surface: module console */
+  function consoleHtml() {
+    const v = state.view, env = state.env;
+    let mod = MODULES.find(m => m.id === state.module);
+    if (!mod || LEVELS[env][mod.id][v] === "none") {
+      mod = MODULES.find(m => LEVELS[env][m.id][v] !== "none");
+      state.module = mod ? mod.id : null;
+    }
+    if (!mod) return '<p class="muted">No modules are granted to this role in this environment.</p>';
+
+    const l = LEVELS[env][mod.id][v];
+    const actions = mod.actions.map(([name, min], i) => {
+      const ok = RANK[l] >= RANK[min];
+      return `
+        <li class="action">
+          <div>
+            <span class="a-name">${esc(name)}</span>
+            ${ok ? "" : `<span class="a-hint" id="hint-${i}">Requires ${LEVEL_WORD[min].toLowerCase()} access</span>`}
+          </div>
+          <button type="button" class="pbtn" ${ok
+            ? `aria-label="Run: ${esc(name)}">Run`
+            : `disabled aria-label="Unavailable: ${esc(name)}" aria-describedby="hint-${i}">Unavailable`}</button>
+        </li>`;
+    }).join("");
+
+    return `
+      <div class="page-head">
+        <h3>${esc(mod.name)}</h3>
+        <span class="level lv-${l}">${LEVEL_WORD[l]} access</span>
+      </div>
+      <p class="muted">${esc(mod.desc)}</p>
+      ${l === "read" ? `<p class="notice" style="margin-top:14px">Read-only for ${LABELS[v].name}. Actions are shown for reference.</p>` : ""}
+      <ul class="actions">${actions}</ul>`;
+  }
+
+  /* Surface: API dashboard */
+  function widgetHtml(w) {
+    const v = state.view, env = state.env, M = METRICS[env];
+    const lvl = LEVELS[env][w.module][v];
+    const allowed = RANK[lvl] >= RANK[w.min];
+    const wide = w.wide ? " wide" : "";
+
+    if (!allowed) {
+      return `
+        <article class="w-card locked${wide}" aria-label="${esc(w.name)}, locked for ${LABELS[v].name}">
+          ${widgetHead(w)}
+          <p class="muted">Locked for ${LABELS[v].name}. Requires ${LEVEL_WORD[w.min].toLowerCase()} access to ${esc(moduleName(w.module))}.</p>
+        </article>`;
+    }
+
+    switch (w.id) {
+      case "requests":
+        return `<article class="w-card">${widgetHead(w)}<p class="kpi">${M.requests}</p><p class="kpi-sub">${M.requestsSub}</p></article>`;
+      case "errors":
+        return `<article class="w-card">${widgetHead(w)}<p class="kpi">${M.errors}</p><p class="kpi-sub">${M.errorsSub}</p></article>`;
+      case "connections":
+        return `<article class="w-card">${widgetHead(w)}<p class="kpi">${M.connections}</p><p class="kpi-sub">${M.connectionsSub}</p></article>`;
+      case "traffic": {
+        const max = Math.max(...M.traffic);
+        const bars = M.traffic.map(x => `<div class="bar" style="height:${Math.round((x / max) * 100)}%"></div>`).join("");
+        const lo = Math.min(...M.traffic), hi = max;
+        return `
+          <article class="w-card wide">
+            ${widgetHead(w)}
+            <div role="img" aria-label="Requests per day over 14 days, from ${lo.toLocaleString()} to ${hi.toLocaleString()}">
+              <div class="bars" aria-hidden="true">${bars}</div>
+              <div class="bar-labels" aria-hidden="true"><span>14d ago</span><span>7d ago</span><span>Today</span></div>
+            </div>
+          </article>`;
+      }
+      case "endpoints":
+        return `
+          <article class="w-card">
+            ${widgetHead(w)}
+            <table class="mini-table">
+              <thead><tr><th scope="col">Path</th><th scope="col">Calls</th><th scope="col">p95</th></tr></thead>
+              <tbody>${ENDPOINTS.map(([p, c, ms]) => `<tr><th scope="row" style="font-weight:400">${esc(p)}</th><td>${c}</td><td>${ms}</td></tr>`).join("")}</tbody>
+            </table>
+          </article>`;
+      case "credentials":
+        return `
+          <article class="w-card">
+            ${widgetHead(w)}
+            <ul class="list">${KEYS.map(([k, s]) => `<li><span>${esc(k)}</span><span class="muted">${esc(s)}</span></li>`).join("")}</ul>
+          </article>`;
+      case "billing":
+        return `
+          <article class="w-card">
+            ${widgetHead(w)}
+            <p class="kpi-sub" style="margin:0;color:var(--text)">${M.used}% of plan used</p>
+            <div class="meter" role="progressbar" aria-label="Plan usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${M.used}">
+              <span style="width:${M.used}%"></span>
+            </div>
+            <p class="kpi-sub">${M.plan}</p>
+          </article>`;
+    }
+    return "";
+  }
+
+  function dashboardHtml() {
+    const env = state.env;
+    const shown = WIDGETS.filter(w => state.widgets[w.id] && visibleFor(w));
+    const body = shown.length
+      ? `<div class="widgets">${shown.map(widgetHtml).join("")}</div>`
+      : '<p class="muted">All widgets are hidden. Turn one on above.</p>';
+    return `
+      <div class="dash-head">
+        <h3>API performance</h3>
+        <span class="env-pill ${env === "sandbox" ? "sandbox" : ""}">${ENV_LABEL[env]}</span>
+      </div>
+      ${body}`;
+  }
+
+  /* Surface: audit log */
+  function auditHtml() {
+    const v = state.view, env = state.env;
+    const visible = EVENTS.filter(ev => RANK[LEVELS[env][ev.mod][v]] >= RANK.read);
+    const hidden = EVENTS.length - visible.length;
+    if (!visible.length) return `<p class="muted">No audit events are visible to ${LABELS[v].name} in this environment.</p>`;
+    return `
+      <p class="muted" style="margin-bottom:12px">${hidden ? `${hidden} ${hidden === 1 ? "event is" : "events are"} hidden because ${LABELS[v].name} has no read access to their modules.` : `All recent events are visible to ${LABELS[v].name}.`}</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr">Recent audit events visible to ${LABELS[v].name}</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">Actor</th><th scope="col">Event</th><th scope="col">Module</th></tr></thead>
+          <tbody>
+            ${visible.map(ev => `
+              <tr>
+                <td>${esc(ev.t)}</td>
+                <td>${esc(ev.actor)}</td>
+                <td>${esc(ev.text)}</td>
+                <td><span class="level sm lv-${LEVELS[env][ev.mod][v]}">${esc(moduleName(ev.mod))}</span></td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderPreview(announceChange) {
+    const env = state.env, v = state.view;
+
+    $("#diff").textContent = diffText();
+    const below = TIERS[TIERS.indexOf(v) + 1];
+    const sd = $("#step-down");
+    sd.disabled = !below;
+    sd.dataset.next = below || "";
+    sd.textContent = below ? `See what ${LABELS[below].name} sees` : "Lowest role";
+
+    let main;
+    if (state.surface === "dashboard") main = dashboardHtml();
+    else if (state.surface === "audit") main = auditHtml();
+    else main = consoleHtml();
+
+    $("#frame").innerHTML = `
+      <div class="frame-bar">Partner developer platform · ${ENV_LABEL[env]} · ${SURFACE_LABEL[state.surface]} · viewing as ${LABELS[v].name}</div>
+      <nav class="side" aria-label="Preview of platform modules">${sidebarHtml()}</nav>
+      <div class="main" id="preview-main">${main}</div>`;
+
+    if (announceChange) {
+      announce("status-preview", `Showing ${SURFACE_LABEL[state.surface].toLowerCase()} as ${LABELS[v].name}, ${ENV_LABEL[env]}.`);
+    }
+  }
+
+  /* ----------------------------------------------------------------
+     ACTIONS
+     ---------------------------------------------------------------- */
+  function renderAll(animate) {
+    renderMembers(animate);
+    renderMatrix(animate);
+    renderRoleCards();
+    renderPreview(false);
+    $("#env-note").hidden = state.env !== "production";
+  }
+
+  function setTab(name) {
+    state.tab = name;
+    document.querySelectorAll('[role="tab"]').forEach(t => {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll('[role="tabpanel"]').forEach(p => {
+      p.hidden = p.id !== "panel-" + name;
+    });
+  }
+
+  function setView(v) {
+    state.view = v;
+    const r = document.querySelector(`input[name="view"][value="${v}"]`);
+    if (r) r.checked = true;
+    renderWidgetToggles();
+    renderMatrix(false);
+    renderPreview(true);
+  }
+
+  function setSurface(s) {
+    state.surface = s;
+    const r = document.querySelector(`input[name="surface"][value="${s}"]`);
+    if (r) r.checked = true;
+    $("#widget-set").hidden = s !== "dashboard";
+    renderPreview(true);
+  }
+
+  function showToast(msg, undo) {
+    const t = $("#toast");
+    t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button type="button" class="btn" id="undo">Undo</button>' : ""}`;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 15000);
+    if (undo) {
+      $("#undo").addEventListener("click", () => {
+        undo();
+        t.hidden = true;
+        clearTimeout(toastTimer);
+      });
+    }
+  }
+
+  function isDark() {
+    const t = document.documentElement.dataset.theme;
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function syncTheme() {
+    $("#themeBtn").setAttribute("aria-pressed", String(isDark()));
+  }
+
+  /* ----------------------------------------------------------------
+     EVENTS
+     ---------------------------------------------------------------- */
+  document.addEventListener("change", e => {
+    const el = e.target;
+
+    if (el.name === "env") {
+      state.env = el.value;
+      renderAll(true);
+      return;
+    }
+
+    if (el.name === "view") {
+      setView(el.value);
+      return;
+    }
+
+    if (el.name === "surface") {
+      setSurface(el.value);
+      return;
+    }
+
+    if (el.dataset && el.dataset.widget) {
+      state.widgets[el.dataset.widget] = el.checked;
+      renderPreview(false);
+      return;
+    }
+
+    if (el.matches('input[type="checkbox"][data-id]')) {
+      const id = Number(el.dataset.id);
+      const tier = el.dataset.tier;
+      const m = MEMBERS[state.env].find(x => x.id === id);
+      if (!m) return;
+      m[tier] = el.checked;
+      announce("status-members",
+        `${LABELS[tier].name} role ${el.checked ? "granted to" : "removed from"} ${m.name}. Applies on next directory sync.`);
+    }
+  });
+
+  document.addEventListener("click", e => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) { setTab(tab.dataset.tab); tab.focus(); return; }
+
+    if (e.target.closest("#themeBtn")) {
+      document.documentElement.dataset.theme = isDark() ? "light" : "dark";
+      syncTheme();
+      return;
+    }
+
+    const sd = e.target.closest("#step-down");
+    if (sd && sd.dataset.next) {
+      const next = sd.dataset.next;
+      setView(next);
+      const r = document.querySelector(`input[name="view"][value="${next}"]`);
+      if (r) r.focus();
+      return;
+    }
+
+    const mod = e.target.closest("[data-mod]");
+    if (mod) {
+      state.module = mod.dataset.mod;
+      state.surface = "console";
+      const r = document.querySelector('input[name="surface"][value="console"]');
+      if (r) r.checked = true;
+      $("#widget-set").hidden = true;
+      renderPreview(false);
+      const again = document.querySelector(`[data-mod="${state.module}"]`);
+      if (again) again.focus();
+      return;
+    }
+
+    if (e.target.closest(".pbtn:not([disabled])")) {
+      showToast("Preview only. This action is not wired in the prototype.");
+      return;
+    }
+
+    const rm = e.target.closest("[data-remove]");
+    if (rm) {
+      const id = Number(rm.dataset.remove);
+      const env = state.env;
+      const arr = MEMBERS[env];
+      const index = arr.findIndex(x => x.id === id);
+      if (index < 0) return;
+      const [member] = arr.splice(index, 1);
+      renderMembers(false);
+      $("#panel-members h2").focus();
+      announce("status-members", `${member.name} removed. Applies on next directory sync.`);
+      showToast(`Access removed for ${member.name}.`, () => {
+        arr.splice(index, 0, member);
+        if (state.env === env) {
+          renderMembers(false);
+          announce("status-members", `${member.name} restored.`);
+        }
+      });
+    }
+  });
+
+  // Arrow-key navigation for tabs (ARIA tabs pattern)
+  document.querySelectorAll('[role="tab"]').forEach((tab, i, all) => {
+    tab.addEventListener("keydown", e => {
+      let j = null;
+      if (e.key === "ArrowRight") j = (i + 1) % all.length;
+      else if (e.key === "ArrowLeft") j = (i - 1 + all.length) % all.length;
+      else if (e.key === "Home") j = 0;
+      else if (e.key === "End") j = all.length - 1;
+      if (j === null) return;
+      e.preventDefault();
+      all[j].focus();
+      setTab(all[j].dataset.tab);
+    });
+  });
+
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTheme);
+
+  /* ----------------------------------------------------------------
+     INIT
+     ---------------------------------------------------------------- */
+  renderWidgetToggles();
+  renderAll(true);
+  setTab("members");
+  syncTheme();
+</script>
+</body>
+</html>
