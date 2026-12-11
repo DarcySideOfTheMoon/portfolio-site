@@ -16,7 +16,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
+    // suppressHydrationWarning: browser extensions add attributes to <html> before
+    // React hydrates. This only silences attribute mismatches on this one element.
+    <html lang="en" className="h-full" suppressHydrationWarning>
       <body>
         <SiteShell>{children}</SiteShell>
       </body>
