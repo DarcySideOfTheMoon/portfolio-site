@@ -349,6 +349,7 @@
   .nav-item[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary-soft-text); border-color: var(--primary); }
   .nav-locked { display: flex; flex-direction: column; padding: 8px 10px; font-size: 13px; color: var(--text-muted); }
   .nav-locked small { font-size: 11px; }
+  .nav-note { display: block; font-size: 11px; color: var(--text-muted); }
   .main { padding: 24px; min-width: 0; }
   .page-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
   .main > .muted { margin-top: 6px; }
@@ -548,6 +549,13 @@
 
     <div class="controls">
       <fieldset>
+        <legend id="mode-legend">Preview mode</legend>
+        <div class="seg" role="radiogroup" aria-labelledby="mode-legend">
+          <label class="seg-opt"><input type="radio" name="mode" value="experience">Role experience</label>
+          <label class="seg-opt"><input type="radio" name="mode" value="comparison" checked>Permission comparison</label>
+        </div>
+      </fieldset>
+      <fieldset>
         <legend>Preview surface</legend>
         <div class="seg" role="radiogroup" aria-label="Preview surface">
           <label class="seg-opt"><input type="radio" name="surface" value="console" checked>Module console</label>
@@ -681,7 +689,7 @@
     }
   };
 
-  // Widgets listed in onlyTiers are not rendered at all for other roles (no locked placeholder, no toggle).
+  // Widgets listed in onlyTiers are hidden for other roles in Role experience, and shown locked in Permission comparison.
   function widgetHead(w) {
     const c = WIDGET_COPY[w.id];
     return `
@@ -693,8 +701,11 @@
       </details>`;
   }
 
+  // Role experience: only widgets the role can use. Permission comparison: every widget,
+  // including role-specific ones, which then render as locked.
   function visibleFor(w) {
-    return !w.onlyTiers || w.onlyTiers.includes(state.view);
+    if (isComparison()) return true;
+    return widgetAllowed(w, state.view);
   }
 
   const METRICS = {
@@ -765,6 +776,9 @@
     view: "t1",
     module: "credentials",
     surface: "console",
+    // "comparison" shows every module and action with its restrictions;
+    // "experience" shows only what the selected role can actually use.
+    mode: "comparison",
     widgets: Object.fromEntries(WIDGETS.map(w => [w.id, true]))
   };
   let toastTimer = null;
@@ -787,6 +801,29 @@
 
   function levelFor(modId, tier) {
     return LEVELS[state.env][modId][tier];
+  }
+
+  const MODE_LABEL = { experience: "Role experience", comparison: "Permission comparison" };
+
+  function isComparison() {
+    return state.mode === "comparison";
+  }
+
+  // Roles that meet a minimum level on a module in the current environment, e.g. "Principal and Steward".
+  function rolesWith(modId, min) {
+    const names = TIERS.filter(t => RANK[levelFor(modId, t)] >= RANK[min]).map(t => LABELS[t].name);
+    if (!names.length) return `No role in ${ENV_LABEL[state.env]}`;
+    if (names.length === 1) return `${names[0]} only`;
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+
+  // Short restriction text for an action or widget: minimum level plus which roles have it.
+  function requiresText(modId, min) {
+    return `Requires ${LEVEL_WORD[min].toLowerCase()} access · ${rolesWith(modId, min)}`;
+  }
+
+  function widgetAllowed(w, v) {
+    return (!w.onlyTiers || w.onlyTiers.includes(v)) && RANK[levelFor(w.module, v)] >= RANK[w.min];
   }
 
   function actionCount(env, tier) {
@@ -912,11 +949,14 @@
     const v = state.view;
     const items = MODULES.map(m => {
       const l = LEVELS[state.env][m.id][v];
-      if (l === "none") return `<span class="nav-locked">${esc(m.name)}<small>Not in role</small></span>`;
+      // Role experience: modules outside the role are not shown at all.
+      if (l === "none" && !isComparison()) return "";
       const pressed = state.surface === "console" && state.module === m.id;
+      // Permission comparison: modules outside the role stay listed and can be opened to inspect their restrictions.
+      const label = l === "none" ? `${m.name}, not in role for ${LABELS[v].name}` : `${m.name}, ${LEVEL_WORD[l]} access`;
       return `
-        <button type="button" class="nav-item" data-mod="${m.id}" aria-pressed="${pressed}">
-          <span>${esc(m.name)}</span>
+        <button type="button" class="nav-item" data-mod="${m.id}" aria-pressed="${pressed}" aria-label="${esc(label)}">
+          <span>${esc(m.name)}${l === "none" ? "<small class=\"nav-note\">Not in role · requires read access</small>" : ""}</span>
           <span class="level sm lv-${l}">${LEVEL_WORD[l]}</span>
         </button>`;
     }).join("");
@@ -927,7 +967,8 @@
   function consoleHtml() {
     const v = state.view, env = state.env;
     let mod = MODULES.find(m => m.id === state.module);
-    if (!mod || LEVELS[env][mod.id][v] === "none") {
+    // Only Role experience redirects away from modules the role cannot access.
+    if (!mod || (LEVELS[env][mod.id][v] === "none" && !isComparison())) {
       mod = MODULES.find(m => LEVELS[env][m.id][v] !== "none");
       state.module = mod ? mod.id : null;
     }
@@ -936,11 +977,13 @@
     const l = LEVELS[env][mod.id][v];
     const actions = mod.actions.map(([name, min], i) => {
       const ok = RANK[l] >= RANK[min];
+      // Role experience: actions the role cannot run are not shown.
+      if (!ok && !isComparison()) return "";
       return `
         <li class="action">
           <div>
             <span class="a-name">${esc(name)}</span>
-            ${ok ? "" : `<span class="a-hint" id="hint-${i}">Requires ${LEVEL_WORD[min].toLowerCase()} access</span>`}
+            ${ok ? "" : `<span class="a-hint" id="hint-${i}">${esc(requiresText(mod.id, min))}</span>`}
           </div>
           <button type="button" class="pbtn" ${ok
             ? `aria-label="Run: ${esc(name)}">Run`
@@ -951,25 +994,25 @@
     return `
       <div class="page-head">
         <h3>${esc(mod.name)}</h3>
-        <span class="level lv-${l}">${LEVEL_WORD[l]} access</span>
+        <span class="level lv-${l}">${l === "none" ? "No access" : LEVEL_WORD[l] + " access"}</span>
       </div>
       <p class="muted">${esc(mod.desc)}</p>
-      ${l === "read" ? `<p class="notice" style="margin-top:14px">Read-only for ${LABELS[v].name}. Actions are shown for reference.</p>` : ""}
+      ${l === "none" ? `<p class="notice" style="margin-top:14px">Not in role for ${LABELS[v].name}. Actions are shown for comparison.</p>` : ""}
+      ${l === "read" ? `<p class="notice" style="margin-top:14px">Read-only for ${LABELS[v].name}.${isComparison() ? " Actions are shown for reference." : ""}</p>` : ""}
       <ul class="actions">${actions}</ul>`;
   }
 
   /* Surface: API dashboard */
   function widgetHtml(w) {
     const v = state.view, env = state.env, M = METRICS[env];
-    const lvl = LEVELS[env][w.module][v];
-    const allowed = RANK[lvl] >= RANK[w.min];
+    const allowed = widgetAllowed(w, v);
     const wide = w.wide ? " wide" : "";
 
     if (!allowed) {
       return `
         <article class="w-card locked${wide}" aria-label="${esc(w.name)}, locked for ${LABELS[v].name}">
           ${widgetHead(w)}
-          <p class="muted">Locked for ${LABELS[v].name}. Requires ${LEVEL_WORD[w.min].toLowerCase()} access to ${esc(moduleName(w.module))}.</p>
+          <p class="muted">Locked for ${LABELS[v].name}. Requires ${LEVEL_WORD[w.min].toLowerCase()} access to ${esc(moduleName(w.module))} · ${w.onlyTiers ? w.onlyTiers.map(t => LABELS[t].name).join(" and ") + " only" : rolesWith(w.module, w.min)}.</p>
         </article>`;
     }
 
@@ -1039,22 +1082,34 @@
   /* Surface: audit log */
   function auditHtml() {
     const v = state.view, env = state.env;
-    const visible = EVENTS.filter(ev => RANK[LEVELS[env][ev.mod][v]] >= RANK.read);
+    const canRead = ev => RANK[LEVELS[env][ev.mod][v]] >= RANK.read;
+    const visible = EVENTS.filter(canRead);
     const hidden = EVENTS.length - visible.length;
-    if (!visible.length) return `<p class="muted">No audit events are visible to ${LABELS[v].name} in this environment.</p>`;
+    // Permission comparison lists restricted events as redacted rows; Role experience omits them.
+    const rows = isComparison() ? EVENTS : visible;
+    if (!rows.length) return `<p class="muted">No audit events are visible to ${LABELS[v].name} in this environment.</p>`;
+    const intro = isComparison()
+      ? `<p class="muted" style="margin-bottom:12px">${hidden ? `${hidden} ${hidden === 1 ? "event is" : "events are"} hidden because ${LABELS[v].name} has no read access to their modules.` : `All recent events are visible to ${LABELS[v].name}.`}</p>`
+      : "";
     return `
-      <p class="muted" style="margin-bottom:12px">${hidden ? `${hidden} ${hidden === 1 ? "event is" : "events are"} hidden because ${LABELS[v].name} has no read access to their modules.` : `All recent events are visible to ${LABELS[v].name}.`}</p>
+      ${intro}
       <div class="table-wrap">
         <table>
-          <caption class="sr">Recent audit events visible to ${LABELS[v].name}</caption>
+          <caption class="sr">${isComparison() ? `Recent audit events, with those restricted for ${LABELS[v].name} redacted` : `Recent audit events visible to ${LABELS[v].name}`}</caption>
           <thead><tr><th scope="col">Time</th><th scope="col">Actor</th><th scope="col">Event</th><th scope="col">Module</th></tr></thead>
           <tbody>
-            ${visible.map(ev => `
+            ${rows.map(ev => canRead(ev) ? `
               <tr>
                 <td>${esc(ev.t)}</td>
                 <td>${esc(ev.actor)}</td>
                 <td>${esc(ev.text)}</td>
                 <td><span class="level sm lv-${LEVELS[env][ev.mod][v]}">${esc(moduleName(ev.mod))}</span></td>
+              </tr>` : `
+              <tr class="restricted">
+                <td>${esc(ev.t)}</td>
+                <td><span class="muted">Hidden</span></td>
+                <td><span class="muted">Restricted · ${esc(requiresText(ev.mod, "read"))}</span></td>
+                <td><span class="level sm lv-none">${esc(moduleName(ev.mod))}</span></td>
               </tr>`).join("")}
           </tbody>
         </table>
@@ -1077,12 +1132,12 @@
     else main = consoleHtml();
 
     $("#frame").innerHTML = `
-      <div class="frame-bar">Partner developer platform · ${ENV_LABEL[env]} · ${SURFACE_LABEL[state.surface]} · viewing as ${LABELS[v].name}</div>
+      <div class="frame-bar">Partner developer platform · ${ENV_LABEL[env]} · ${SURFACE_LABEL[state.surface]} · viewing as ${LABELS[v].name} · ${MODE_LABEL[state.mode]}</div>
       <nav class="side" aria-label="Preview of platform modules">${sidebarHtml()}</nav>
       <div class="main" id="preview-main">${main}</div>`;
 
     if (announceChange) {
-      announce("status-preview", `Showing ${SURFACE_LABEL[state.surface].toLowerCase()} as ${LABELS[v].name}, ${ENV_LABEL[env]}.`);
+      announce("status-preview", `Showing ${SURFACE_LABEL[state.surface].toLowerCase()} as ${LABELS[v].name}, ${ENV_LABEL[env]}, ${MODE_LABEL[state.mode].toLowerCase()}.`);
     }
   }
 
@@ -1093,6 +1148,7 @@
     renderMembers(animate);
     renderMatrix(animate);
     renderRoleCards();
+    renderWidgetToggles();
     renderPreview(false);
     $("#env-note").hidden = state.env !== "production";
   }
@@ -1115,6 +1171,14 @@
     if (r) r.checked = true;
     renderWidgetToggles();
     renderMatrix(false);
+    renderPreview(true);
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    const r = document.querySelector(`input[name="mode"][value="${m}"]`);
+    if (r) r.checked = true;
+    renderWidgetToggles();
     renderPreview(true);
   }
 
@@ -1164,6 +1228,11 @@
 
     if (el.name === "view") {
       setView(el.value);
+      return;
+    }
+
+    if (el.name === "mode") {
+      setMode(el.value);
       return;
     }
 

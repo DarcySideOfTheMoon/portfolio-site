@@ -148,6 +148,25 @@ export default function RbacGovernancePage() {
           Design documentation included role definitions, escalation logic, and
           edge cases to ensure long-term governance continuity.
         </p>
+
+        <h3 className="case-study__subheading">
+          Balancing least privilege with administrative transparency
+        </h3>
+        <p>
+          Role-based interfaces have two distinct audiences: users performing
+          their responsibilities and administrators evaluating access.
+        </p>
+        <p>
+          For end users, unauthorized functionality is progressively hidden to
+          reduce cognitive load and maintain task focus. For administrators,
+          restricted functionality remains visible within a dedicated permission
+          comparison mode, making the implications of role assignment explicit.
+        </p>
+        <p>
+          This dual-mode approach balances interface simplicity with governance
+          transparency, allowing administrators to understand not only what a
+          role can do, but also what it cannot do and why.
+        </p>
       </CaseStudySection>
       <CaseStudySection heading="Result">
         <p>
