@@ -43,11 +43,12 @@ export function ProjectGrid({
     filter === ALL ? studies : studies.filter((s) => s.tags.includes(filter));
   const open = visible.find((s) => s.slug === openSlug) ?? null;
 
-  // The panel opens directly below the row holding the chosen card, so on a
-  // phone (one column) it appears right under that card, not below every card.
+  // With one column (phones) the chosen card itself grows to hold the details.
+  // With several, a full-width panel opens directly below the card's row.
+  const inline = columns === 1;
   const openIndex = open ? visible.indexOf(open) : -1;
   const panelAfter =
-    openIndex < 0
+    openIndex < 0 || inline
       ? -1
       : Math.min(
           visible.length - 1,
@@ -187,6 +188,17 @@ export function ProjectGrid({
                     </Link>
                   </div>
                 </div>
+                {expanded && inline ? (
+                  <div
+                    id={panelId}
+                    ref={glanceRef}
+                    className="glance glance--inline"
+                    role="region"
+                    aria-label={`${s.title} at a glance`}
+                  >
+                    <GlancePanel study={s} onCollapse={collapse} inline />
+                  </div>
+                ) : null}
               </li>
               {open && i === panelAfter ? (
                 <li className="project-grid__glance">
@@ -212,34 +224,47 @@ export function ProjectGrid({
 function GlancePanel({
   study,
   onCollapse,
+  inline = false,
 }: {
   study: CaseStudyData;
   onCollapse: () => void;
+  /** Rendered inside the card: skip what the card already shows. */
+  inline?: boolean;
 }) {
+  const Title = inline ? "h4" : "h3";
+  const SubTitle = inline ? "h5" : "h4";
   const [role, ...otherFacts] = study.facts;
   return (
     <>
       <div className="glance__head">
-        <h3 className="glance__title">
+        <Title className="glance__title">
           <span className="glance__bolt" aria-hidden>
             ⚡
           </span>
-          {study.title} <span className="glance__muted">— At a glance</span>
-        </h3>
+          {inline ? (
+            "At a glance"
+          ) : (
+            <>
+              {study.title} <span className="glance__muted">— At a glance</span>
+            </>
+          )}
+        </Title>
         <button type="button" className="link-btn" onClick={onCollapse}>
           Collapse{" "}
           <span className="btn__chevron btn__chevron--up" aria-hidden />
         </button>
       </div>
       <div className="glance__grid">
-        <div className="glance__media">
-          <Image
-            src={study.cardImage ?? study.thumbnail.src}
-            alt={study.thumbnail.alt}
-            fill
-            sizes="(max-width: 900px) 100vw, 320px"
-          />
-        </div>
+        {inline ? null : (
+          <div className="glance__media">
+            <Image
+              src={study.cardImage ?? study.thumbnail.src}
+              alt={study.thumbnail.alt}
+              fill
+              sizes="(max-width: 900px) 100vw, 320px"
+            />
+          </div>
+        )}
         <dl className="glance__facts">
           {[role, otherFacts[0]].filter(Boolean).map((f) => (
             <div key={f.label}>
@@ -260,7 +285,7 @@ function GlancePanel({
         </dl>
         {study.reflection ? (
           <div className="glance__reflection">
-            <h4>{study.reflection.heading}</h4>
+            <SubTitle>{study.reflection.heading}</SubTitle>
             <ul className="dot-list">
               {study.reflection.points.map((p) => (
                 <li key={p}>{p}</li>
@@ -292,9 +317,11 @@ function GlancePanel({
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         ) : null}
-        <Link className="btn btn--primary btn--sm" href={study.href}>
-          Full case study <span aria-hidden>↗</span>
-        </Link>
+        {inline ? null : (
+          <Link className="btn btn--primary btn--sm" href={study.href}>
+            Full case study <span aria-hidden>↗</span>
+          </Link>
+        )}
       </div>
     </>
   );

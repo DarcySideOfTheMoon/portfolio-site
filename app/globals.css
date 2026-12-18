@@ -992,9 +992,11 @@ a {
   color: var(--text-muted);
 }
 
-.glance__reflection h4 {
+.glance__reflection h4,
+.glance__reflection h5 {
   margin: 0 0 0.6rem;
   font-size: 1rem;
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -1004,6 +1006,50 @@ a {
   justify-content: flex-end;
   gap: 0.6rem;
   margin-top: 1.5rem;
+}
+
+/* Phones: the details continue inside the selected card. */
+.glance--inline {
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.35rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: linear-gradient(var(--accent-soft), transparent 9rem);
+  animation: glance-in 0.22s ease-out;
+}
+
+.glance--inline .glance__head {
+  margin-bottom: 1rem;
+}
+
+.glance--inline .glance__title {
+  font-size: 1rem;
+}
+
+.glance--inline .glance__grid {
+  gap: 1.25rem;
+}
+
+.glance--inline .glance__actions {
+  margin-top: 1.25rem;
+}
+
+.glance--inline .glance__actions:empty {
+  display: none;
+}
+
+@keyframes glance-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glance--inline {
+    animation: none;
+  }
 }
 
 @media (max-width: 900px) {
