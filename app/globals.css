@@ -899,16 +899,6 @@ a {
   object-position: top left;
 }
 
-.project-card__thumb--contain {
-  background: #ffffff;
-}
-
-.project-card .project-card__thumb--contain img {
-  object-fit: contain;
-  object-position: center;
-  padding: 0.75rem;
-}
-
 .project-card__body {
   display: flex;
   flex: 1;

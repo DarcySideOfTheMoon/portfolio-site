@@ -21,8 +21,6 @@ export type CaseStudyData = {
   thumbnail: { src: string; alt: string };
   /** Tighter, larger-scale crop for project cards and "At a glance". */
   cardImage?: string;
-  /** Show the whole card image instead of cropping it (wide diagrams). */
-  cardImageFit?: "contain";
   /** Facts strip on the case study page, and the "At a glance" panel. */
   facts: readonly Fact[];
   /** Outcome bullets for the "At a glance" panel. */
@@ -182,7 +180,7 @@ export const caseStudies: readonly CaseStudyData[] = [
       src: "/images/policygap/b2_five_field_output.png",
       alt: "PolicyGap's five-field structured output with a plain-language adequacy read.",
     },
-    cardImageFit: "contain",
+    cardImage: "/images/policygap/card.jpg",
     facts: [
       { label: "My role", value: "Solo: research, IA, UI, prompt design, and front-end build" },
       { label: "Stack", value: "Gemini API, built with Claude and Cursor, deployed on Vercel" },

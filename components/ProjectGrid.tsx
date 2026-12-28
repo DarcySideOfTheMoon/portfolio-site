@@ -151,9 +151,7 @@ export function ProjectGrid({
               <li
                 className={`project-card${expanded ? " project-card--selected" : ""}`}
               >
-                <div
-                  className={`project-card__thumb${s.cardImageFit === "contain" ? " project-card__thumb--contain" : ""}`}
-                >
+                <div className="project-card__thumb">
                   <Image
                     src={s.cardImage ?? s.thumbnail.src}
                     alt=""
