@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import {
   caseStudies,
   projectFilters,
@@ -30,10 +30,7 @@ export function ProjectGrid({
 }) {
   const [filter, setFilter] = useState(ALL);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const [columns, setColumns] = useState(1);
   const triggers = useRef(new Map<string, HTMLButtonElement>());
-  const gridRef = useRef<HTMLUListElement>(null);
-  const glanceRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const headingId = useId();
   const Heading = headingLevel === 1 ? "h1" : "h2";
@@ -45,46 +42,6 @@ export function ProjectGrid({
   const visible =
     filter === ALL ? studies : studies.filter((s) => s.tags.includes(filter));
   const open = visible.find((s) => s.slug === openSlug) ?? null;
-
-  // With one column (phones) the chosen card itself grows to hold the details.
-  // With several, a full-width panel opens directly below the card's row.
-  const inline = columns === 1;
-  const openIndex = open ? visible.indexOf(open) : -1;
-  const panelAfter =
-    openIndex < 0 || inline
-      ? -1
-      : Math.min(
-          visible.length - 1,
-          Math.floor(openIndex / columns) * columns + columns - 1,
-        );
-
-  // Track how many columns the grid currently has.
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    const measure = () => {
-      const tracks = getComputedStyle(grid)
-        .gridTemplateColumns.split(" ")
-        .filter(Boolean).length;
-      setColumns(Math.max(1, tracks));
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(grid);
-    return () => observer.disconnect();
-  }, []);
-
-  // Bring a newly opened panel into view.
-  useEffect(() => {
-    if (!openSlug) return;
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    glanceRef.current?.scrollIntoView({
-      block: "nearest",
-      behavior: reduce ? "auto" : "smooth",
-    });
-  }, [openSlug]);
 
   function choose(tag: string) {
     setFilter(tag);
@@ -143,90 +100,75 @@ export function ProjectGrid({
           : `Showing ${visible.length} ${visible.length === 1 ? "project" : "projects"} tagged ${filter}`}
       </p>
 
-      <ul className="project-grid" ref={gridRef}>
-        {visible.map((s, i) => {
+      <ul className="project-grid">
+        {visible.map((s) => {
           const expanded = open?.slug === s.slug;
           return (
-            <Fragment key={s.slug}>
-              <li
-                className={`project-card${expanded ? " project-card--selected" : ""}`}
-              >
-                <div className="project-card__thumb">
-                  <Image
-                    src={s.cardImage ?? s.thumbnail.src}
-                    alt=""
-                    fill
-                    sizes={
-                      featured
-                        ? "(max-width: 767px) 100vw, 600px"
-                        : "(max-width: 700px) 100vw, 360px"
-                    }
-                    loading={eagerImages ? "eager" : "lazy"}
-                  />
-                </div>
-                <div className="project-card__body">
-                  <h3 className="project-card__title">
-                    <Link href={s.href}>{s.title}</Link>
-                  </h3>
-                  {featured && s.outcome ? (
-                    <p className="project-card__outcome">
-                      <span className="project-card__outcome-label">
-                        Outcome
-                      </span>
-                      {s.outcome}
-                    </p>
-                  ) : null}
-                  {featured ? null : tagList(s.tags)}
-                  <p className="project-card__desc">{s.description}</p>
-                  {featured ? tagList(s.tags, true) : null}
-                  <div className="project-card__actions">
-                    <button
-                      type="button"
-                      className="btn btn--outline btn--sm"
-                      aria-expanded={expanded}
-                      aria-controls={expanded ? panelId : undefined}
-                      ref={(el) => {
-                        if (el) triggers.current.set(s.slug, el);
-                        else triggers.current.delete(s.slug);
-                      }}
-                      onClick={() => setOpenSlug(expanded ? null : s.slug)}
-                    >
-                      At a glance
-                      <span className="btn__chevron" aria-hidden />
-                      <span className="sr-only">: {s.title}</span>
-                    </button>
-                    <Link href={s.href} className="btn btn--primary btn--sm">
-                      Full case study <span aria-hidden>↗</span>
-                      <span className="sr-only">: {s.title}</span>
-                    </Link>
-                  </div>
-                </div>
-                {expanded && inline ? (
-                  <div
-                    id={panelId}
-                    ref={glanceRef}
-                    className="glance glance--inline"
-                    role="region"
-                    aria-label={`${s.title} at a glance`}
-                  >
-                    <GlancePanel study={s} onCollapse={collapse} inline />
-                  </div>
+            <li
+              key={s.slug}
+              className={`project-card${expanded ? " project-card--selected" : ""}`}
+            >
+              <div className="project-card__thumb">
+                <Image
+                  src={s.cardImage ?? s.thumbnail.src}
+                  alt=""
+                  fill
+                  sizes={
+                    featured
+                      ? "(max-width: 767px) 100vw, 600px"
+                      : "(max-width: 700px) 100vw, 360px"
+                  }
+                  loading={eagerImages ? "eager" : "lazy"}
+                />
+              </div>
+              <div className="project-card__body">
+                <h3 className="project-card__title">
+                  <Link href={s.href}>{s.title}</Link>
+                </h3>
+                {featured && s.outcome ? (
+                  <p className="project-card__outcome">
+                    <span className="project-card__outcome-label">
+                      Outcome
+                    </span>
+                    {s.outcome}
+                  </p>
                 ) : null}
-              </li>
-              {open && i === panelAfter ? (
-                <li className="project-grid__glance">
-                  <div
-                    id={panelId}
-                    ref={glanceRef}
-                    className="glance"
-                    role="region"
-                    aria-label={`${open.title} at a glance`}
+                {featured ? null : tagList(s.tags)}
+                <p className="project-card__desc">{s.description}</p>
+                {featured ? tagList(s.tags, true) : null}
+                <div className="project-card__actions">
+                  <button
+                    type="button"
+                    className="btn btn--outline btn--sm"
+                    aria-expanded={expanded}
+                    aria-controls={expanded ? panelId : undefined}
+                    ref={(el) => {
+                      if (el) triggers.current.set(s.slug, el);
+                      else triggers.current.delete(s.slug);
+                    }}
+                    onClick={() => setOpenSlug(expanded ? null : s.slug)}
                   >
-                    <GlancePanel study={open} onCollapse={collapse} />
-                  </div>
-                </li>
+                    At a glance
+                    <span className="btn__chevron" aria-hidden />
+                    <span className="sr-only">: {s.title}</span>
+                  </button>
+                  <Link href={s.href} className="btn btn--primary btn--sm">
+                    Full case study <span aria-hidden>↗</span>
+                    <span className="sr-only">: {s.title}</span>
+                  </Link>
+                </div>
+              </div>
+              {expanded ? (
+                <div
+                  id={panelId}
+                  className="glance"
+                  role="region"
+                  aria-label={`${s.title} at a glance`}
+                >
+                  <GlancePanel study={s} onCollapse={collapse} />
+                </div>
               ) : null}
-            </Fragment>
+            </li>
           );
         })}
       </ul>
@@ -252,47 +194,26 @@ function tagList(tags: readonly string[], quiet = false) {
 function GlancePanel({
   study,
   onCollapse,
-  inline = false,
 }: {
   study: CaseStudyData;
   onCollapse: () => void;
-  /** Rendered inside the card: skip what the card already shows. */
-  inline?: boolean;
 }) {
-  const Title = inline ? "h4" : "h3";
-  const SubTitle = inline ? "h5" : "h4";
   const [role, ...otherFacts] = study.facts;
   return (
     <>
       <div className="glance__head">
-        <Title className="glance__title">
+        <h4 className="glance__title">
           <span className="glance__bolt" aria-hidden>
             ⚡
           </span>
-          {inline ? (
-            "At a glance"
-          ) : (
-            <>
-              {study.title} <span className="glance__muted">— At a glance</span>
-            </>
-          )}
-        </Title>
+          At a glance
+        </h4>
         <button type="button" className="link-btn" onClick={onCollapse}>
           Collapse{" "}
           <span className="btn__chevron btn__chevron--up" aria-hidden />
         </button>
       </div>
       <div className="glance__grid">
-        {inline ? null : (
-          <div className="glance__media">
-            <Image
-              src={study.cardImage ?? study.thumbnail.src}
-              alt={study.thumbnail.alt}
-              fill
-              sizes="(max-width: 900px) 100vw, 320px"
-            />
-          </div>
-        )}
         <dl className="glance__facts">
           {[role, otherFacts[0]].filter(Boolean).map((f) => (
             <div key={f.label}>
@@ -313,7 +234,7 @@ function GlancePanel({
         </dl>
         {study.reflection ? (
           <div className="glance__reflection">
-            <SubTitle>{study.reflection.heading}</SubTitle>
+            <h5>{study.reflection.heading}</h5>
             <ul className="dot-list">
               {study.reflection.points.map((p) => (
                 <li key={p}>{p}</li>
@@ -345,11 +266,6 @@ function GlancePanel({
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         ) : null}
-        {inline ? null : (
-          <Link className="btn btn--primary btn--sm" href={study.href}>
-            Full case study <span aria-hidden>↗</span>
-          </Link>
-        )}
       </div>
     </>
   );

@@ -854,6 +854,7 @@ a {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  align-items: start;
   gap: 1.25rem;
   margin: 0;
   padding: 0;
@@ -892,7 +893,6 @@ a {
 }
 
 .project-card__thumb img,
-.glance__media img,
 .device__screen img,
 .cs-try__shot img {
   object-fit: cover;
@@ -999,19 +999,17 @@ a {
   padding-top: 0.25rem;
 }
 
-.project-grid__glance {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
+/* The details continue inside the selected card, at every width. */
 .glance {
   scroll-margin: 5.5rem 0 1rem;
-  padding: clamp(1.1rem, 2.5vw, 1.6rem);
-  border-radius: var(--radius);
-  border: 1.5px solid var(--accent-fill);
-  background:
-    radial-gradient(40rem 16rem at 0% 0%, var(--accent-soft), transparent 70%),
-    var(--surface);
+  padding: 1.15rem 1.2rem 1.35rem;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(var(--accent-soft), transparent 9rem);
+  animation: glance-in 0.22s ease-out;
+}
+
+.projects--featured .glance {
+  padding: 1.35rem 1.5rem 1.5rem;
 }
 
 .glance__head {
@@ -1020,12 +1018,12 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .glance__title {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -1033,25 +1031,9 @@ a {
   margin-right: 0.5rem;
 }
 
-.glance__muted {
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
 .glance__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.75rem;
-  align-items: start;
-}
-
-.glance__media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
+  gap: 1.25rem;
 }
 
 .glance__facts {
@@ -1071,13 +1053,10 @@ a {
 }
 
 .glance__reflection {
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--border);
   font-size: 0.875rem;
   color: var(--text-muted);
 }
 
-.glance__reflection h4,
 .glance__reflection h5 {
   margin: 0 0 0.6rem;
   font-size: 1rem;
@@ -1088,39 +1067,11 @@ a {
 .glance__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: 0.6rem;
-  margin-top: 1.5rem;
-}
-
-/* Phones: the details continue inside the selected card. */
-.glance--inline {
-  margin: 0;
-  padding: 1.15rem 1.2rem 1.35rem;
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
-  background: linear-gradient(var(--accent-soft), transparent 9rem);
-  animation: glance-in 0.22s ease-out;
-}
-
-.glance--inline .glance__head {
-  margin-bottom: 1rem;
-}
-
-.glance--inline .glance__title {
-  font-size: 1rem;
-}
-
-.glance--inline .glance__grid {
-  gap: 1.25rem;
-}
-
-.glance--inline .glance__actions {
   margin-top: 1.25rem;
 }
 
-.glance--inline .glance__actions:empty {
+.glance__actions:empty {
   display: none;
 }
 
@@ -1132,23 +1083,8 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glance--inline {
+  .glance {
     animation: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .glance__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .glance__reflection {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .glance__actions {
-    justify-content: flex-start;
   }
 }
 
