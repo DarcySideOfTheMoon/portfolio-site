@@ -86,8 +86,9 @@ export const caseStudies: readonly CaseStudyData[] = [
     href: "/work/performance-dashboard",
     title: "Performance Intelligence Dashboards",
     description:
-      "Turned backend telemetry into self-service views so product owners could monitor API health without engineering extracts.",
-    outcome: "Self-service performance insights",
+      "Turned backend telemetry into self-service analytics so API Product Managers could explore usage and performance without requesting engineering reports.",
+    outcome:
+      "From approximately two weeks for a static report to on-demand, self-service API analytics",
     tags: ["Data visualization", "Developer platform", "Enterprise B2B"],
     thumbnail: {
       src: "/images/performance-dashboard/prototype-after.jpg",
@@ -98,13 +99,20 @@ export const caseStudies: readonly CaseStudyData[] = [
       { label: "My role", value: "Sole designer, embedded with API Product Managers and backend engineering" },
       { label: "Users", value: "API Product Managers" },
       { label: "Validation", value: "Interactive prototypes tested with Product Managers" },
-      { label: "Impact", value: "Real-time performance access for Product Managers, for the first time" },
+      { label: "Workflow impact", value: "About two weeks for a static PDF, replaced by on-demand dashboard access" },
     ],
     outcomes: [
-      "Product Managers gained direct, real-time access to performance data",
-      "Performance issues identified earlier",
-      "Measurable reduction in ad hoc data requests to engineering",
+      "Report access from about two weeks for a static PDF to on demand",
+      "Self-service sandbox vs production and cross-API comparison",
+      "A workflow comparison: post-launch analytics were not established",
     ],
+    reflection: {
+      heading: "What I'd do differently",
+      points: [
+        "Make product analytics instrumentation a launch requirement",
+        "Set pre-launch baselines and research at 1, 3, 6 and 12 months",
+      ],
+    },
     prototypes: {
       after: {
         href: "/prototypes/performance-dashboard/after.html",

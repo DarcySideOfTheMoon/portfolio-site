@@ -1,37 +1,44 @@
-<svg width="900" height="360" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="360" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
   <rect width="900" height="360" fill="#ffffff"/>
 
-  <!-- Card 1: PM self-service -->
-  <rect x="20" y="20" width="420" height="120" rx="6" fill="#f5f4f1"/>
-  <text x="40" y="48" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" letter-spacing="0.04em">PM self-service</text>
-  <text x="40" y="88" font-family="system-ui,-apple-system,sans-serif" font-size="32" font-weight="500" fill="#2c2c2a">Enabled</text>
-  <text x="40" y="118" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#5f5e5a">Product team answers performance questions independently</text>
-
-  <!-- Card 2: Eng dependency -->
-  <rect x="460" y="20" width="420" height="120" rx="6" fill="#f5f4f1"/>
-  <text x="480" y="48" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" letter-spacing="0.04em">Engineering dependency</text>
-  <text x="480" y="88" font-family="system-ui,-apple-system,sans-serif" font-size="32" font-weight="500" fill="#2c2c2a">Reduced</text>
-  <text x="480" y="118" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#5f5e5a">Eng team focus shifted from queries to build work</text>
-
-  <!-- What changed card -->
-  <rect x="20" y="156" width="860" height="164" rx="6" fill="#f5f4f1"/>
-  <text x="40" y="182" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" letter-spacing="0.04em">What changed</text>
+  <!-- Header -->
+  <text x="20" y="36" font-size="11" fill="#5f5e5a" letter-spacing="0.08em">WORKFLOW COMPARISON</text>
+  <text x="880" y="36" font-size="11" fill="#5f5e5a" text-anchor="end">Before and after workflows, not an instrumented measurement</text>
 
   <!-- Before -->
-  <circle cx="44" cy="216" r="3" fill="#d3d1c7"/>
-  <text x="58" y="212" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#5f5e5a">Before —</text>
-  <text x="122" y="212" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#888780">performance questions required Slack threads, log access, or eng availability</text>
+  <rect x="20" y="52" width="860" height="128" rx="6" fill="#f5f4f1"/>
+  <text x="40" y="82" font-size="13" font-weight="600" fill="#2c2c2a">Before · request-based reporting</text>
+
+  <rect x="40" y="104" width="196" height="34" rx="17" fill="#ffffff" stroke="#d3d1c7"/>
+  <text x="138" y="126" font-size="12" fill="#5f5e5a" text-anchor="middle">Email request: API + period</text>
+  <text x="250" y="126" font-size="14" fill="#888780" text-anchor="middle">→</text>
+  <rect x="264" y="104" width="186" height="34" rx="17" fill="#ffffff" stroke="#d3d1c7"/>
+  <text x="357" y="126" font-size="12" fill="#5f5e5a" text-anchor="middle">Engineering prepares data</text>
+  <text x="464" y="126" font-size="14" fill="#888780" text-anchor="middle">→</text>
+  <rect x="478" y="104" width="104" height="34" rx="17" fill="#ffffff" stroke="#d3d1c7"/>
+  <text x="530" y="126" font-size="12" fill="#5f5e5a" text-anchor="middle">Static PDF</text>
+
+  <text x="860" y="122" font-size="28" font-weight="600" fill="#2c2c2a" text-anchor="end">≈ 2 weeks</text>
+  <text x="860" y="146" font-size="12" fill="#5f5e5a" text-anchor="end">per request; follow-up questions</text>
+  <text x="860" y="162" font-size="12" fill="#5f5e5a" text-anchor="end">start a new request</text>
 
   <!-- After -->
-  <circle cx="44" cy="252" r="3" fill="#378add"/>
-  <text x="58" y="248" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#5f5e5a">After —</text>
-  <text x="114" y="248" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#888780">PMs monitor trends, identify anomalies, and escalate with context already in hand</text>
+  <rect x="20" y="196" width="860" height="128" rx="6" fill="#eef5fc"/>
+  <text x="40" y="226" font-size="13" font-weight="600" fill="#2c2c2a">After · self-service dashboard</text>
 
-  <!-- Extended -->
-  <circle cx="44" cy="288" r="3" fill="#378add"/>
-  <text x="58" y="284" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#5f5e5a">Extended —</text>
-  <text x="138" y="284" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#888780">dashboard pattern reused across two additional internal tools</text>
+  <rect x="40" y="248" width="126" height="34" rx="17" fill="#ffffff" stroke="#378add"/>
+  <text x="103" y="270" font-size="12" fill="#185fa5" text-anchor="middle">Open dashboard</text>
+  <text x="180" y="270" font-size="14" fill="#378add" text-anchor="middle">→</text>
+  <rect x="194" y="248" width="236" height="34" rx="17" fill="#ffffff" stroke="#378add"/>
+  <text x="312" y="270" font-size="12" fill="#185fa5" text-anchor="middle">Choose APIs, period, environment</text>
+  <text x="444" y="270" font-size="14" fill="#378add" text-anchor="middle">→</text>
+  <rect x="458" y="248" width="138" height="34" rx="17" fill="#ffffff" stroke="#378add"/>
+  <text x="527" y="270" font-size="12" fill="#185fa5" text-anchor="middle">Compare and act</text>
 
-  <!-- Caption -->
-  <text x="20" y="342" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#888780">Clarity from complexity — designed for the person making the decision, not the person reading the logs.</text>
+  <text x="860" y="266" font-size="28" font-weight="600" fill="#185fa5" text-anchor="end">On demand</text>
+  <text x="860" y="290" font-size="12" fill="#5f5e5a" text-anchor="end">available historical data, sandbox vs</text>
+  <text x="860" y="306" font-size="12" fill="#5f5e5a" text-anchor="end">production, and cross-API comparison</text>
+
+  <!-- Footnote -->
+  <text x="20" y="348" font-size="12" fill="#5f5e5a">The two-week baseline describes the previous reporting workflow. Usage after launch was not instrumented.</text>
 </svg>
