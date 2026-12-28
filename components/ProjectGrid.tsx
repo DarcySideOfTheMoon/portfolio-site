@@ -17,7 +17,10 @@ export function ProjectGrid({
   studies = caseStudies,
   intro,
   eagerImages = false,
+  featured = false,
 }: {
+  /** Wider two-column layout with each project's outcome up front. */
+  featured?: boolean;
   heading: string;
   intro?: React.ReactNode;
   /** Load card images immediately, for pages where the grid is above the fold. */
@@ -98,7 +101,10 @@ export function ProjectGrid({
   }
 
   return (
-    <section className="projects" aria-labelledby={headingId}>
+    <section
+      className={`projects${featured ? " projects--featured" : ""}`}
+      aria-labelledby={headingId}
+    >
       <div className="projects__head">
         <div>
           <Heading id={headingId} className="projects__title">
@@ -145,12 +151,18 @@ export function ProjectGrid({
               <li
                 className={`project-card${expanded ? " project-card--selected" : ""}`}
               >
-                <div className="project-card__thumb">
+                <div
+                  className={`project-card__thumb${s.cardImageFit === "contain" ? " project-card__thumb--contain" : ""}`}
+                >
                   <Image
                     src={s.cardImage ?? s.thumbnail.src}
                     alt=""
                     fill
-                    sizes="(max-width: 700px) 100vw, 360px"
+                    sizes={
+                      featured
+                        ? "(max-width: 767px) 100vw, 600px"
+                        : "(max-width: 700px) 100vw, 360px"
+                    }
                     loading={eagerImages ? "eager" : "lazy"}
                   />
                 </div>
@@ -158,14 +170,17 @@ export function ProjectGrid({
                   <h3 className="project-card__title">
                     <Link href={s.href}>{s.title}</Link>
                   </h3>
-                  <ul className="tag-list" aria-label="Topics">
-                    {s.tags.map((t) => (
-                      <li key={t} className="tag">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
+                  {featured && s.outcome ? (
+                    <p className="project-card__outcome">
+                      <span className="project-card__outcome-label">
+                        Outcome
+                      </span>
+                      {s.outcome}
+                    </p>
+                  ) : null}
+                  {featured ? null : tagList(s.tags)}
                   <p className="project-card__desc">{s.description}</p>
+                  {featured ? tagList(s.tags, true) : null}
                   <div className="project-card__actions">
                     <button
                       type="button"
@@ -218,6 +233,21 @@ export function ProjectGrid({
         })}
       </ul>
     </section>
+  );
+}
+
+function tagList(tags: readonly string[], quiet = false) {
+  return (
+    <ul
+      className={`tag-list${quiet ? " tag-list--quiet" : ""}`}
+      aria-label="Topics"
+    >
+      {tags.map((t) => (
+        <li key={t} className="tag">
+          {t}
+        </li>
+      ))}
+    </ul>
   );
 }
 

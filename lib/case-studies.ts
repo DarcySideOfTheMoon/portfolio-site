@@ -14,11 +14,15 @@ export type CaseStudyData = {
   title: string;
   /** Short card description. */
   description: string;
+  /** One-line headline result for featured project cards. */
+  outcome?: string;
   tags: readonly string[];
   /** Case study hero image (also the fallback card image). */
   thumbnail: { src: string; alt: string };
   /** Tighter, larger-scale crop for project cards and "At a glance". */
   cardImage?: string;
+  /** Show the whole card image instead of cropping it (wide diagrams). */
+  cardImageFit?: "contain";
   /** Facts strip on the case study page, and the "At a glance" panel. */
   facts: readonly Fact[];
   /** Outcome bullets for the "At a glance" panel. */
@@ -38,6 +42,7 @@ export const caseStudies: readonly CaseStudyData[] = [
     title: "API Partner Onboarding",
     description:
       "Structured a legacy Open Banking onboarding path into progressive intake—less manual coordination, faster time to integration.",
+    outcome: "Onboarding: about 90 days to an estimated 3–4 weeks",
     tags: ["Developer platform", "Enterprise B2B", "Onboarding"],
     thumbnail: {
       src: "/images/api-onboarding/prototype-after.jpg",
@@ -84,6 +89,7 @@ export const caseStudies: readonly CaseStudyData[] = [
     title: "Performance Intelligence Dashboards",
     description:
       "Turned backend telemetry into self-service views so product owners could monitor API health without engineering extracts.",
+    outcome: "Self-service performance insights",
     tags: ["Data visualization", "Developer platform", "Enterprise B2B"],
     thumbnail: {
       src: "/images/performance-dashboard/prototype-after.jpg",
@@ -123,6 +129,7 @@ export const caseStudies: readonly CaseStudyData[] = [
     title: "Enterprise Governance & RBAC",
     description:
       "Defined a tiered permissions model with guardrails so ownership stayed clear and access risk dropped as the platform grew.",
+    outcome: "Ownership continuity and preventative governance",
     tags: ["Governance", "Developer platform", "Enterprise B2B"],
     thumbnail: {
       src: "/images/rbac-governance/prototype-after.jpg",
@@ -168,12 +175,14 @@ export const caseStudies: readonly CaseStudyData[] = [
     href: "/work/policygap-insure",
     title: "PolicyGap",
     description:
-      "An AI-assisted tool that reads a real insurance policy and explains it in plain language, built independently to explore AI-native interface patterns.",
+      "Reads a real insurance policy and explains it in plain language. Built independently to explore AI-native interface patterns.",
+    outcome: "From concept to live AI-powered product",
     tags: ["AI", "Consumer B2C", "Built and shipped"],
     thumbnail: {
       src: "/images/policygap/b2_five_field_output.png",
       alt: "PolicyGap's five-field structured output with a plain-language adequacy read.",
     },
+    cardImageFit: "contain",
     facts: [
       { label: "My role", value: "Solo: research, IA, UI, prompt design, and front-end build" },
       { label: "Stack", value: "Gemini API, built with Claude and Cursor, deployed on Vercel" },

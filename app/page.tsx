@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { ProjectGrid } from "@/components/ProjectGrid";
+import { CONTACT_EMAIL } from "@/lib/nav";
 
 const focusItems = [
   {
-    title: "Fintech and platform UX",
-    detail: "Open Banking, developer platforms, dashboards",
+    title: "Developer platforms",
+    detail: "APIs, fintech and enterprise UX",
     icon: "bars",
   },
   {
     title: "Accessibility and governance",
-    detail: "Least-privilege access, inclusive design",
+    detail: "Inclusive design and least-privilege access",
     icon: "people",
   },
   {
@@ -18,8 +19,8 @@ const focusItems = [
     icon: "layers",
   },
   {
-    title: "Implementation-aware",
-    detail: "Engineering constraints from day one",
+    title: "Engineering collaboration",
+    detail: "Implementation-aware design",
     icon: "code",
   },
 ] as const;
@@ -39,27 +40,37 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__inner">
           <p className="eyebrow">
-            Senior Product Designer · Fintech · Accessibility · Systems thinking
+            Fintech · Developer platforms · Accessibility
           </p>
           <h1 id="hero-title" className="hero__title">
-            Product design for clarity and momentum.
+            I make complex technology remarkably usable.
           </h1>
           <p className="hero__lead">
-            I design product experiences that make complex systems clearer, faster,
-            and easier to use. My background spans fintech, developer platform UX,
-            onboarding, dashboards, governance, and accessibility. I work closely
-            with engineers and product teams to untangle complexity and create
-            experiences that balance user needs with business and technical
-            constraints.
+            Senior Product Designer specializing in developer platforms, fintech,
+            enterprise SaaS, and accessible design systems. My experience at
+            American Express and AWS combines systems thinking,
+            research-informed strategy, and engineering-aware design.
           </p>
           <div className="hero__actions">
-            <a href="#my-work" className="btn btn--primary">
+            <a href="#selected-work" className="btn btn--primary">
               View my work <span aria-hidden>↓</span>
             </a>
             <Link href="/about" className="btn btn--ghost-light">
               About me
             </Link>
           </div>
+          <p className="hero__contact">
+            <span>Get in touch:</span>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>
+            <a
+              href="https://www.linkedin.com/in/darcy-mccabe/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn <span aria-hidden>↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </section>
 
@@ -89,8 +100,8 @@ export default function HomePage() {
           ))}
         </ul>
 
-        <div id="my-work" className="anchor-target">
-          <ProjectGrid heading="My work" />
+        <div id="selected-work" className="anchor-target">
+          <ProjectGrid heading="Selected work" featured />
         </div>
       </div>
     </div>
