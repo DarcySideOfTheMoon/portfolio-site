@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
-import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/nav";
+import { CONTACT_EMAIL, LINKEDIN_URL, RESUME_URL } from "@/lib/nav";
 
 export const metadata: Metadata = pageMetadata(
   "About",
@@ -66,6 +66,15 @@ function ContactActions() {
       <Link href="/work" className="btn btn--primary">
         Selected work <span aria-hidden>→</span>
       </Link>
+      <a
+        href={RESUME_URL}
+        className="btn btn--outline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View résumé <span aria-hidden>↗</span>
+        <span className="sr-only"> (PDF, opens in a new tab)</span>
+      </a>
       <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--outline">
         Email
       </a>

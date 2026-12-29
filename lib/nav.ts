@@ -16,4 +16,7 @@ export const aboutNavItems = [
 
 export const CONTACT_EMAIL = "ms.darcy.mccabe@gmail.com";
 
+/** Résumé PDF in public/. */
+export const RESUME_URL = "/Darcy-McCabe-Resume.pdf";
+
 export const LINKEDIN_URL = "https://www.linkedin.com/in/darcy-mccabe/";

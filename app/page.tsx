@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectGrid } from "@/components/ProjectGrid";
-import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/nav";
+import { CONTACT_EMAIL, LINKEDIN_URL, RESUME_URL } from "@/lib/nav";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -59,6 +59,15 @@ export default function HomePage() {
           <div className="hero__actions">
             <a href="#selected-work" className="btn btn--primary">
               View my work <span aria-hidden>↓</span>
+            </a>
+            <a
+              href={RESUME_URL}
+              className="btn btn--ghost-light"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View résumé <span aria-hidden>↗</span>
+              <span className="sr-only"> (PDF, opens in a new tab)</span>
             </a>
             <Link href="/about" className="btn btn--ghost-light">
               About me

@@ -417,7 +417,8 @@ a {
   gap: 0.15rem;
 }
 
-.work-dropdown__work-link {
+.work-dropdown__work-link,
+.site-nav__link {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -431,6 +432,7 @@ a {
 }
 
 .work-dropdown__work-link:hover,
+.site-nav__link:hover,
 .work-dropdown--open .work-dropdown__work-link,
 .work-dropdown--active .work-dropdown__work-link {
   color: var(--text);
