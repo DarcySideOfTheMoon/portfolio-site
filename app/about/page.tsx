@@ -45,9 +45,18 @@ const aiWorkflow = [
 ] as const;
 
 const toolkit = [
-  { group: "Design and prototyping", tools: ["Figma"] },
-  { group: "AI-assisted development", tools: ["Claude Code", "Cursor", "Gemini API"] },
-  { group: "Frontend and deployment", tools: ["Next.js", "React", "Vercel", "GitHub"] },
+  { group: "Product design", tools: ["Figma", "Interaction design", "Design systems"] },
+  { group: "AI-assisted discovery and design", tools: ["ChatGPT", "Claude", "Structured prompting"] },
+  {
+    group: "Prototyping",
+    tools: ["Figma", "AI-assisted prototyping", "Code-based interactive prototypes"],
+  },
+  { group: "AI-assisted development", tools: ["Claude Code", "Cursor"] },
+  { group: "Development and deployment", tools: ["Next.js", "Vercel", "GitHub"] },
+  {
+    group: "Accessibility",
+    tools: ["Semantic structure", "Keyboard navigation", "Accessible interaction design"],
+  },
 ] as const;
 
 function ContactActions() {
@@ -168,9 +177,11 @@ export default function AboutPage() {
         </ol>
         <div className="about-prose about-ai-note">
           <p>
-            AI speeds up exploration and implementation. It doesn&apos;t replace
-            design judgment, research, critical thinking, accessibility
-            evaluation, or human accountability for what ships.
+            I use tools such as ChatGPT, Claude, Claude Code, and Cursor across
+            discovery, ideation, design exploration, prototyping,
+            implementation, and iterative refinement. AI accelerates my workflow,
+            while design judgment, research, accessibility, and human-centered
+            decision-making remain central to my practice.
           </p>
           <p>
             <Link href="/work/policygap-insure">PolicyGap</Link> is one example: I
@@ -184,6 +195,15 @@ export default function AboutPage() {
         <h2 id="toolkit-heading" className="about-section__title">
           Toolkit
         </h2>
+        <div className="about-prose">
+          <p>
+            I choose the prototyping method based on the problem, technical
+            constraints, and learning objectives. My toolkit spans traditional
+            design tools, structured AI prompting, and functional code-based
+            prototypes, so I can move from early exploration to realistic,
+            interactive product experiences.
+          </p>
+        </div>
         <dl className="about-toolkit">
           {toolkit.map((t) => (
             <div key={t.group} className="about-toolkit__group">
@@ -201,8 +221,9 @@ export default function AboutPage() {
           ))}
         </dl>
         <p className="about-toolkit__note">
-          I&apos;m a designer who builds, not a software engineer. I use these
-          tools to prototype, implement, and ship with AI assistance.
+          I move between conventional design deliverables and working software
+          prototypes as the problem requires. I&apos;m a designer who builds,
+          not a software engineer.
         </p>
       </section>
 
@@ -233,7 +254,9 @@ export default function AboutPage() {
           </p>
         </div>
         <ContactActions />
-        <p className="about-contact__note">Based in Olympia, Washington · Pacific Northwest</p>
+        <p className="about-contact__note">
+          Based in the Olympia, Washington area · Open to remote opportunities
+        </p>
       </section>
     </div>
   );

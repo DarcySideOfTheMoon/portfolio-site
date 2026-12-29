@@ -1914,8 +1914,14 @@ a {
 .about-toolkit {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.25rem;
-  margin: 0;
+  gap: 1.5rem 1.25rem;
+  margin: 1.75rem 0 0;
+}
+
+@media (min-width: 900px) {
+  .about-toolkit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .about-toolkit__group dt {
@@ -1930,6 +1936,7 @@ a {
 }
 
 .about-toolkit__note {
+  max-width: 44rem;
   margin: 1.5rem 0 0;
   font-size: 0.9375rem;
   color: var(--text-muted);

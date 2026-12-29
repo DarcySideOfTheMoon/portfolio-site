@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <p className="site-footer__text">
-          Designed in Tumwater, WA ✨ Powered by Next.js, Cursor, and Vercel
+          Designed in Olympia, WA <span aria-hidden>✨</span>
         </p>
         <p className="site-footer__links">
           <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>
