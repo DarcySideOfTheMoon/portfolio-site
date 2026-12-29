@@ -9,9 +9,11 @@ export const workNavItems = caseStudies.map(({ href, title }) => ({
 /** Header About menu — anchor links to /about sections. */
 export const aboutNavItems = [
   { href: "/about#my-path", label: "My Path to Design" },
-  { href: "/about#approach", label: "How I Approach Design" },
-  { href: "/about#value", label: "Where I Bring Value" },
+  { href: "/about#ai", label: "Designing and Building with AI" },
+  { href: "/about#toolkit", label: "Toolkit" },
   { href: "/about#contact", label: "Let's Work Together" },
 ] as const;
 
 export const CONTACT_EMAIL = "ms.darcy.mccabe@gmail.com";
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/darcy-mccabe/";

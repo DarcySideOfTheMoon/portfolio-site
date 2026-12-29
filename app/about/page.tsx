@@ -1,75 +1,82 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/nav";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/nav";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Senior Product Designer working across enterprise UX, developer experience, and design systems. I make complex things feel simple.",
+    "Senior Product Designer specializing in complex enterprise products, developer experiences, fintech, and accessible design systems. Open to remote and contract opportunities.",
 };
 
-const perspectives = [
+const expertise = [
+  "API platforms and developer ecosystems",
+  "Enterprise B2B products",
+  "Data visualization and analytics",
+  "Role-based access control and governance",
+  "Accessibility and design systems",
+  "AI-assisted product development",
+] as const;
+
+const aiWorkflow = [
   {
-    number: "01",
-    title: "The Artist's Eye",
-    lede: "Craft is part of usability.",
-    body: [
-      "My background in the arts informs how I think about composition, hierarchy, rhythm, and visual communication.",
-      "I care about the details because they influence how people understand and experience a product. Thoughtful typography, spacing, interaction patterns, and visual hierarchy reduce cognitive effort and make complex interfaces feel more intuitive.",
-      "Beautiful design isn't the opposite of functional design. At its best, beauty makes functionality clearer.",
-    ],
+    title: "Discovery and problem framing",
+    body: "Define user needs, constraints, assumptions, and opportunities.",
   },
   {
-    number: "02",
-    title: "The Researcher's Curiosity",
-    lede: "Understand the problem before committing to a solution.",
-    body: [
-      "Research helps me move beyond assumptions and understand what people are actually trying to accomplish.",
-      "I approach problems with curiosity, empathy, and a willingness to challenge my own ideas. I look for patterns in behavior, identify friction, and distinguish between what users request and what they genuinely need.",
-      "I use those insights to inform priorities, evaluate tradeoffs, and help teams make better product decisions.",
-    ],
+    title: "Product strategy",
+    body: "Turn insights into requirements, priorities, and measurable success criteria.",
   },
   {
-    number: "03",
-    title: "The Builder's Mindset",
-    lede: "Design for the product that needs to exist, not just the prototype.",
-    body: [
-      "Starting my career in development shaped how I approach design.",
-      "I think about technical feasibility, system constraints, scalability, and implementation early. I collaborate closely with engineers to explore alternatives, understand dependencies, and find solutions that balance user needs with technical and business realities.",
-      "I value reusable patterns, clear design specifications, thoughtful accessibility, and the kind of collaboration that makes the transition from design to development easier.",
-      "The goal isn't simply to hand off a design. It's to help the team deliver a better product.",
-    ],
+    title: "Design and prototyping",
+    body: "Explore interaction patterns, workflows, and accessible interface solutions.",
+  },
+  {
+    title: "AI-assisted implementation",
+    body: "Work with Claude Code and Cursor to turn design decisions into functional software.",
+  },
+  {
+    title: "Validation and refinement",
+    body: "Review generated code, evaluate usability and accessibility, test functionality, and fix regressions.",
+  },
+  {
+    title: "Deployment and iteration",
+    body: "Ship working products and let feedback guide what comes next.",
   },
 ] as const;
 
-const valueAreas = [
-  {
-    title: "Enterprise Platforms and Developer Experience",
-    body: "Simplifying sophisticated workflows involving APIs, partner onboarding, permissions, governance, and technical integrations.",
-  },
-  {
-    title: "Analytics and Data-Rich Interfaces",
-    body: "Making complex information understandable through purposeful visualization, clear information architecture, and actionable insights.",
-  },
-  {
-    title: "Design Systems and Accessibility",
-    body: "Creating scalable, consistent interfaces that balance visual quality, usability, inclusive design, and engineering efficiency.",
-  },
-  {
-    title: "Research-Informed Product Decisions",
-    body: "Connecting customer insights with product strategy, technical constraints, and organizational priorities.",
-  },
-  {
-    title: "Cross-Functional Product Collaboration",
-    body: "Working with product managers, engineers, researchers, and stakeholders to navigate ambiguity, establish shared understanding, and move complex initiatives forward.",
-  },
+const toolkit = [
+  { group: "Design and prototyping", tools: ["Figma"] },
+  { group: "AI-assisted development", tools: ["Claude Code", "Cursor", "Gemini API"] },
+  { group: "Frontend and deployment", tools: ["Next.js", "React", "Vercel", "GitHub"] },
 ] as const;
+
+function ContactActions() {
+  return (
+    <div className="about-intro__actions">
+      <Link href="/work" className="btn btn--primary">
+        Selected work <span aria-hidden>→</span>
+      </Link>
+      <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--outline">
+        Email
+      </a>
+      <a
+        href={LINKEDIN_URL}
+        className="btn btn--outline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn <span aria-hidden>↗</span>
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
     <div className="about-page">
       <header id="intro" className="about-intro">
-        <p className="eyebrow">About Me</p>
+        <p className="eyebrow">About me</p>
         <h1 className="about-intro__title">I make complex things feel simple.</h1>
         <p className="about-intro__role">
           Senior Product Designer
@@ -79,185 +86,153 @@ export default function AboutPage() {
         </p>
         <div className="about-prose about-prose--lead">
           <p>
-            I&apos;m a Senior Product Designer with more than a decade of experience
-            working at the intersection of human behavior, complex technology, and
-            thoughtful visual design.
+            I&apos;m a Senior Product Designer specializing in complex enterprise
+            products, developer experiences, fintech, and accessible design
+            systems. My experience at American Express and AWS combines
+            research-informed design, systems thinking, and an engineering-aware
+            approach to product development.
           </p>
           <p>
-            My experience includes designing enterprise products and
-            developer-facing experiences at American Express and AWS, with a focus
-            on making sophisticated systems easier to understand, navigate, and use.
-          </p>
-          <p>
-            From API partner onboarding and performance analytics to role-based
-            access governance, I&apos;m drawn to problems where the underlying
-            complexity is unavoidable, but the user experience doesn&apos;t have to
-            be.
-          </p>
-          <p>
-            I bring an unusual combination of perspectives to my work: an
-            artist&apos;s eye for detail, a researcher&apos;s curiosity about human
-            behavior, and an engineering-informed understanding of how products are
-            built.
-          </p>
-          <p>
-            I believe great product design requires more than a polished interface.
-            It requires asking the right questions, navigating constraints, making
-            thoughtful tradeoffs, and working with teams to turn ambiguity into
-            something useful.
+            I specialize in transforming complex, engineering-dependent workflows
+            into intuitive, scalable, self-service product experiences.
           </p>
         </div>
-        <div className="about-intro__actions">
-          <Link href="/work" className="btn btn--primary">
-            Explore my work <span aria-hidden>→</span>
-          </Link>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--outline">
-            Get in touch <span aria-hidden>↗</span>
-          </a>
-        </div>
+        <ul className="tag-list about-expertise" aria-label="Areas of experience">
+          {expertise.map((e) => (
+            <li key={e} className="tag">
+              {e}
+            </li>
+          ))}
+        </ul>
+        <p className="about-availability">
+          <span className="about-availability__dot" aria-hidden />
+          Open to remote Senior Product Designer roles and contract work.
+        </p>
+        <ContactActions />
       </header>
 
       <section id="my-path" className="about-section" aria-labelledby="my-path-heading">
         <h2 id="my-path-heading" className="about-section__title">
-          An Unconventional Path to Product Design
+          An unconventional path to product design
         </h2>
         <div className="about-prose">
-          <p>I&apos;ve always had an eye for design, long before I had a title for it.</p>
           <p>
-            In the early 2000s, I was selected for a city-funded arts project that
-            premiered at the Bellevue Art Museum and received recognition from the
-            Mayor of Kent. I hadn&apos;t taken a formal art class yet.
+            I started in the visual arts. In the early 2000s, before I&apos;d
+            taken a formal art class, I was selected for a city-funded arts
+            project that premiered at the Bellevue Art Museum. I later helped lead
+            an international arts cooperative in Taipei and worked in the
+            education department of a government-run art museum in Shanghai.
           </p>
           <p>
-            I later helped lead an international arts cooperative in Taipei and
-            worked in the education department of a government-run art museum in
-            Shanghai.
-          </p>
-          <p>
-            My early career took me across disciplines, countries, and industries
-            before I eventually found my way into technology.
-          </p>
-          <p>I started as a web developer.</p>
-          <p>
-            The turning point came while observing a usability study at F5
-            Networks. I watched someone struggle to complete a task in an experience
-            I&apos;d helped build.
-          </p>
-          <p>
-            What fascinated me wasn&apos;t simply that the interface wasn&apos;t
-            working as intended. I wanted to understand why.
+            My path into technology began in web development. The turning point
+            came while observing a usability study at F5 Networks, watching
+            someone struggle through an experience I&apos;d helped build.
           </p>
           <p className="about-callout">
-            What did the person expect? Where did their mental model diverge from
-            the system? What assumptions had we made, and how could we design
-            something better?
+            I wanted to know why. What did they expect, and where did their
+            mental model part ways with the system?
           </p>
-          <p>That experience changed the direction of my career.</p>
           <p>
-            I recognized that product design brought together the things I&apos;d
-            always cared about: visual craft, human understanding, problem-solving,
-            and the practical challenge of making complicated ideas work.
+            That question moved me into product design. Since then I&apos;ve
+            designed complex technical and enterprise products, from API partner
+            onboarding and performance analytics to access governance, bringing an
+            artist&apos;s eye, a researcher&apos;s curiosity, and a
+            developer&apos;s sense of how things get built.
           </p>
-          <p>I&apos;ve been working at that intersection ever since.</p>
         </div>
       </section>
 
-      <section id="approach" className="about-section" aria-labelledby="approach-heading">
-        <p className="eyebrow">How I Approach Design</p>
-        <h2 id="approach-heading" className="about-section__title">
-          Three Perspectives. One Practice.
+      <section id="ai" className="about-section" aria-labelledby="ai-heading">
+        <h2 id="ai-heading" className="about-section__title">
+          Designing and building with AI
         </h2>
-        <ol className="about-cards about-cards--three">
-          {perspectives.map((p) => (
-            <li key={p.number} className="about-card">
+        <div className="about-prose">
+          <p>
+            I use AI as a collaborative tool throughout the product development
+            lifecycle, combining research-informed design, technical
+            experimentation, and human-led decision-making. My approach connects
+            product strategy and interface design with rapid prototyping,
+            implementation, and iterative evaluation.
+          </p>
+        </div>
+        <ol className="about-cards about-steps">
+          {aiWorkflow.map((step, i) => (
+            <li key={step.title} className="about-card about-card--compact">
               <p className="about-card__number" aria-hidden>
-                {p.number}
+                {String(i + 1).padStart(2, "0")}
               </p>
-              <h3 className="about-card__title">
-                <span className="sr-only">{p.number}: </span>
-                {p.title}
-              </h3>
-              <p className="about-card__lede">{p.lede}</p>
-              {p.body.map((para) => (
-                <p key={para} className="about-card__body">
-                  {para}
-                </p>
-              ))}
+              <h3 className="about-card__title">{step.title}</h3>
+              <p className="about-card__body">{step.body}</p>
             </li>
           ))}
         </ol>
+        <div className="about-prose about-ai-note">
+          <p>
+            AI speeds up exploration and implementation. It doesn&apos;t replace
+            design judgment, research, critical thinking, accessibility
+            evaluation, or human accountability for what ships.
+          </p>
+          <p>
+            <Link href="/work/policygap-insure">PolicyGap</Link> is one example: I
+            designed, built, and shipped it independently this way, and v1 is live
+            at policygap.insure.
+          </p>
+        </div>
       </section>
 
-      <section id="value" className="about-section" aria-labelledby="value-heading">
-        <p className="eyebrow">Where I Bring the Most Value</p>
-        <h2 id="value-heading" className="about-section__title">
-          Complex Products. Clear Experiences.
+      <section id="toolkit" className="about-section" aria-labelledby="toolkit-heading">
+        <h2 id="toolkit-heading" className="about-section__title">
+          Toolkit
         </h2>
-        <ul className="about-cards about-cards--value">
-          {valueAreas.map((v) => (
-            <li key={v.title} className="about-card about-card--compact">
-              <h3 className="about-card__title">{v.title}</h3>
-              <p className="about-card__body">{v.body}</p>
-            </li>
+        <dl className="about-toolkit">
+          {toolkit.map((t) => (
+            <div key={t.group} className="about-toolkit__group">
+              <dt>{t.group}</dt>
+              <dd>
+                <ul className="tag-list">
+                  {t.tools.map((tool) => (
+                    <li key={tool} className="tag">
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
+        <p className="about-toolkit__note">
+          I&apos;m a designer who builds, not a software engineer. I use these
+          tools to prototype, implement, and ship with AI assistance.
+        </p>
       </section>
 
       <section id="beyond" className="about-section" aria-labelledby="beyond-heading">
         <h2 id="beyond-heading" className="about-section__title">
-          Beyond the Screen
+          Beyond the screen
         </h2>
         <div className="about-prose">
-          <p>I&apos;ve always been an artist at heart.</p>
           <p>
-            Outside product design, my interests span painting, filmmaking,
-            storytelling, and the intersection of traditional craftsmanship and
-            emerging technology.
-          </p>
-          <p>
-            I&apos;m drawn to work that rewards curiosity and close observation,
-            whether that&apos;s a Dutch botanical painting, an unusually thoughtful
-            interface, or a David Lynch film that reveals something new on the
-            fourth viewing.
-          </p>
-          <p>
-            I&apos;m also happiest exploring the forests and trails around Olympia,
-            Washington, where stepping away from screens often gives me an entirely
-            different perspective on whatever I&apos;ve been thinking about.
-          </p>
-          <p>
-            I believe creative curiosity makes me a better designer. It keeps me
-            observant, experimental, and willing to approach familiar problems from
-            unfamiliar directions.
+            I&apos;m an artist at heart: painting, filmmaking, and storytelling.
+            I&apos;m drawn to work that rewards close observation, whether
+            it&apos;s a Dutch botanical painting, an unusually thoughtful
+            interface, or a David Lynch film on its fourth viewing. Away from
+            screens, I&apos;m usually on the trails around Olympia, Washington.
           </p>
         </div>
       </section>
 
       <section id="contact" className="about-contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading" className="about-contact__title">
-          Let&apos;s Work Together
+          Let&apos;s work together
         </h2>
         <div className="about-prose">
           <p>
-            I&apos;m interested in remote Senior Product Designer opportunities with
-            teams that value thoughtful craft, strong collaboration, accessibility,
-            and complex problem-solving.
-          </p>
-          <p>
-            I&apos;m particularly excited by developer platforms, fintech, B2B SaaS,
-            research tooling, and products that turn sophisticated technology into
-            genuinely useful experiences.
-          </p>
-          <p>
-            If you&apos;re building something complex and believe the experience
-            should feel anything but complicated, I&apos;d love to connect.
+            I&apos;m available for remote Senior Product Designer roles and
+            contract work, especially in developer platforms, fintech, B2B SaaS,
+            and research tooling.
           </p>
         </div>
-        <p className="about-contact__email">
-          <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--primary">
-            Get in touch <span aria-hidden>↗</span>
-          </a>
-        </p>
+        <ContactActions />
         <p className="about-contact__note">Based in Olympia, Washington · Pacific Northwest</p>
       </section>
     </div>
