@@ -8,15 +8,15 @@
 
   <!-- Trigger -->
   <rect x="300" y="28" width="300" height="48" rx="4" fill="#f5f4f1" stroke="#d3d1c7" stroke-width="0.5"/>
-  <text x="450" y="48" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Admin leaves org</text>
-  <text x="450" y="66" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">removal or account deactivation</text>
+  <text x="450" y="48" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Principal removed or downgraded</text>
+  <text x="450" y="66" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">removal, role change, or account deactivation</text>
 
   <line x1="450" y1="76" x2="450" y2="104" stroke="#b4b2a9" stroke-width="0.5" marker-end="url(#arrow)"/>
 
   <!-- Check -->
   <rect x="300" y="104" width="300" height="48" rx="4" fill="#f5f4f1" stroke="#d3d1c7" stroke-width="0.5"/>
-  <text x="450" y="124" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">System checks admin count</text>
-  <text x="450" y="142" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">remaining admins ≥ 2?</text>
+  <text x="450" y="124" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">System checks Principal count</text>
+  <text x="450" y="142" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">would two or more Principals remain?</text>
 
   <!-- Branch arrows -->
   <line x1="360" y1="152" x2="200" y2="188" stroke="#b4b2a9" stroke-width="0.5" marker-end="url(#arrow)"/>
@@ -27,20 +27,20 @@
 
   <!-- Yes path: neutral -->
   <rect x="100" y="188" width="200" height="52" rx="4" fill="#f5f4f1" stroke="#d3d1c7" stroke-width="0.5"/>
-  <text x="200" y="208" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Removal proceeds</text>
+  <text x="200" y="208" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Change proceeds</text>
   <text x="200" y="226" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">governance intact</text>
 
   <!-- No path: accent -->
   <rect x="600" y="188" width="200" height="52" rx="4" fill="#e6f1fb" stroke="#378add" stroke-width="0.5"/>
-  <text x="700" y="208" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#0c447c" text-anchor="middle" dominant-baseline="central">Removal blocked</text>
-  <text x="700" y="226" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#185fa5" text-anchor="middle" dominant-baseline="central">prompt to assign new admin</text>
+  <text x="700" y="208" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#0c447c" text-anchor="middle" dominant-baseline="central">Change blocked</text>
+  <text x="700" y="226" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#185fa5" text-anchor="middle" dominant-baseline="central">assign another Principal first</text>
 
   <line x1="700" y1="240" x2="700" y2="264" stroke="#b4b2a9" stroke-width="0.5" marker-end="url(#arrow)"/>
 
   <!-- Outcome -->
   <rect x="540" y="264" width="320" height="28" rx="4" fill="#f5f4f1" stroke="#d3d1c7" stroke-width="0.5"/>
-  <text x="700" y="278" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#5f5e5a" text-anchor="middle" dominant-baseline="central">Org never left without admin coverage</text>
+  <text x="700" y="278" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#5f5e5a" text-anchor="middle" dominant-baseline="central">Designed so a project keeps two Principals</text>
 
   <!-- Caption -->
-  <text x="28" y="302" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#888780">Two-admin safeguard prevents orphaned environments.</text>
+  <text x="28" y="302" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#888780">Two-Principal safeguard, designed to prevent orphaned projects.</text>
 </svg>

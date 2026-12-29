@@ -215,7 +215,7 @@ function GlancePanel({
       </div>
       <div className="glance__grid">
         <dl className="glance__facts">
-          {[role, otherFacts[0]].filter(Boolean).map((f) => (
+          {[role, ...otherFacts.slice(0, 2)].filter(Boolean).map((f) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
               <dd>{f.value}</dd>

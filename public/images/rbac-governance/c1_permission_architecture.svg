@@ -23,16 +23,16 @@
 
   <!-- Role boxes -->
   <rect x="80" y="176" width="180" height="52" rx="4" fill="#f5f4f1" stroke="#d3d1c7" stroke-width="0.5"/>
-  <text x="170" y="196" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Owner</text>
+  <text x="170" y="196" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Principal</text>
   <text x="170" y="214" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">full control</text>
 
   <rect x="360" y="176" width="180" height="52" rx="4" fill="#f5f4f1" stroke="#d3d1c7" stroke-width="0.5"/>
-  <text x="450" y="196" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Admin</text>
-  <text x="450" y="214" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">manage members</text>
+  <text x="450" y="196" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Steward</text>
+  <text x="450" y="214" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">configuration and keys</text>
 
   <rect x="640" y="176" width="180" height="52" rx="4" fill="#f5f4f1" stroke="#d3d1c7" stroke-width="0.5"/>
-  <text x="730" y="196" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Developer</text>
-  <text x="730" y="214" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">scoped access</text>
+  <text x="730" y="196" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#2c2c2a" text-anchor="middle" dominant-baseline="central">Observer</text>
+  <text x="730" y="214" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" text-anchor="middle" dominant-baseline="central">read-only</text>
 
   <!-- Down to Users -->
   <line x1="170" y1="228" x2="170" y2="248" stroke="#b4b2a9" stroke-width="0.5" marker-end="url(#arrow)"/>

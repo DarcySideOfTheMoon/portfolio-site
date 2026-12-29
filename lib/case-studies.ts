@@ -134,8 +134,8 @@ export const caseStudies: readonly CaseStudyData[] = [
     href: "/work/rbac-governance",
     title: "Enterprise Governance & RBAC",
     description:
-      "Defined a tiered permissions model with guardrails so ownership stayed clear and access risk dropped as the platform grew.",
-    outcome: "Ownership continuity and preventative governance",
+      "Designed a customer-managed RBAC experience with transparent permissions and preventative ownership safeguards, reducing dependency on engineering for routine access administration.",
+    outcome: "Engineering-mediated access → Customer self-service",
     tags: ["Governance", "Developer platform", "Enterprise B2B"],
     thumbnail: {
       src: "/images/rbac-governance/prototype-after.jpg",
@@ -143,21 +143,21 @@ export const caseStudies: readonly CaseStudyData[] = [
     },
     cardImage: "/images/rbac-governance/card.jpg",
     facts: [
-      { label: "My role", value: "Embedded product designer" },
-      { label: "Partners", value: "Platform engineering, security, and product leadership" },
+      { label: "My role", value: "Product designer embedded with platform engineering, security, and product leadership" },
+      { label: "Solution", value: "Customer-managed access with three defined roles: Principal, Steward, and Observer" },
       { label: "Validation", value: "Task-based usability studies" },
-      { label: "Impact", value: "Eliminated orphaned project scenarios" },
+      { label: "Workflow impact", value: "Routine personnel changes moved from engineering email requests to customer self-service" },
     ],
     outcomes: [
-      "Eliminated orphaned project scenarios",
-      "Fewer access-continuity support escalations",
-      "Stronger least-privilege enforcement",
+      "Routine personnel management shifted from engineering-mediated requests to customer self-service",
+      "Governance: two-Principal redundancy supporting ownership continuity",
+      "A change in product capability, not an instrumented measurement",
     ],
     reflection: {
-      heading: "Design rationale",
+      heading: "What I'd do differently",
       points: [
-        "Role experience hides what a role can't use",
-        "Permission comparison shows what it can't do, and why",
+        "Make analytics instrumentation a launch requirement",
+        "Track provisioning, autonomy, and governance from pre-launch baselines",
       ],
     },
     prototypes: {
