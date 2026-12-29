@@ -38,7 +38,7 @@ export default function PerformanceDashboardPage() {
         <CaseStudyFigure
           src="/images/performance-dashboard/b5_final_dashboard.svg"
           alt="Final dashboard showing API performance signals for product decisions"
-          caption="Decision-oriented visibility into API performance signals"
+          caption="Decision-oriented visibility into API performance signals (sample data)"
         />
       }
     >
@@ -146,6 +146,16 @@ export default function PerformanceDashboardPage() {
           labeling, filtering behavior, and navigation hierarchy. Iterations
           focused on reducing cognitive load while preserving confidence in the
           underlying data.
+        </p>
+        <p>
+          The dashboard used an established enterprise design system that did
+          not fully address accessibility for dense, data-heavy views. I
+          advocated for a logical keyboard path through filters and dashboard
+          sections, established the semantic heading structure where the
+          components left it undefined, and introduced keyboard-based jump
+          navigation between major regions, treating accessibility as an
+          end-to-end interaction responsibility rather than a component
+          property.
         </p>
       </CaseStudySection>
 

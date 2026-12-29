@@ -154,6 +154,11 @@ export function CaseStudy({
                   </li>
                 ))}
               </ul>
+              <p className="cs-try__note">
+                Interactive prototypes recreated for portfolio demonstration.
+                Sample data and representative content illustrate the original
+                workflows and design decisions.
+              </p>
             </div>
           </section>
         ) : null}

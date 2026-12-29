@@ -14,12 +14,13 @@
     padding: 0;
   }
   #wrap {
-    width: 960px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 8px;
     border: 1px solid #999999;
   }
   #banner {
+    margin: 0;
     background-color: #003366;
     color: #ffffff;
     padding: 8px 10px;
@@ -114,7 +115,7 @@
     outline: 2px solid #000000;
     outline-offset: 1px;
   }
-  a:focus, select:focus, input:focus {
+  a:focus, select:focus, input:focus, input:focus-within {
     outline: 2px solid #000000;
   }
   .skip {
@@ -127,13 +128,14 @@
     background: #ffffff;
     padding: 2px 4px;
   }
+  .tscroll { overflow-x: auto; }
 </style>
 </head>
 <body>
 <a class="skip" href="#logtable">Skip to performance log</a>
-<div id="wrap">
+<main id="wrap">
 
-  <div id="banner">API Performance Log</div>
+  <h1 id="banner">API Performance Log</h1>
   <div id="subbanner">Partner Developer Platform &nbsp;|&nbsp; Internal Operations Reporting &nbsp;|&nbsp; Build 4.2.117</div>
 
   <div id="env">
@@ -165,6 +167,7 @@
     <button type="button">Apply</button>
   </div>
 
+  <div class="tscroll" role="region" aria-label="Request log" tabindex="0">
   <table id="logtable">
     <caption>Request log (most recent first)</caption>
     <thead>
@@ -178,6 +181,7 @@
     </thead>
     <tbody id="logbody"></tbody>
   </table>
+  </div>
 
   <div id="pager">
     Page 1 of 5 &nbsp;
@@ -203,7 +207,7 @@
     <p>Partner developer platform operations &nbsp;|&nbsp; Internal use only</p>
   </div>
 
-</div>
+</main>
 
 <script>
   (function () {
@@ -246,5 +250,6 @@
     body.innerHTML = html;
   })();
 </script>
+<footer class="portfolio-note" style="margin:32px 0 0;padding:14px 20px;font:13px/1.5 system-ui,-apple-system,sans-serif;color:var(--text-muted,#3c4043);border-top:1px solid var(--border,#cccccc)">Portfolio prototype, recreated for demonstration. Sample data and representative content illustrate the original workflow and design decisions; names, email addresses, and metrics are fictional.</footer>
 </body>
 </html>

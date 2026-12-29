@@ -101,6 +101,28 @@ a {
   border-radius: 6px;
 }
 
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-main:focus {
+  outline: none;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -1057,6 +1079,7 @@ a {
   color: var(--text-muted);
 }
 
+.glance__reflection h4,
 .glance__reflection h5 {
   margin: 0 0 0.6rem;
   font-size: 1rem;
@@ -1355,6 +1378,13 @@ a {
 .cs-try__link strong {
   display: block;
   font-size: 0.9375rem;
+}
+
+.cs-try__note {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 .cs-try__desc {

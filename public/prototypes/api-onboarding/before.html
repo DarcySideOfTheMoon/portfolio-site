@@ -19,7 +19,9 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus{outli
 #sidebar ul{list-style:none;margin:0;padding:0 0 0 12px}
 #sidebar > ul{padding:0}
 #sidebar li{margin:3px 0}
-#sidebar summary{cursor:pointer;list-style:none}
+#sidebar summary{cursor:pointer;list-style:none;min-height:24px}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #sidebar summary::-webkit-details-marker{display:none}
 #sidebar summary::before{content:"\25B8  ";color:#666}
 #sidebar details[open] > summary::before{content:"\25BE  "}
@@ -30,7 +32,9 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus{outli
 .crumbs{color:#666;margin:0 0 8px 0}
 .crumbs a{color:#0645ad}
 .actions{margin:0 0 10px 0;color:#666}
-.actions a{margin-right:10px}
+.actions a{margin-right:10px;display:inline-block;padding:3px 2px}
+.body a{overflow-wrap:anywhere}
+@media (max-width:600px){.field .opt{white-space:normal}#layout{flex-direction:column}#sidebar{width:auto;border-right:0;border-bottom:1px solid #ccc}.field label{overflow-wrap:anywhere}}
 .box{border:1px solid #c9b458;background:#fff8dc;padding:8px 10px;margin:0 0 12px 0}
 .box p{margin:0}
 .body p{margin:0 0 8px 0}
@@ -51,13 +55,13 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus{outli
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
 
-<div id="header">
+<header id="header">
   <div><a href="#">Internal Wiki</a> &nbsp;|&nbsp; <a href="#">Spaces</a> &nbsp;|&nbsp; <a href="#">People</a> &nbsp;|&nbsp; <a href="#">Create</a></div>
   <nav aria-label="Account">
-    <a href="#">Log in as darmcca</a>
+    <a href="#">Log in</a>
     <a href="#">Help</a>
   </nav>
-</div>
+</header>
 
 <div id="layout">
 <aside id="sidebar" aria-label="Space navigation">
@@ -164,6 +168,7 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus{outli
 
 <main id="main" class="body">
   <div id="main-content" tabindex="-1"></div>
+  <h1 class="sr-only">Sandbox and Production Access Request</h1>
   <p class="crumbs"><a href="#">Internal Wiki</a> &raquo; <a href="#">Spaces</a> &raquo; <a href="#">Partner Developer Platform</a> &raquo; <a href="#">Access and Onboarding</a> &raquo; Sandbox and Production Access Request</p>
 
   <p class="actions"><a href="#">Edit</a> <a href="#">Watch</a> <a href="#">Share</a> <a href="#">Restrictions</a> <a href="#">Page history</a> <a href="#">Info</a> <a href="#">Export to PDF</a> <a href="#">Export to Word</a> <a href="#">Printable version</a></p>
@@ -177,52 +182,52 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus{outli
 
   <form id="accessForm" onsubmit="return false;" novalidate>
   <p class="field">
-  1. Legal name of the partner organisation exactly as registered with the relevant company registry* <input type="text" id="q1" name="q1" size="30" autocomplete="off">
-  2. Registration number and jurisdiction of incorporation* <input type="text" id="q2" name="q2" size="24">
-  3. Partner ID previously issued by the partner onboarding team, if any <input type="text" id="q3" name="q3" size="16">
-  4. Legal entity type <select id="q4" name="q4"><option>Select an option</option><option>Private limited company</option><option>Public limited company</option><option>Limited liability partnership</option><option>Sole trader</option><option>Other (see FAQ)</option></select>
-  5. Name of the accountable business owner (must be a named individual, not a distribution list)* <input type="text" id="q5" name="q5" size="24">
-  6. Email address of the technical contact who will hold credentials for the sandbox environment* <input type="text" id="q6" name="q6" size="24">
-  7. Email address of the security contact who will receive vulnerability notifications* <input type="text" id="q7" name="q7" size="24">
-  8. Time zone of the technical contact for incident escalation <select id="q8" name="q8"><option>Select an option</option><option>UTC</option><option>UTC+01:00 (CET)</option><option>UTC+05:30 (IST)</option><option>UTC-05:00 (EST)</option><option>UTC-08:00 (PST)</option><option>Other</option></select>
-  9. Intended environment* <input type="radio" id="q9a" name="q9" value="sandbox"> <label for="q9a">Sandbox only</label> <input type="radio" id="q9b" name="q9" value="production"> <label for="q9b">Production (requires CAB reference)</label> <input type="radio" id="q9c" name="q9" value="both"> <label for="q9c">Both</label>
-  10. Change Advisory reference number, if production access is requested <input type="text" id="q10" name="q10" size="16">
-  11. OAuth 2.0 client type <select id="q11" name="q11"><option>Select an option</option><option>Confidential</option><option>Public (native application)</option><option>Public (single page application)</option></select>
-  12. Grant types required (tick all that apply) <input type="checkbox" id="q12a" name="q12" value="authorization_code"> <label for="q12a">authorization_code</label> <input type="checkbox" id="q12b" name="q12" value="client_credentials"> <label for="q12b">client_credentials</label> <input type="checkbox" id="q12c" name="q12" value="refresh_token"> <label for="q12c">refresh_token</label> <input type="checkbox" id="q12d" name="q12" value="device_code"> <label for="q12d">device_code</label>
-  13. Will PKCE (S256) be used for every authorization code exchange? <input type="radio" id="q13a" name="q13" value="yes"> <label for="q13a">Yes</label> <input type="radio" id="q13b" name="q13" value="no"> <label for="q13b">No (explain in the free-text section)</label>
-  14. Redirect URIs for the sandbox environment, one per line, must be HTTPS and must not contain wildcards <textarea id="q14" name="q14" rows="2" cols="40"></textarea>
-  15. Redirect URIs for the production environment, one per line, must be HTTPS and must not contain wildcards <textarea id="q15" name="q15" rows="2" cols="40"></textarea>
-  16. Requested OAuth scopes, space delimited, using the names in the Scope catalogue (draft) <input type="text" id="q16" name="q16" size="40">
-  17. Requested access token lifetime in seconds, between 300 and 3600 <input type="text" id="q17" name="q17" size="8">
-  18. Refresh token rotation policy <select id="q18" name="q18"><option>Select an option</option><option>Rotate on every use</option><option>Rotate on a fixed schedule</option><option>No rotation (not recommended)</option></select>
-  19. Mutual TLS client certificate subject distinguished name (CN and O fields only) <input type="text" id="q19" name="q19" size="36">
-  20. SHA-256 fingerprint of the client certificate public key, colon delimited, 32 octets <input type="text" id="q20" name="q20" size="50">
-  21. Certificate issuing CA, as listed in the Intermediate CA chain <input type="text" id="q21" name="q21" size="24">
-  22. Revocation checking method supported by the partner client <select id="q22" name="q22"><option>Select an option</option><option>OCSP stapling</option><option>OCSP (online)</option><option>CRL (scheduled download)</option><option>None (requires exception)</option></select>
-  23. JWS signing algorithm to be used for signed request objects <select id="q23" name="q23"><option>Select an option</option><option>PS256</option><option>ES256</option><option>EdDSA</option><option>RS256 (deprecated, exception required)</option></select>
-  24. Is the payload detached from the JWS compact serialisation? <input type="radio" id="q24a" name="q24" value="yes"> <label for="q24a">Yes</label> <input type="radio" id="q24b" name="q24" value="no"> <label for="q24b">No</label>
-  25. Signing key rotation interval in days, minimum 90 <input type="text" id="q25" name="q25" size="6">
-  26. Source IP ranges to be placed on the production allow-list, in CIDR notation, comma separated* <input type="text" id="q26" name="q26" size="40">
-  27. Whether the partner gateway performs TLS termination before the request reaches the partner system <input type="radio" id="q27a" name="q27" value="yes"> <label for="q27a">Yes</label> <input type="radio" id="q27b" name="q27" value="no"> <label for="q27b">No</label>
-  28. Minimum TLS version supported by the partner client <select id="q28" name="q28"><option>Select an option</option><option>TLS 1.2</option><option>TLS 1.3</option></select>
-  29. Permitted cipher suites, referenced against the approved cipher list in the Security section <input type="text" id="q29" name="q29" size="40">
-  30. Expected steady-state requests per second in the production environment* <input type="text" id="q30" name="q30" size="8">
-  31. Expected peak burst requests per second, and the duration of the burst in seconds <input type="text" id="q31" name="q31" size="8"> <input type="text" id="q31b" name="q31b" size="8">
-  32. Requested rate limit tier (see Rate limits and quotas) <select id="q32" name="q32"><option>Select an option</option><option>Tier 1 (sandbox default)</option><option>Tier 2</option><option>Tier 3</option><option>Tier 4 (CAB approval required)</option><option>Bespoke (see FAQ)</option></select>
-  33. Which API families will be consumed, selected from the reference section above (Account Services v1, Payment Initiation v2, Consent Management v1, Webhooks) <input type="text" id="q33" name="q33" size="40">
-  34. Idempotency key header format used on state-changing requests <select id="q34" name="q34"><option>Select an option</option><option>UUID v4</option><option>UUID v7</option><option>Opaque string up to 64 characters</option></select>
-  35. Will the partner consume status callbacks, webhooks, or both? <input type="radio" id="q35a" name="q35" value="callbacks"> <label for="q35a">Status callbacks</label> <input type="radio" id="q35b" name="q35" value="webhooks"> <label for="q35b">Webhooks</label> <input type="radio" id="q35c" name="q35" value="both"> <label for="q35c">Both</label>
-  36. Public HTTPS endpoint for webhook delivery, which must present a valid certificate chain and must not redirect <input type="text" id="q36" name="q36" size="40">
-  37. Data residency region of the partner system that will receive payment or account data <select id="q37" name="q37"><option>Select an option</option><option>EU (Frankfurt)</option><option>EU (Dublin)</option><option>UK (London)</option><option>US (Virginia)</option><option>Other (see FAQ)</option></select>
-  38. Will cardholder data, or data within the PCI DSS scope, be transmitted to or from the partner system? <input type="radio" id="q38a" name="q38" value="yes"> <label for="q38a">Yes (SAQ D or equivalent required)</label> <input type="radio" id="q38b" name="q38" value="no"> <label for="q38b">No</label>
-  39. Date of most recent independent security assessment or penetration test, and the reference to the findings register <input type="text" id="q39" name="q39" size="24"> <input type="text" id="q39b" name="q39b" size="16">
-  40. Attestation reference (SOC 2 Type II period end date, ISO 27001 certificate number, or equivalent) <input type="text" id="q40" name="q40" size="30">
-  41. Data retention period in days for request and response payloads held by the partner system, minimum 0 maximum 2555 <input type="text" id="q41" name="q41" size="8">
-  42. Reference to the executed Data Processing Agreement, template version 4 or later <input type="text" id="q42" name="q42" size="24">
-  43. Does the partner system log full request bodies, including headers, to a third-party log aggregation service? <input type="radio" id="q43a" name="q43" value="yes"> <label for="q43a">Yes (name the vendor in free text)</label> <input type="radio" id="q43b" name="q43" value="no"> <label for="q43b">No</label>
-  44. Name of the partner software development kit or library in use, with version, if applicable <input type="text" id="q44" name="q44" size="30">
-  45. Any additional technical constraints, dependencies, or exceptions requested, in free text. Please reference the relevant section of the FAQ for each exception. <textarea id="q45" name="q45" rows="4" cols="60"></textarea>
-  46. Confirmation that the partner has read the Access request FAQ, the threat model reference, and the Approval matrix (v3, pending review) <input type="checkbox" id="q46" name="q46" value="yes"> <label for="q46">I confirm I have read these documents, understand that they may change, and accept that this page is not a valid submission channel</label>
+  <label for="q1">1. Legal name of the partner organisation exactly as registered with the relevant company registry*</label> <input type="text" id="q1" name="q1" size="30" autocomplete="off">
+  <label for="q2">2. Registration number and jurisdiction of incorporation*</label> <input type="text" id="q2" name="q2" size="24">
+  <label for="q3">3. Partner ID previously issued by the partner onboarding team, if any</label> <input type="text" id="q3" name="q3" size="16">
+  <label for="q4">4. Legal entity type</label> <select id="q4" name="q4"><option>Select an option</option><option>Private limited company</option><option>Public limited company</option><option>Limited liability partnership</option><option>Sole trader</option><option>Other (see FAQ)</option></select>
+  <label for="q5">5. Name of the accountable business owner (must be a named individual, not a distribution list)*</label> <input type="text" id="q5" name="q5" size="24">
+  <label for="q6">6. Email address of the technical contact who will hold credentials for the sandbox environment*</label> <input type="text" id="q6" name="q6" size="24">
+  <label for="q7">7. Email address of the security contact who will receive vulnerability notifications*</label> <input type="text" id="q7" name="q7" size="24">
+  <label for="q8">8. Time zone of the technical contact for incident escalation</label> <select id="q8" name="q8"><option>Select an option</option><option>UTC</option><option>UTC+01:00 (CET)</option><option>UTC+05:30 (IST)</option><option>UTC-05:00 (EST)</option><option>UTC-08:00 (PST)</option><option>Other</option></select>
+  <span role="group" aria-labelledby="q9-label"><span id="q9-label">9. Intended environment*</span> <input type="radio" id="q9a" name="q9" value="sandbox"> <label for="q9a">Sandbox only</label> <input type="radio" id="q9b" name="q9" value="production"> <label for="q9b">Production (requires CAB reference)</label> <input type="radio" id="q9c" name="q9" value="both"> <label for="q9c">Both</label></span>
+  <label for="q10">10. Change Advisory reference number, if production access is requested</label> <input type="text" id="q10" name="q10" size="16">
+  <label for="q11">11. OAuth 2.0 client type</label> <select id="q11" name="q11"><option>Select an option</option><option>Confidential</option><option>Public (native application)</option><option>Public (single page application)</option></select>
+  <span role="group" aria-labelledby="q12-label"><span id="q12-label">12. Grant types required (tick all that apply)</span> <input type="checkbox" id="q12a" name="q12" value="authorization_code"> <label for="q12a">authorization_code</label> <input type="checkbox" id="q12b" name="q12" value="client_credentials"> <label for="q12b">client_credentials</label> <input type="checkbox" id="q12c" name="q12" value="refresh_token"> <label for="q12c">refresh_token</label> <input type="checkbox" id="q12d" name="q12" value="device_code"> <label for="q12d">device_code</label></span>
+  <span role="group" aria-labelledby="q13-label"><span id="q13-label">13. Will PKCE (S256) be used for every authorization code exchange?</span> <input type="radio" id="q13a" name="q13" value="yes"> <label for="q13a">Yes</label> <input type="radio" id="q13b" name="q13" value="no"> <label for="q13b">No (explain in the free-text section)</label></span>
+  <label for="q14">14. Redirect URIs for the sandbox environment, one per line, must be HTTPS and must not contain wildcards</label> <textarea id="q14" name="q14" rows="2" cols="40"></textarea>
+  <label for="q15">15. Redirect URIs for the production environment, one per line, must be HTTPS and must not contain wildcards</label> <textarea id="q15" name="q15" rows="2" cols="40"></textarea>
+  <label for="q16">16. Requested OAuth scopes, space delimited, using the names in the Scope catalogue (draft)</label> <input type="text" id="q16" name="q16" size="40">
+  <label for="q17">17. Requested access token lifetime in seconds, between 300 and 3600</label> <input type="text" id="q17" name="q17" size="8">
+  <label for="q18">18. Refresh token rotation policy</label> <select id="q18" name="q18"><option>Select an option</option><option>Rotate on every use</option><option>Rotate on a fixed schedule</option><option>No rotation (not recommended)</option></select>
+  <label for="q19">19. Mutual TLS client certificate subject distinguished name (CN and O fields only)</label> <input type="text" id="q19" name="q19" size="36">
+  <label for="q20">20. SHA-256 fingerprint of the client certificate public key, colon delimited, 32 octets</label> <input type="text" id="q20" name="q20" size="50">
+  <label for="q21">21. Certificate issuing CA, as listed in the Intermediate CA chain</label> <input type="text" id="q21" name="q21" size="24">
+  <label for="q22">22. Revocation checking method supported by the partner client</label> <select id="q22" name="q22"><option>Select an option</option><option>OCSP stapling</option><option>OCSP (online)</option><option>CRL (scheduled download)</option><option>None (requires exception)</option></select>
+  <label for="q23">23. JWS signing algorithm to be used for signed request objects</label> <select id="q23" name="q23"><option>Select an option</option><option>PS256</option><option>ES256</option><option>EdDSA</option><option>RS256 (deprecated, exception required)</option></select>
+  <span role="group" aria-labelledby="q24-label"><span id="q24-label">24. Is the payload detached from the JWS compact serialisation?</span> <input type="radio" id="q24a" name="q24" value="yes"> <label for="q24a">Yes</label> <input type="radio" id="q24b" name="q24" value="no"> <label for="q24b">No</label></span>
+  <label for="q25">25. Signing key rotation interval in days, minimum 90</label> <input type="text" id="q25" name="q25" size="6">
+  <label for="q26">26. Source IP ranges to be placed on the production allow-list, in CIDR notation, comma separated*</label> <input type="text" id="q26" name="q26" size="40">
+  <span role="group" aria-labelledby="q27-label"><span id="q27-label">27. Whether the partner gateway performs TLS termination before the request reaches the partner system</span> <input type="radio" id="q27a" name="q27" value="yes"> <label for="q27a">Yes</label> <input type="radio" id="q27b" name="q27" value="no"> <label for="q27b">No</label></span>
+  <label for="q28">28. Minimum TLS version supported by the partner client</label> <select id="q28" name="q28"><option>Select an option</option><option>TLS 1.2</option><option>TLS 1.3</option></select>
+  <label for="q29">29. Permitted cipher suites, referenced against the approved cipher list in the Security section</label> <input type="text" id="q29" name="q29" size="40">
+  <label for="q30">30. Expected steady-state requests per second in the production environment*</label> <input type="text" id="q30" name="q30" size="8">
+  <label for="q31">31. Expected peak burst requests per second, and the duration of the burst in seconds</label> <input type="text" id="q31" name="q31" size="8"> <input type="text" id="q31b" aria-label="31. Expected peak burst requests per second, and the duration of the burst in seconds (second value)" name="q31b" size="8">
+  <label for="q32">32. Requested rate limit tier (see Rate limits and quotas)</label> <select id="q32" name="q32"><option>Select an option</option><option>Tier 1 (sandbox default)</option><option>Tier 2</option><option>Tier 3</option><option>Tier 4 (CAB approval required)</option><option>Bespoke (see FAQ)</option></select>
+  <label for="q33">33. Which API families will be consumed, selected from the reference section above (Account Services v1, Payment Initiation v2, Consent Management v1, Webhooks)</label> <input type="text" id="q33" name="q33" size="40">
+  <label for="q34">34. Idempotency key header format used on state-changing requests</label> <select id="q34" name="q34"><option>Select an option</option><option>UUID v4</option><option>UUID v7</option><option>Opaque string up to 64 characters</option></select>
+  <span role="group" aria-labelledby="q35-label"><span id="q35-label">35. Will the partner consume status callbacks, webhooks, or both?</span> <input type="radio" id="q35a" name="q35" value="callbacks"> <label for="q35a">Status callbacks</label> <input type="radio" id="q35b" name="q35" value="webhooks"> <label for="q35b">Webhooks</label> <input type="radio" id="q35c" name="q35" value="both"> <label for="q35c">Both</label></span>
+  <label for="q36">36. Public HTTPS endpoint for webhook delivery, which must present a valid certificate chain and must not redirect</label> <input type="text" id="q36" name="q36" size="40">
+  <label for="q37">37. Data residency region of the partner system that will receive payment or account data</label> <select id="q37" name="q37"><option>Select an option</option><option>EU (Frankfurt)</option><option>EU (Dublin)</option><option>UK (London)</option><option>US (Virginia)</option><option>Other (see FAQ)</option></select>
+  <span role="group" aria-labelledby="q38-label"><span id="q38-label">38. Will cardholder data, or data within the PCI DSS scope, be transmitted to or from the partner system?</span> <input type="radio" id="q38a" name="q38" value="yes"> <label for="q38a">Yes (SAQ D or equivalent required)</label> <input type="radio" id="q38b" name="q38" value="no"> <label for="q38b">No</label></span>
+  <label for="q39">39. Date of most recent independent security assessment or penetration test, and the reference to the findings register</label> <input type="text" id="q39" name="q39" size="24"> <input type="text" id="q39b" aria-label="39. Date of most recent independent security assessment or penetration test, and the reference to the findings register (second value)" name="q39b" size="16">
+  <label for="q40">40. Attestation reference (SOC 2 Type II period end date, ISO 27001 certificate number, or equivalent)</label> <input type="text" id="q40" name="q40" size="30">
+  <label for="q41">41. Data retention period in days for request and response payloads held by the partner system, minimum 0 maximum 2555</label> <input type="text" id="q41" name="q41" size="8">
+  <label for="q42">42. Reference to the executed Data Processing Agreement, template version 4 or later</label> <input type="text" id="q42" name="q42" size="24">
+  <span role="group" aria-labelledby="q43-label"><span id="q43-label">43. Does the partner system log full request bodies, including headers, to a third-party log aggregation service?</span> <input type="radio" id="q43a" name="q43" value="yes"> <label for="q43a">Yes (name the vendor in free text)</label> <input type="radio" id="q43b" name="q43" value="no"> <label for="q43b">No</label></span>
+  <label for="q44">44. Name of the partner software development kit or library in use, with version, if applicable</label> <input type="text" id="q44" name="q44" size="30">
+  <label for="q45">45. Any additional technical constraints, dependencies, or exceptions requested, in free text. Please reference the relevant section of the FAQ for each exception.</label> <textarea id="q45" name="q45" rows="4" cols="60"></textarea>
+  <span role="group" aria-labelledby="q46-label"><span id="q46-label">46. Confirmation that the partner has read the Access request FAQ, the threat model reference, and the Approval matrix (v3, pending review)</span> <input type="checkbox" id="q46" name="q46" value="yes"> <label for="q46">I confirm I have read these documents, understand that they may change, and accept that this page is not a valid submission channel</label></span>
   </p>
 
   <p class="btns">
@@ -268,5 +273,6 @@ a:focus,button:focus,input:focus,select:focus,textarea:focus,summary:focus{outli
   }
 })();
 </script>
+<footer class="portfolio-note" style="margin:32px 0 0;padding:14px 20px;font:13px/1.5 system-ui,-apple-system,sans-serif;color:var(--text-muted,#3c4043);border-top:1px solid var(--border,#cccccc)">Portfolio prototype, recreated for demonstration. Sample data and representative content illustrate the original workflow and design decisions; names, email addresses, and metrics are fictional.</footer>
 </body>
 </html>

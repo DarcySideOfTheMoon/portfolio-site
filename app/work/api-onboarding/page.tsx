@@ -125,8 +125,8 @@ export default function ApiOnboardingPage() {
         </p>
         <CaseStudyFigure
           src="/images/api-onboarding/a4_new_onboarding_flow.svg"
-          alt="Side-by-side comparison. Left: a long, single-column legacy intake form with numbered questions and a notice that it cannot be saved or submitted. Right: the Tier 1 sign-up page with two short cards and a technical checklist."
-          caption="A long, unsavable legacy form became a short Tier 1 sign-up with a technical checklist."
+          alt="Five-stage onboarding flow: initiate the partnership, create a profile with business context, technical configuration covering auth, schema, and API, integration setup, and validation as a go-live check, in a linear progression designed to remove clarification loops."
+          caption="Onboarding stages aligned with the real implementation sequence."
         />
         <CaseStudyFigure
           src="/images/api-onboarding/a3_progressive_disclosure_model.svg"
@@ -148,8 +148,8 @@ export default function ApiOnboardingPage() {
         </p>
         <CaseStudyFigure
           src="/images/api-onboarding/a5_annotated_wireframes.svg"
-          alt="Technical configuration screen showing a four-step progress bar, a stepper with the current step highlighted, a form for sandbox settings with an open help tooltip, and a checklist reading 4 of 16 ready."
-          caption="A shared technical record with progress, help, and a readiness checklist."
+          alt="Annotated wireframes in three panels. Business profile groups company info and contact fields by context. Technical intake offers auth protocol options (OAuth 2.0, SAML, API key) with inline context and a data region field, with labels intended to reduce clarification requests. Progressive reveal shows the business profile complete, auth config in progress, and data schema and validation locked until earlier stages are complete."
+          caption="Wireframes grouped fields by context and unlocked later stages on completion."
         />
 
         <h3 className="case-study__subheading">
@@ -165,8 +165,8 @@ export default function ApiOnboardingPage() {
         </p>
         <CaseStudyFigure
           src="/images/api-onboarding/a6_system_persistence_model.svg"
-          alt="Diagram showing a partner profile and a technical lead, both feeding a structured data store with four sections: business context, auth credentials, schema and compliance, and API configuration. Three stage boxes read from the store: config, integration, and validation."
-          caption="One partnership record carried business context, credentials, schema, and configuration across stages."
+          alt="Diagram: a partner profile created at initiation, with company, auth, region, and contacts, feeds a structured data store holding business context, auth credentials, and schema and compliance. The config, integration, and validation stages each draw on the store."
+          caption="One partnership record carried business context, credentials, and schema across stages."
         />
 
         <h3 className="case-study__subheading">4. Testing changed the proposal</h3>
@@ -175,6 +175,20 @@ export default function ApiOnboardingPage() {
           comprehension, completion time, and back-and-forth. Testing changed the
           initial layout and the step counter display, which shaped the final
           version.
+        </p>
+
+        <h3 className="case-study__subheading">
+          5. Accessibility beyond the component library
+        </h3>
+        <p>
+          The workflow was built on an established enterprise design system
+          whose components did not fully cover accessibility across a long,
+          multi-step form. I advocated for a logical keyboard order through
+          each step, set the semantic heading hierarchy by hand where the
+          components didn&apos;t provide one, and introduced keyboard-based jump
+          navigation so people could move through the form efficiently.
+          Accessible components don&apos;t automatically add up to an accessible
+          workflow, so I treated it as part of the interaction design.
         </p>
       </CaseStudySection>
 

@@ -49,7 +49,7 @@
   <!-- Outcome: accent box -->
   <rect x="240" y="234" width="280" height="48" rx="4" fill="#e6f1fb" stroke="#378add" stroke-width="0.5"/>
   <text x="380" y="254" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500" fill="#0c447c" text-anchor="middle" dominant-baseline="central">Delayed onboarding</text>
-  <text x="380" y="272" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#185fa5" text-anchor="middle" dominant-baseline="central">avg. 90-day cycle</text>
+  <text x="380" y="272" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#185fa5" text-anchor="middle" dominant-baseline="central">about 90 days (estimated)</text>
 
   <!-- Caption -->
   <text x="28" y="304" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#888780">Legacy onboarding relied on fragmented documentation and manual coordination across teams.</text>

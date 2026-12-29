@@ -1,35 +1,32 @@
-<svg width="900" height="320" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
-  <rect width="900" height="320" fill="#ffffff"/>
+<svg width="900" height="300" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+  <rect width="900" height="300" fill="#ffffff"/>
 
-  <!-- Card 1 -->
-  <rect x="20" y="20" width="420" height="120" rx="6" fill="#f5f4f1"/>
-  <text x="40" y="48" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" letter-spacing="0.04em">Cycle time</text>
-  <text x="40" y="90" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#b4b2a9" text-decoration="line-through">90 days</text>
-  <text x="108" y="90" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#b4b2a9">→</text>
-  <text x="128" y="96" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="500" fill="#2c2c2a">3–4 wks</text>
-  <text x="40" y="118" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#378add">~75% reduction</text>
+  <text x="20" y="34" font-size="11" fill="#5f5e5a" letter-spacing="0.08em">ONBOARDING CYCLE TIME</text>
+  <text x="880" y="34" font-size="11" fill="#5f5e5a" text-anchor="end">Estimates from product-owner self-reports, not instrumented measurement</text>
 
-  <!-- Card 2 -->
-  <rect x="460" y="20" width="420" height="120" rx="6" fill="#f5f4f1"/>
-  <text x="480" y="48" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" letter-spacing="0.04em">Manual coordination work</text>
-  <text x="480" y="90" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#b4b2a9" text-decoration="line-through">100%</text>
-  <text x="538" y="90" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#b4b2a9">→</text>
-  <text x="558" y="96" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="500" fill="#2c2c2a">25%</text>
-  <text x="480" y="118" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#378add">75% reduction</text>
+  <rect x="20" y="50" width="860" height="196" rx="6" fill="#f5f4f1"/>
 
-  <!-- Bar chart -->
-  <rect x="20" y="158" width="860" height="120" rx="6" fill="#f5f4f1"/>
-  <text x="40" y="184" font-family="system-ui,-apple-system,sans-serif" font-size="11" fill="#888780" letter-spacing="0.04em">Operational burden — before vs. after</text>
+  <!-- Axis: 0 to 90 days across x=140..840 (7.78 px per day) -->
+  <line x1="140" y1="210" x2="840" y2="210" stroke="#b4b2a9" stroke-width="1"/>
+  <text x="140" y="230" font-size="11" fill="#5f5e5a" text-anchor="middle">0</text>
+  <text x="373" y="230" font-size="11" fill="#5f5e5a" text-anchor="middle">30</text>
+  <text x="607" y="230" font-size="11" fill="#5f5e5a" text-anchor="middle">60</text>
+  <text x="840" y="230" font-size="11" fill="#5f5e5a" text-anchor="middle">90 days</text>
+  <line x1="373" y1="74" x2="373" y2="210" stroke="#e1dfd8" stroke-width="1"/>
+  <line x1="607" y1="74" x2="607" y2="210" stroke="#e1dfd8" stroke-width="1"/>
 
-  <text x="40" y="212" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#5f5e5a">Before</text>
-  <rect x="116" y="200" width="700" height="10" rx="5" fill="#d3d1c7"/>
-  <text x="836" y="212" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#888780" text-anchor="end">100%</text>
+  <!-- Before -->
+  <text x="40" y="104" font-size="13" font-weight="600" fill="#2c2c2a">Before</text>
+  <text x="40" y="121" font-size="11" fill="#5f5e5a">estimated</text>
+  <rect x="140" y="90" width="700" height="24" rx="4" fill="#b4b2a9"/>
+  <text x="828" y="107" font-size="12" font-weight="600" fill="#2c2c2a" text-anchor="end">about 90 days</text>
 
-  <text x="40" y="248" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#5f5e5a">After</text>
-  <rect x="116" y="236" width="700" height="10" rx="5" fill="#e8e6de"/>
-  <rect x="116" y="236" width="175" height="10" rx="5" fill="#378add"/>
-  <text x="836" y="248" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#888780" text-anchor="end">25%</text>
+  <!-- After: 21-28 day range -->
+  <text x="40" y="164" font-size="13" font-weight="600" fill="#185fa5">After</text>
+  <text x="40" y="181" font-size="11" fill="#5f5e5a">projected</text>
+  <rect x="140" y="150" width="163" height="24" rx="4" fill="#378add"/>
+  <rect x="303" y="150" width="55" height="24" fill="#378add" opacity="0.45"/>
+  <text x="372" y="167" font-size="12" font-weight="600" fill="#185fa5">21–28 days (3–4 weeks)</text>
 
-  <!-- Caption -->
-  <text x="20" y="304" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#888780">Reduced onboarding cycle time and operational burden.</text>
+  <text x="20" y="276" font-size="12" fill="#5f5e5a">The lighter segment shows the projected range. Stage timestamps were not tracked, so neither figure is an observed result.</text>
 </svg>

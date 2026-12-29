@@ -34,6 +34,7 @@ export function ProjectGrid({
   const panelId = useId();
   const headingId = useId();
   const Heading = headingLevel === 1 ? "h1" : "h2";
+  const CardTitle = headingLevel === 1 ? "h2" : "h3";
 
   // Only offer filters that match at least one of the projects shown.
   const tags = projectFilters.filter((t) =>
@@ -122,9 +123,9 @@ export function ProjectGrid({
                 />
               </div>
               <div className="project-card__body">
-                <h3 className="project-card__title">
+                <CardTitle className="project-card__title">
                   <Link href={s.href}>{s.title}</Link>
-                </h3>
+                </CardTitle>
                 {featured && s.outcome ? (
                   <p className="project-card__outcome">
                     <span className="project-card__outcome-label">
@@ -165,7 +166,11 @@ export function ProjectGrid({
                   role="region"
                   aria-label={`${s.title} at a glance`}
                 >
-                  <GlancePanel study={s} onCollapse={collapse} />
+                  <GlancePanel
+                    study={s}
+                    onCollapse={collapse}
+                    level={headingLevel === 1 ? 3 : 4}
+                  />
                 </div>
               ) : null}
             </li>
@@ -194,20 +199,25 @@ function tagList(tags: readonly string[], quiet = false) {
 function GlancePanel({
   study,
   onCollapse,
+  level,
 }: {
   study: CaseStudyData;
   onCollapse: () => void;
+  /** Heading level for "At a glance"; one below the card title. */
+  level: 3 | 4;
 }) {
+  const Title = level === 3 ? "h3" : "h4";
+  const SubTitle = level === 3 ? "h4" : "h5";
   const [role, ...otherFacts] = study.facts;
   return (
     <>
       <div className="glance__head">
-        <h4 className="glance__title">
+        <Title className="glance__title">
           <span className="glance__bolt" aria-hidden>
             ⚡
           </span>
           At a glance
-        </h4>
+        </Title>
         <button type="button" className="link-btn" onClick={onCollapse}>
           Collapse{" "}
           <span className="btn__chevron btn__chevron--up" aria-hidden />
@@ -234,7 +244,7 @@ function GlancePanel({
         </dl>
         {study.reflection ? (
           <div className="glance__reflection">
-            <h5>{study.reflection.heading}</h5>
+            <SubTitle>{study.reflection.heading}</SubTitle>
             <ul className="dot-list">
               {study.reflection.points.map((p) => (
                 <li key={p}>{p}</li>

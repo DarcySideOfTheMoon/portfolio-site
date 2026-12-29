@@ -33,6 +33,7 @@
 </head>
 <body>
 
+<main>
 <div class="top">
   <h1>Access Management</h1>
   <p class="jargon">Role-scoped entitlements for the partner developer platform are resolved through static principal-to-scope bindings. Environment-partitioned RBAC policy objects are evaluated against tenant-scoped identity claims at token issuance, with OAuth2 client credential grants mapped to coarse-grained permission sets (read, write, submit, approve, rotate, log-view, admin-config). Inherited roles propagate through the organizational hierarchy unless explicitly denied by a sandbox-local override. Membership changes are applied to the underlying directory on a deferred sync cycle and may not reflect in active sessions until the next credential refresh.</p>
@@ -41,6 +42,7 @@
 
 <div class="window" id="win-sandbox"></div>
 <div class="window" id="win-production"></div>
+</main>
 
 <script>
 const ACCESS_COLS = ["Read", "Write", "Submit", "Approve", "Rotate Keys", "View Logs", "Admin Config"];
@@ -183,5 +185,6 @@ function renderWindow(key) {
 renderWindow("sandbox");
 renderWindow("production");
 </script>
+<footer class="portfolio-note" style="margin:32px 0 0;padding:14px 20px;font:13px/1.5 system-ui,-apple-system,sans-serif;color:var(--text-muted,#3c4043);border-top:1px solid var(--border,#cccccc)">Portfolio prototype, recreated for demonstration. Sample data and representative content illustrate the original workflow and design decisions; names, email addresses, and metrics are fictional.</footer>
 </body>
 </html>

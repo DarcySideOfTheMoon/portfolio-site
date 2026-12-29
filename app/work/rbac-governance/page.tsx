@@ -104,8 +104,9 @@ export default function RbacGovernancePage() {
         <p>
           The internal access management console was hard to find and relied on
           cascading tabbed views. It presented large amounts of permissions
-          information without a clear, comprehensible hierarchy. In that
-          legacy system, roles were labeled Owner, Admin, and Developer.
+          information without a clear, comprehensible hierarchy. The legacy
+          console spread access across six overlapping roles: Owner, Admin,
+          Developer, Auditor, Vendor Integrator, and Read-Only Vendor.
         </p>
         <p>The experience created several challenges:</p>
         <ul>
@@ -268,6 +269,20 @@ export default function RbacGovernancePage() {
           see not only what a role can do, but also what it cannot do and why,
           before assigning it.
         </p>
+
+        <h3 className="case-study__subheading">
+          5. Accessible governance information
+        </h3>
+        <p>
+          Permission tables and role comparisons are dense, and the enterprise
+          design system&apos;s components did not fully cover their
+          accessibility. I advocated for a logical keyboard flow through role
+          assignment and the comparison views, established heading hierarchy
+          where the components didn&apos;t provide one, and introduced
+          keyboard-based jump navigation across the access views. With access
+          levels written out in text, governance information doesn&apos;t
+          depend on a mouse or on color.
+        </p>
       </CaseStudySection>
 
       <CaseStudySection heading="Impact">
@@ -384,7 +399,7 @@ export default function RbacGovernancePage() {
             continuity, where identifiable
           </li>
         </ul>
-        <h3 className="case-study__subheading">Longitudinal customer research</h3>
+        <h3 className="case-study__subheading">Proposed longitudinal research</h3>
         <p>
           I would pair the instrumentation with a structured research program,
           combining behavioral analytics, surveys, and targeted interviews.
