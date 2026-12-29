@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import { caseStudyMetadata } from "@/lib/metadata";
 import { CaseStudy, CaseStudySection } from "@/components/CaseStudy";
 import { CaseStudyFigure } from "@/components/CaseStudyFigure";
 
-export const metadata: Metadata = {
-  title: "API Partner Onboarding",
-  description:
-    "Replaced a long partner API intake with a saved, staged workflow so Product Managers and engineers could reach integration readiness faster.",
-};
+export const metadata: Metadata = caseStudyMetadata(
+  "api-onboarding",
+  "Replaced a long partner API intake with a saved, staged workflow so Product Managers and engineers could reach integration readiness faster.",
+);
 
 export default function ApiOnboardingPage() {
   return (

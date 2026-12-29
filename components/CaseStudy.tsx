@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Children, isValidElement } from "react";
-import { getCaseStudy } from "@/lib/case-studies";
+import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 import { SectionNav } from "./SectionNav";
 
 function headingId(heading: string) {
@@ -44,6 +44,8 @@ export function CaseStudy({
   children: React.ReactNode;
 }) {
   const study = getCaseStudy(slug);
+  const index = caseStudies.findIndex((s) => s.slug === slug);
+  const next = caseStudies[(index + 1) % caseStudies.length];
   const toc = Children.toArray(children)
     .filter(
       (c): c is React.ReactElement<{ heading: string }> =>
@@ -195,6 +197,18 @@ export function CaseStudy({
           {toc.length ? <SectionNav items={toc} /> : null}
           <div className="case-study__sections">{children}</div>
         </div>
+
+        <nav className="cs-next" aria-label="More work">
+          <Link href={next.href} className="cs-next__link">
+            <span className="cs-next__label">Next case study</span>
+            <span className="cs-next__title">
+              {next.title} <span aria-hidden>→</span>
+            </span>
+          </Link>
+          <Link href="/work" className="back-link">
+            <span aria-hidden>←</span> All selected work
+          </Link>
+        </nav>
       </div>
     </article>
   );

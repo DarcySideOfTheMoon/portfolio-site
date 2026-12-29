@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import { caseStudyMetadata } from "@/lib/metadata";
 import { CaseStudy, CaseStudySection } from "@/components/CaseStudy";
 import { CaseStudyFigure } from "@/components/CaseStudyFigure";
 
-export const metadata: Metadata = {
-  title: "Performance Intelligence Dashboards",
-  description:
-    "Replaced a two-week, engineering-mediated PDF report with on-demand, self-service API analytics for API Product Managers.",
-};
+export const metadata: Metadata = caseStudyMetadata(
+  "performance-dashboard",
+  "Replaced a two-week, engineering-mediated PDF report with on-demand, self-service API analytics for API Product Managers.",
+);
 
 const comparison = [
   ["Time to access data", "Approximately two weeks", "On-demand access"],

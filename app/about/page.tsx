@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/nav";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Senior Product Designer specializing in complex enterprise products, developer experiences, fintech, and accessible design systems. Open to remote and contract opportunities.",
-};
+export const metadata: Metadata = pageMetadata(
+  "About",
+  "Senior Product Designer specializing in complex enterprise products, developer experiences, fintech, and accessible design systems. Open to remote and contract opportunities.",
+  "/about",
+);
 
 const expertise = [
   "API platforms and developer ecosystems",

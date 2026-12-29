@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ProjectGrid } from "@/components/ProjectGrid";
 
-export const metadata: Metadata = {
-  title: "Selected Work",
-  description:
-    "Systems-focused product design work spanning onboarding, dashboards, and governance.",
-};
+export const metadata: Metadata = pageMetadata(
+  "Selected Work",
+  "Systems-focused product design work spanning onboarding, dashboards, and governance.",
+  "/work",
+);
 
 export default function WorkIndexPage() {
   return (

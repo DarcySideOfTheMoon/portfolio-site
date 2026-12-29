@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { caseStudyMetadata } from "@/lib/metadata";
 import { CaseStudy, CaseStudySection } from "@/components/CaseStudy";
+import { LINKEDIN_URL } from "@/lib/nav";
 import { CaseStudyFigure } from "@/components/CaseStudyFigure";
 
-export const metadata: Metadata = {
-  title: "PolicyGap",
-  description:
-    "An AI-assisted tool that reads a real insurance policy and explains it in plain language.",
-};
+export const metadata: Metadata = caseStudyMetadata(
+  "policygap-insure",
+  "An AI-assisted tool that reads a real insurance policy and explains it in plain language.",
+);
 
 export default function PolicyGapInsurePage() {
   return (
@@ -129,7 +130,7 @@ export default function PolicyGapInsurePage() {
           Try it yourself with a real policy, a photo or pasted text is all it takes,
           and if you have feedback, I&apos;d genuinely like to hear it. Find me on{" "}
           <a
-            href="https://www.linkedin.com/in/darcy-mccabe/"
+            href={LINKEDIN_URL}
             className="about-link"
             target="_blank"
             rel="noopener noreferrer"

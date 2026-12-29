@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import { caseStudyMetadata } from "@/lib/metadata";
 import { CaseStudy, CaseStudySection } from "@/components/CaseStudy";
 import { CaseStudyFigure } from "@/components/CaseStudyFigure";
 
-export const metadata: Metadata = {
-  title: "Enterprise Governance & RBAC",
-  description:
-    "Turned engineering-mediated access requests into customer-managed governance, with three clear roles and a two-Principal ownership safeguard.",
-};
+export const metadata: Metadata = caseStudyMetadata(
+  "rbac-governance",
+  "Turned engineering-mediated access requests into customer-managed governance, with three clear roles and a two-Principal ownership safeguard.",
+);
 
 const comparison = [
   ["Personnel management", "Email requests to engineering", "Customer-managed access"],

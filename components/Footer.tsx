@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from "@/lib/nav";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/nav";
 
 export function Footer() {
   return (
@@ -9,8 +9,9 @@ export function Footer() {
         </p>
         <p className="site-footer__links">
           <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>
-          <a href="https://www.linkedin.com/in/darcy-mccabe/" target="_blank" rel="noopener noreferrer">
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
             LinkedIn <span aria-hidden>↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
       </div>

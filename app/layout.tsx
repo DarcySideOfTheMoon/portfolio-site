@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/SiteShell";
+import { SITE_NAME, SITE_URL } from "@/lib/metadata";
 
 const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -11,11 +12,28 @@ const sans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Darcy McCabe — Product Design",
+    default: SITE_NAME,
     template: "%s — Darcy McCabe",
   },
-  description: "Product design portfolio",
+  description:
+    "Darcy McCabe is a Senior Product Designer specializing in complex enterprise products, developer experiences, fintech, and accessible design systems.",
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    title: SITE_NAME,
+    description:
+      "Darcy McCabe is a Senior Product Designer specializing in complex enterprise products, developer experiences, fintech, and accessible design systems.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_NAME,
+    description:
+      "Darcy McCabe is a Senior Product Designer specializing in complex enterprise products, developer experiences, fintech, and accessible design systems.",
+  },
 };
 
 /**

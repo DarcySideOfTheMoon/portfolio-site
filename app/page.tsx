@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectGrid } from "@/components/ProjectGrid";
-import { CONTACT_EMAIL } from "@/lib/nav";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/nav";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const focusItems = [
   {
@@ -63,7 +68,7 @@ export default function HomePage() {
             <span>Get in touch:</span>
             <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>
             <a
-              href="https://www.linkedin.com/in/darcy-mccabe/"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
