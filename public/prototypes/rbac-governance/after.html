@@ -194,6 +194,29 @@
     background: var(--primary-soft); color: var(--primary-soft-text);
   }
   .notice.warn { background: var(--warn-soft); color: var(--warn); }
+  .notice.alert { background: var(--error-soft); color: var(--error); font-weight: 500; }
+
+  /* Add member + Principal safeguard */
+  .add-member { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .add-member h3 { margin: 0 0 4px; font-size: 16px; }
+  .add-member > .muted { font-size: 13px; margin-bottom: 14px; }
+  .add-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 14px 16px; align-items: end; }
+  .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; }
+  .field input {
+    font: inherit; font-size: 14px; font-weight: 400; padding: 9px 12px;
+    border: 1px solid var(--border-ctl); border-radius: 6px; background: var(--surface); color: var(--text);
+  }
+  .field input[aria-invalid="true"] { border-color: var(--error); }
+  .add-roles { grid-column: 1 / -1; }
+  .add-roles .opts { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .add-roles label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+  .add-roles input { width: 16px; height: 16px; margin: 0; accent-color: var(--primary); }
+  .btn.btn-fill { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--on-primary); }
+  .btn.btn-fill:hover { background: var(--primary-soft-text); border-color: var(--primary-soft-text); }
+  .add-actions { grid-column: 1 / -1; }
+  .field-error { margin: 10px 0 0; font-size: 13px; color: var(--error); }
+  .field-error:empty { display: none; }
+  @media (max-width: 720px) { .add-grid { grid-template-columns: 1fr; } }
 
   .tabs {
     display: flex; gap: 4px; margin: 28px 0 18px;
@@ -205,7 +228,7 @@
     color: var(--text-muted); cursor: pointer; white-space: nowrap;
   }
   [role="tab"]:hover { color: var(--text); }
-  [role="tab"][aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); }
+  [role="tab"][aria-selected="true"] { color: var(--primary-hover); border-bottom-color: var(--primary); }
   [role="tab"]:focus-visible { border-radius: 4px 4px 0 0; }
 
   .panel-head {
@@ -477,9 +500,8 @@
     </div>
 
     <p class="help rise" style="--i:6">
-      Need someone added to your team? Email
-      <a href="mailto:platform-access-requests@internal.example.com">platform-access-requests@internal.example.com</a>.
-      Team changes are made by the platform team.
+      Principals add team members and assign roles on the Members tab. Every environment keeps at least
+      two Principals, so the team always has a backup administrator.
     </p>
 
     <details class="rise" style="--i:7">
@@ -512,8 +534,33 @@
       </div>
       <p class="count" id="member-count"></p>
     </div>
+    <p class="notice" id="principal-guard" role="note"></p>
+    <p class="notice alert" id="principal-block" role="alert" hidden></p>
     <p class="status" id="status-members" aria-live="polite"></p>
     <div id="members-body"></div>
+
+    <form class="add-member" id="add-member" novalidate>
+      <h3>Add a member</h3>
+      <p class="muted">New members start as Observer unless you choose another role.</p>
+      <div class="add-grid">
+        <label class="field">Name
+          <input type="text" id="am-name" name="name" autocomplete="off" required aria-describedby="am-error">
+        </label>
+        <label class="field">Work email
+          <input type="email" id="am-email" name="email" autocomplete="off" required aria-describedby="am-error">
+        </label>
+        <fieldset class="add-roles">
+          <legend>Role</legend>
+          <div class="opts">
+            <label><input type="radio" name="am-role" value="t1"> Principal</label>
+            <label><input type="radio" name="am-role" value="t2"> Steward</label>
+            <label><input type="radio" name="am-role" value="t3" checked> Observer</label>
+          </div>
+        </fieldset>
+        <div class="add-actions"><button type="submit" class="btn btn-fill">Add member</button></div>
+      </div>
+      <p class="field-error" id="am-error"></p>
+    </form>
   </section>
 
   <!-- MATRIX -->
@@ -618,7 +665,7 @@
     { id: "logs", name: "Usage & Audit Logs", desc: "Request logs and configuration history.",
       actions: [["View audit log", "read"], ["Export logs", "limited"]] },
     { id: "team", name: "Team & Access", desc: "Who holds which role in this environment.",
-      actions: [["View members", "read"], ["Remove access", "full"]] },
+      actions: [["View members", "read"], ["Add member", "full"], ["Remove access", "full"]] },
     { id: "billing", name: "Billing & Contracts", desc: "Contract terms and invoices.",
       actions: [["View invoices", "read"], ["Update billing contact", "full"]] }
   ];
@@ -755,13 +802,14 @@
       { id: 3, name: "S. Imai",       email: "s.imai@vendor-beta.example.com",        t1: false, t2: false, t3: true },
       { id: 4, name: "T. Nguyen",     email: "t.nguyen@internal.example.com",         t1: false, t2: false, t3: true },
       { id: 5, name: "M. Castellano", email: "m.castellano@vendor-gamma.example.com", t1: false, t2: false, t3: true },
-      { id: 6, name: "D. Feld",       email: "d.feld@internal.example.com",           t1: false, t2: true,  t3: false }
+      { id: 6, name: "D. Feld",       email: "d.feld@internal.example.com",           t1: true,  t2: false, t3: false }
     ],
     production: [
       { id: 11, name: "R. Okafor",    email: "r.okafor@vendor-alpha.example.com",  t1: true,  t2: false, t3: false },
       { id: 12, name: "L. Brandt",    email: "l.brandt@internal.example.com",      t1: false, t2: true,  t3: false },
       { id: 13, name: "K. Halvorsen", email: "k.halvorsen@internal.example.com",   t1: false, t2: false, t3: true },
-      { id: 14, name: "P. Adeyemi",   email: "p.adeyemi@vendor-delta.example.com", t1: false, t2: false, t3: true }
+      { id: 14, name: "P. Adeyemi",   email: "p.adeyemi@vendor-delta.example.com", t1: false, t2: false, t3: true },
+      { id: 15, name: "J. Morales",   email: "j.morales@vendor-alpha.example.com", t1: true,  t2: false, t3: false }
     ]
   };
 
@@ -792,6 +840,29 @@
   function announce(id, msg) {
     const el = document.getElementById(id);
     if (el) el.textContent = msg;
+  }
+
+  // Every environment must keep at least this many Principals.
+  const MIN_PRINCIPALS = 2;
+  function principalCount(env) {
+    return MEMBERS[env].filter(m => m.t1).length;
+  }
+  function renderGuard() {
+    const n = principalCount(state.env);
+    const g = $("#principal-guard");
+    if (!g) return;
+    g.textContent = n <= MIN_PRINCIPALS
+      ? `This environment has the minimum of ${MIN_PRINCIPALS} Principals. Assign a backup Principal before changing a Principal's role or access.`
+      : `${n} Principals. Every environment keeps at least ${MIN_PRINCIPALS}.`;
+  }
+  function block(msg) {
+    const b = $("#principal-block");
+    b.textContent = msg;
+    b.hidden = false;
+  }
+  function clearBlock() {
+    const b = $("#principal-block");
+    if (b) { b.hidden = true; b.textContent = ""; }
   }
 
   function moduleName(id) {
@@ -843,6 +914,7 @@
      ---------------------------------------------------------------- */
   function renderMembers(animate) {
     const list = MEMBERS[state.env];
+    renderGuard();
     $("#member-count").textContent = list.length + (list.length === 1 ? " member" : " members");
 
     if (!list.length) {
@@ -1222,6 +1294,7 @@
 
     if (el.name === "env") {
       state.env = el.value;
+      clearBlock();
       renderAll(true);
       return;
     }
@@ -1252,7 +1325,14 @@
       const tier = el.dataset.tier;
       const m = MEMBERS[state.env].find(x => x.id === id);
       if (!m) return;
+      if (tier === "t1" && !el.checked && principalCount(state.env) <= MIN_PRINCIPALS) {
+        el.checked = true;
+        block(`${m.name} can't lose the Principal role. Every environment needs at least ${MIN_PRINCIPALS} Principals. Assign another Principal first.`);
+        return;
+      }
+      clearBlock();
       m[tier] = el.checked;
+      renderGuard();
       announce("status-members",
         `${LABELS[tier].name} role ${el.checked ? "granted to" : "removed from"} ${m.name}. Applies on next directory sync.`);
     }
@@ -1302,6 +1382,11 @@
       const arr = MEMBERS[env];
       const index = arr.findIndex(x => x.id === id);
       if (index < 0) return;
+      if (arr[index].t1 && principalCount(env) <= MIN_PRINCIPALS) {
+        block(`${arr[index].name} can't be removed. Every environment needs at least ${MIN_PRINCIPALS} Principals. Assign another Principal first.`);
+        return;
+      }
+      clearBlock();
       const [member] = arr.splice(index, 1);
       renderMembers(false);
       $("#panel-members h2").focus();
@@ -1314,6 +1399,34 @@
         }
       });
     }
+  });
+
+  // Add member
+  $("#add-member").addEventListener("submit", e => {
+    e.preventDefault();
+    const nameEl = $("#am-name"), emailEl = $("#am-email"), err = $("#am-error");
+    const name = nameEl.value.trim(), email = emailEl.value.trim();
+    const role = document.querySelector('input[name="am-role"]:checked').value;
+    const badName = !name, badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const taken = !badEmail && MEMBERS[state.env].some(m => m.email.toLowerCase() === email.toLowerCase());
+    nameEl.setAttribute("aria-invalid", String(badName));
+    emailEl.setAttribute("aria-invalid", String(badEmail || taken));
+    if (badName || badEmail || taken) {
+      err.textContent = badName ? "Enter the person's name."
+        : badEmail ? "Enter a valid work email, like name@company.example.com."
+        : `${email} is already a member of this environment.`;
+      (badName ? nameEl : emailEl).focus();
+      return;
+    }
+    err.textContent = "";
+    clearBlock();
+    MEMBERS[state.env].push({ id: Date.now(), name, email, t1: role === "t1", t2: role === "t2", t3: role === "t3" });
+    renderMembers(false);
+    announce("status-members", `${name} added as ${LABELS[role].name}. Applies on next directory sync.`);
+    e.target.reset();
+    nameEl.removeAttribute("aria-invalid");
+    emailEl.removeAttribute("aria-invalid");
+    nameEl.focus();
   });
 
   // Arrow-key navigation for tabs (ARIA tabs pattern)

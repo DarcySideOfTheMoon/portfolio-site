@@ -1577,6 +1577,64 @@ a {
   }
 }
 
+/* Vertical timeline for research plans in case studies. */
+.case-study__prose .cs-timeline {
+  margin: 1.5rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study__prose .cs-timeline li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.35rem 2.1rem;
+}
+
+.case-study__prose .cs-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.case-study__prose .cs-timeline li::before {
+  top: 0.3rem;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent-fill);
+  background: var(--bg);
+}
+
+.case-study__prose .cs-timeline li:first-child::before {
+  background: var(--accent-fill);
+}
+
+.case-study__prose .cs-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  bottom: 0.1rem;
+  left: 6px;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.cs-timeline__when {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cs-timeline__focus {
+  display: block;
+  margin-top: 0.1rem;
+}
+
+.cs-timeline__detail {
+  display: block;
+}
+
 /* Figures: diagrams are drawn for a light background, so they keep a light frame in both themes. */
 .case-study-figure {
   margin: 0;

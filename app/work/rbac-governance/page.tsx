@@ -18,6 +18,34 @@ const comparison = [
   ["Governance approach", "Predominantly reactive", "Preventative, product-supported governance"],
 ] as const;
 
+const timeline = [
+  {
+    when: "Pre-launch",
+    focus: "Baseline",
+    detail: "Provisioning times, engineering requests, access recovery incidents, and customer satisfaction",
+  },
+  {
+    when: "3 months",
+    focus: "Adoption",
+    detail: "Self-service usage, role comprehension, and initial administrative friction",
+  },
+  {
+    when: "6 months",
+    focus: "Effectiveness",
+    detail: "Engineering dependency, ownership changes, and governance safeguard usage",
+  },
+  {
+    when: "9 months",
+    focus: "Optimization",
+    detail: "Emerging use cases, unmet permission needs, and refinement opportunities",
+  },
+  {
+    when: "Annually",
+    focus: "Governance maturity",
+    detail: "Customer satisfaction, ownership continuity, and evolving organizational requirements",
+  },
+] as const;
+
 export default function RbacGovernancePage() {
   return (
     <CaseStudy
@@ -206,9 +234,9 @@ export default function RbacGovernancePage() {
             The system prompts the team to assign another Principal first.
           </li>
           <li>
-            <strong>Guidance:</strong> When a project approaches that
-            threshold, the system surfaces proactive prompts encouraging teams
-            to assign a backup Principal.
+            <strong>Guidance:</strong> When a project is at the minimum of two
+            Principals, a persistent prompt asks the team to assign a backup
+            Principal before changing either one.
           </li>
         </ul>
         <p>
@@ -358,15 +386,18 @@ export default function RbacGovernancePage() {
         </ul>
         <h3 className="case-study__subheading">Longitudinal customer research</h3>
         <p>
-          I would run structured follow-up research combining behavioral
-          analytics, surveys, and targeted interviews at 3, 6, and 9 months
-          after launch, then annually. It would assess satisfaction, role
-          comprehension and confidence, perceived administrative independence,
-          the effectiveness of continuity safeguards, emerging permission
-          requirements, unanticipated organizational workflows, new governance
-          use cases, and opportunities to refine the role model as customer
-          organizations evolve.
+          I would pair the instrumentation with a structured research program,
+          combining behavioral analytics, surveys, and targeted interviews.
         </p>
+        <ol className="cs-timeline" aria-label="Proposed post-launch evaluation">
+          {timeline.map((step) => (
+            <li key={step.when}>
+              <span className="cs-timeline__when">{step.when}</span>
+              <strong className="cs-timeline__focus">{step.focus}</strong>
+              <span className="cs-timeline__detail">{step.detail}</span>
+            </li>
+          ))}
+        </ol>
         <p>
           The goal: a continuous improvement cycle that validates not only
           usability and adoption, but the long-term operational and governance

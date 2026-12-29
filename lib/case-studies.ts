@@ -164,7 +164,7 @@ export const caseStudies: readonly CaseStudyData[] = [
       after: {
         href: "/prototypes/rbac-governance/after.html",
         label: "Explore the After Experience",
-        description: "The redesigned Access & Roles console, with an access matrix and role previews",
+        description: "The redesigned Access & Roles console: add members, the two-Principal safeguard, an access matrix and role previews",
         image: "/images/rbac-governance/prototype-after.jpg",
       },
       before: {
